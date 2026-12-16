@@ -147,11 +147,8 @@ h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:700;lett
 .toast{margin-top:12px;font-weight:600;color:var(--green);min-height:1.5em}
 
 /* Config builder */
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{flex:1;min-height:50px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--panel);color:var(--muted);font-weight:700;font-size:15.5px;padding:8px 6px;
-  font-family:"JetBrains Mono",monospace}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.config-file{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:16px;
+  margin:0 0 14px}
 .toggle-row{display:flex;align-items:center;gap:14px;border:1px solid var(--line);
   border-radius:14px;padding:13px 16px;margin-bottom:10px;background:var(--panel);cursor:pointer}
 .toggle-row .t-text{flex:1;min-width:0}
@@ -166,9 +163,6 @@ h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:700;lett
 .switch input:checked + .track{background:var(--green)}
 .switch input:checked + .track::after{left:27px}
 .switch input:focus-visible + .track{outline:2px solid var(--red);outline-offset:2px}
-.mini-actions{display:flex;gap:8px;margin:4px 0 14px}
-.mini-actions button{min-height:40px;padding:6px 16px;border-radius:999px;
-  border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;font-size:14.5px}
 pre.preview{background:var(--code-bg);color:var(--code-ink);border-radius:14px;
   padding:16px;margin:16px 0 0;overflow-x:auto;font-family:"JetBrains Mono",monospace;
   font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
@@ -311,23 +305,11 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
   <!-- 3. CONFIG BUILDER -->
   <section id="config-builder">
     <div class="sec-head"><span class="sec-num">03</span><h2>Config Builder</h2></div>
-    <p class="sec-sub">Flip the toggles, then download or copy the finished .ini. No hand-editing, no typos.</p>
+    <p class="sec-sub">Flip the toggle, then download or copy the finished ApexHookV .ini. No hand-editing, no typos.</p>
     <div class="card">
-      <div class="tabs" role="tablist" aria-label="Config file">
-        <button type="button" role="tab" id="tab-felony" aria-selected="true">FelonyDispatch.ini</button>
-        <button type="button" role="tab" id="tab-apex" aria-selected="false">ApexHookV.ini</button>
-      </div>
+      <p class="config-file">ApexHookV.ini</p>
 
-      <div id="panel-felony">
-        <div class="mini-actions">
-          <button type="button" id="allOn">All callouts on</button>
-          <button type="button" id="allOff">All callouts off</button>
-        </div>
-        <div id="felonyToggles"></div>
-        <p class="dest">Goes beside the DLL at <code>Plugins/LSPDFR/FelonyDispatch.ini</code>. Restart LSPDFR (or go off and back on duty) after changing it. A missing file or missing key means that callout stays enabled.</p>
-      </div>
-
-      <div id="panel-apex" hidden>
+      <div id="panel-apex">
         <label class="toggle-row">
           <span class="t-text">
             <span class="t-name">Allow unverified game build</span>
@@ -350,7 +332,7 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
       <div class="actions">
         <button class="btn btn-red" id="downloadIni" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
-          <span id="downloadLabel">Download FelonyDispatch.ini</span>
+          <span id="downloadLabel">Download ApexHookV.ini</span>
         </button>
         <button class="btn btn-ghost" id="copyIni" type="button">Copy config</button>
       </div>
@@ -583,64 +565,7 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
     renderCheck();
   });
 
-  /* ---------------- Config builder ---------------- */
-  var CALLOUTS = [
-    { key:"OfficerDown",       name:"Officer Down",        desc:"Assess the officer, request emergency units, interview a witness." },
-    { key:"ArmedCarjacking",   name:"Armed Carjacking",    desc:"Get the plate, locate the sedan, resolve the pursuit." },
-    { key:"HoldTheLine",       name:"Hold the Line",       desc:"Store robbery — confirm the clerk is safe, contact the suspect." },
-    { key:"WitnessUnderThreat",name:"Witness Under Threat",desc:"Escort the witness from Pink Cage Motel to the detective." },
-    { key:"NoiseComplaint",    name:"Noise Complaint",     desc:"Loud stereo call — warn the driver, check back with the caller." },
-    { key:"UnpaidTickets",     name:"Unpaid Tickets",      desc:"Plate check on a parked car — notice, receipt, or stolen plate." },
-    { key:"ChopShopRaid",      name:"Chop Shop Raid",      desc:"La Mesa auto yard — check vehicles, speak to the worker." },
-    { key:"SwatAssist",        name:"SWAT Assist",         desc:"Pillbox Hill — check in with the team lead, account for civilians." }
-  ];
-
-  var felonyEl = document.getElementById("felonyToggles");
-  CALLOUTS.forEach(function(c){
-    var label = document.createElement("label");
-    label.className = "toggle-row";
-    label.innerHTML =
-      '<span class="t-text"><span class="t-name"></span>' +
-      '<span class="t-desc" style="display:block"></span></span>' +
-      '<span class="switch"><input type="checkbox" checked data-key="' + c.key + '">' +
-      '<span class="track"></span></span>';
-    label.querySelector(".t-name").textContent = c.name;
-    label.querySelector(".t-desc").textContent = c.desc;
-    felonyEl.appendChild(label);
-  });
-
-  var activeTab = "felony";
-  var tabFelony = document.getElementById("tab-felony");
-  var tabApex = document.getElementById("tab-apex");
-  function setTab(which){
-    activeTab = which;
-    tabFelony.setAttribute("aria-selected", which === "felony" ? "true" : "false");
-    tabApex.setAttribute("aria-selected", which === "apex" ? "true" : "false");
-    document.getElementById("panel-felony").hidden = which !== "felony";
-    document.getElementById("panel-apex").hidden = which !== "apex";
-    document.getElementById("downloadLabel").textContent =
-      "Download " + (which === "felony" ? "FelonyDispatch.ini" : "ApexHookV.ini");
-    renderIni();
-  }
-  tabFelony.addEventListener("click", function(){ setTab("felony"); });
-  tabApex.addEventListener("click", function(){ setTab("apex"); });
-
-  function felonyIni(){
-    var lines = [
-      "; Felony Dispatch | Pherem Sicario",
-      "; Optional. Place beside FelonyDispatch.dll in Plugins/LSPDFR.",
-      "; Set a callout to false to stop it being offered. Missing file or",
-      "; missing keys = enabled. Restart LSPDFR / go off and back on duty",
-      "; after changing this file.",
-      "",
-      "[Callouts]"
-    ];
-    CALLOUTS.forEach(function(c){
-      var input = felonyEl.querySelector('input[data-key="' + c.key + '"]');
-      lines.push(c.key + "=" + (input.checked ? "true" : "false"));
-    });
-    return lines.join("\n") + "\n";
-  }
+  /* ---------------- Config builder (ApexHookV.ini) ---------------- */
   function apexIni(){
     var lines = [
       "; ApexHookV | Pherem Sicario",
@@ -652,30 +577,20 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
     lines.push("disabled_plugins=" + disabled);
     return lines.join("\n") + "\n";
   }
-  function currentIni(){ return activeTab === "felony" ? felonyIni() : apexIni(); }
   function renderIni(){
-    document.getElementById("iniPreview").textContent = currentIni();
+    document.getElementById("iniPreview").textContent = apexIni();
   }
 
-  felonyEl.addEventListener("change", renderIni);
   document.getElementById("apexUnverified").addEventListener("change", renderIni);
   document.getElementById("apexDisabled").addEventListener("input", renderIni);
-  document.getElementById("allOn").addEventListener("click", function(){
-    felonyEl.querySelectorAll("input").forEach(function(i){ i.checked = true; });
-    renderIni();
-  });
-  document.getElementById("allOff").addEventListener("click", function(){
-    felonyEl.querySelectorAll("input").forEach(function(i){ i.checked = false; });
-    renderIni();
-  });
 
   document.getElementById("copyIni").addEventListener("click", function(){
-    copyText(currentIni(), document.getElementById("iniToast"),
-      "Config copied — paste it into the .ini file.");
+    copyText(apexIni(), document.getElementById("iniToast"),
+      "Config copied \u2014 paste it into ApexHookV.ini.");
   });
   document.getElementById("downloadIni").addEventListener("click", function(){
-    var name = activeTab === "felony" ? "FelonyDispatch.ini" : "ApexHookV.ini";
-    var blob = new Blob([currentIni()], { type:"text/plain;charset=utf-8" });
+    var name = "ApexHookV.ini";
+    var blob = new Blob([apexIni()], { type:"text/plain;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
@@ -685,7 +600,7 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     document.getElementById("iniToast").textContent =
-      name + " downloaded — move it into place as shown above.";
+      name + " downloaded \u2014 move it into place as shown above.";
   });
 
   renderIni();
