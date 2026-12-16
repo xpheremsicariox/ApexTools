@@ -190,6 +190,67 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
 footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
   color:var(--ink);font-size:16px}
 
+/* Install & conflict scanner */
+.step-title{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;
+  font-size:23px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 14px}
+.step-title:first-child{margin-top:2px}
+.step-badge{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;
+  color:#fff;background:var(--red);border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.setup-group{border:none;margin:0 0 16px;padding:0;min-width:0}
+.setup-group legend{font-weight:700;font-size:15.5px;margin-bottom:8px;padding:0}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.choice-grid-1{grid-template-columns:minmax(170px,280px)}
+@media(max-width:560px){.choice-grid{grid-template-columns:1fr 1fr}.choice-grid-1{grid-template-columns:1fr}}
+.choice{position:relative;display:grid;grid-template-columns:22px 1fr;column-gap:10px;
+  align-content:center;min-height:52px;
+  border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;cursor:pointer;
+  background:var(--panel)}
+.choice input{grid-row:1 / span 2;align-self:center;width:20px;height:20px;margin:0;
+  cursor:pointer;accent-color:var(--red)}
+.choice-name,.choice-note{grid-column:2}
+.choice-name{font-weight:700;font-size:16.5px;line-height:1.25}
+.choice-note{color:var(--muted);font-size:13.5px;line-height:1.35}
+.choice:has(input:checked){border-color:var(--red);background:var(--miss-bg);
+  box-shadow:inset 0 0 0 1px var(--red)}
+.choice:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.setup-guide{border:1px solid var(--line);border-radius:14px;background:var(--panel2);
+  padding:14px 16px;font-size:15px}
+.setup-guide strong{display:block;margin-bottom:3px}
+.setup-guide code{font-family:"JetBrains Mono",monospace;font-size:12.5px;overflow-wrap:anywhere;
+  background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.btn-scan{flex:2 1 260px;font-size:17px;min-height:54px}
+.scan-status{font-weight:600;color:var(--muted);min-height:1.5em;margin-top:10px}
+.paste-fallback{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.paste-fallback summary{font-weight:700;cursor:pointer;min-height:32px}
+.scan-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:14px 0 4px}
+.scan-stat{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--panel2)}
+.scan-stat .ss-num{font-family:"Barlow Condensed",sans-serif;font-size:29px;font-weight:700;line-height:1.1}
+.scan-stat .ss-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.logger-head{margin:26px 0 4px;font-family:"Barlow Condensed",sans-serif;font-size:25px;
+  font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.log-summary{border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:12px;background:var(--panel)}
+.log-summary.bad{border-color:var(--miss);background:var(--miss-bg)}
+.log-summary.warn{border-color:var(--amber);background:var(--amber-bg)}
+.log-summary.good{border-color:var(--green);background:var(--green-bg)}
+.ls-top{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.ls-name{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.ls-badge{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.log-summary.bad .ls-badge{background:var(--miss);border-color:var(--miss);color:#fff}
+.log-summary.warn .ls-badge{background:var(--amber);border-color:var(--amber);color:#fff}
+.log-summary.good .ls-badge{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){
+  .log-summary.bad .ls-badge,.log-summary.warn .ls-badge,.log-summary.good .ls-badge{color:#14181f}
+}
+.ls-meta{color:var(--muted);font-size:14px;margin-top:5px}
+.ls-findings{margin:9px 0 0;padding-left:20px}
+.ls-findings li{margin:4px 0;overflow-wrap:anywhere}
+.ls-last{font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.55;
+  background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:11px 13px;
+  margin-top:11px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ls-last-label{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);margin-top:12px}
+
 /* New tools */
 [hidden]{display:none !important}
 textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);
@@ -247,10 +308,10 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
       </div>
     </div>
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
-    <p class="lede">Crash fix, conflict check, memory calculator, and meta checker for GTA&nbsp;V / LSPDFR — right from your phone. No downloads to run, nothing uploaded.</p>
+    <p class="lede">Pick your GTA&nbsp;V folder and scan it for conflicts, missing and outdated files — with a built-in log check — plus a memory calculator and meta checker. Runs on your device, nothing uploaded.</p>
     <nav class="quick" aria-label="Tools">
       <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
-      <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Conflict Checker</a>
+      <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Install Scanner</a>
       <a href="#heap-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Heap Calculator</a>
       <a href="#meta-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg>Meta Checker</a>
       <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>Discord &amp; Patreon</a>
@@ -283,31 +344,117 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
             Open Apex Log Checker
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <p class="note">Your log stays on your device — the check runs in your browser and nothing is uploaded.</p>
+          <p class="note">Your log stays on your device — the check runs in your browser and nothing is uploaded. The scanner below also reads your logs automatically when it finds them in your GTA V folder.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. CONFLICT CHECKER -->
+  <!-- 2. INSTALL & CONFLICT SCANNER -->
   <section id="conflict-checker">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Mod Conflict Checker</h2></div>
-    <p class="sec-sub">Paste a list of your plugin and mod files — one per line, paths included if you have them — or upload a .txt list. It flags duplicates, files in the wrong folder, known conflicts, and old plugins that commonly crash current LSPDFR.</p>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Install &amp; Conflict Scanner</h2></div>
+    <p class="sec-sub">No typing out file lists. Tell it your setup, pick your GTA&nbsp;V folder on your PC, and it scans every file name and path on your device — conflicts, duplicates, missing pieces, outdated core files, and files in the wrong folder. If it finds your logs, the built-in log check reads them too.</p>
     <div class="card">
-      <div class="field">
-        <label for="conflictInput">Your file list</label>
-        <textarea id="conflictInput" rows="9" spellcheck="false" placeholder="Plugins/LSPDFR/ApexCallouts.dll&#10;Plugins/LSPD First Response.dll&#10;ELS.asi&#10;dinput8.dll&#10;…one file per line"></textarea>
+
+      <h3 class="step-title"><span class="step-badge">Step 1</span> Your setup</h3>
+
+      <fieldset class="setup-group">
+        <legend>Game</legend>
+        <div class="choice-grid choice-grid-1">
+          <label class="choice">
+            <input type="radio" name="setupGame" value="gtav" checked>
+            <span class="choice-name">GTA V</span>
+            <span class="choice-note">Story Mode / LSPDFR setup</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Where did you get GTA V?</legend>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="setupPlatform" value="steam">
+            <span class="choice-name">Steam</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="setupPlatform" value="epic">
+            <span class="choice-name">Epic Games</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="setupPlatform" value="rockstar">
+            <span class="choice-name">Rockstar Launcher</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Which edition?</legend>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="setupEdition" value="legacy">
+            <span class="choice-name">Legacy</span>
+            <span class="choice-note">The one LSPDFR and mods run on</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="setupEdition" value="enhanced">
+            <span class="choice-name">Enhanced</span>
+            <span class="choice-note">Newer PC edition — Legacy mods don’t load here</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>Do you use a mods folder?</legend>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="setupMods" value="yes">
+            <span class="choice-name">Yes</span>
+            <span class="choice-note">I edit game files in the OpenIV mods folder</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="setupMods" value="no">
+            <span class="choice-name">No / not sure</span>
+            <span class="choice-note">No mods folder, or I don’t know</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="setup-guide" id="setupGuide" aria-live="polite">
+        Pick your platform, edition, and mods-folder answer above — then we’ll show you exactly which folder to select.
       </div>
-      <p class="hint">Tip: paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A plain list of filenames still catches duplicates and conflicts.</p>
+
+      <h3 class="step-title"><span class="step-badge">Step 2</span> Pick your GTA V folder</h3>
+      <p class="hint" style="margin-top:0">Do this on the PC where GTA V is installed. Your browser can’t scan silently — nothing happens until you pick the folder yourself, and the scan runs on your device. File names and paths are checked here; only log files found in the folder are opened, also here. Nothing is uploaded.</p>
       <div class="actions">
-        <button class="btn btn-red" id="analyzeConflicts" type="button">Check for conflicts</button>
-        <label class="btn btn-ghost file-btn">Upload .txt list
-          <input type="file" id="conflictFile" accept=".txt,.log,.ini,text/plain" hidden>
-        </label>
-        <button class="btn btn-ghost" id="sampleConflicts" type="button">Try a sample list</button>
-        <button class="btn btn-ghost" id="clearConflicts" type="button">Clear</button>
+        <button class="btn btn-red btn-scan" id="scanFolderBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Pick my GTA V folder &amp; scan
+        </button>
+        <button class="btn btn-ghost" id="addLogBtn" type="button">Just check a log file</button>
       </div>
+      <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+      <input type="file" id="logFileInput" accept=".log,.txt,text/plain" multiple hidden>
+      <div class="scan-status" id="scanStatus" aria-live="polite"></div>
+
+      <details class="paste-fallback">
+        <summary>Can’t pick a folder? Paste a file list instead</summary>
+        <div class="field" style="margin-top:14px">
+          <label for="conflictInput">Your file list — one file or path per line</label>
+          <textarea id="conflictInput" rows="8" spellcheck="false" placeholder="Plugins/LSPDFR/ApexCallouts.dll&#10;Plugins/LSPD First Response.dll&#10;ELS.asi&#10;dinput8.dll&#10;…one file per line"></textarea>
+        </div>
+        <p class="hint">Paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A pasted list can’t be read for logs — use “Just check a log file” above for that.</p>
+        <div class="actions">
+          <button class="btn btn-red" id="analyzeConflicts" type="button">Check pasted list</button>
+          <label class="btn btn-ghost file-btn">Upload .txt list
+            <input type="file" id="conflictFile" accept=".txt,.log,.ini,text/plain" hidden>
+          </label>
+          <button class="btn btn-ghost" id="sampleConflicts" type="button">Try a sample setup</button>
+          <button class="btn btn-ghost" id="clearConflicts" type="button">Clear</button>
+        </div>
+      </details>
+
       <div id="conflictResults" aria-live="polite"></div>
+      <div id="loggerResults" aria-live="polite"></div>
       <div class="actions" id="conflictReportRow" hidden>
         <button class="btn btn-red" id="copyConflictReport" type="button">Copy Discord report</button>
       </div>
@@ -504,7 +651,9 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
   }
 
   /* ================================================================
-     1) MOD CONFLICT / DUPLICATE CHECKER
+     1) INSTALL & CONFLICT SCANNER + BUILT-IN LOG CHECK
+     Setup picks -> folder scan (names/paths on-device) or paste list.
+     Log files found in the scan are read locally and summarised.
      ================================================================ */
   var OLD_PLUGINS = {
     "traffic policer.dll":"Albo1125 plugin from an older LSPDFR era — a common crash cause on current LSPDFR. Remove it, or replace it with a maintained alternative.",
@@ -512,79 +661,157 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
     "assorted callouts.dll":"Old Albo1125 callout pack — frequently crashes current LSPDFR. Remove or replace with a maintained callout pack.",
     "lspdfr+.dll":"Old plugin built for early LSPDFR 0.4 — known to crash current builds. Remove it.",
     "police smartradio.dll":"Old Albo1125 plugin — known crash cause on current LSPDFR. Remove or replace.",
+    "police radio.dll":"Old radio plugin from an earlier LSPDFR era — a known crash cause on current builds. Remove or replace.",
+    "computerplus.dll":"Computer+ is from an older LSPDFR era and commonly crashes current builds. Remove it or use a maintained MDT/computer plugin.",
+    "siren mastery.dll":"Siren Mastery is old and unmaintained — Luxart Vehicle Control is its modern replacement. Running both lighting systems causes key conflicts.",
+    "better ems.dll":"Old plugin from an earlier LSPDFR era — check for a maintained replacement if you get crashes calling EMS.",
     "nativeui.dll":"NativeUI is deprecated — most menu plugins now use LemonUI. Keep NativeUI only if a specific plugin still demands it.",
     "calloutsv.dll":"Very old callout pack — check for a maintained replacement if you get crashes on duty.",
     "agency callouts.dll":"Old callout pack — check for updates; old callouts are a top cause of on-duty crashes.",
     "wilderness callouts.dll":"Old callout pack — check for updates; old callouts are a top cause of on-duty crashes."
   };
   var CONFLICT_PAIRS = [
-    { a:["dinput8.dll"], b:["dsound.dll"],
+    { sev:"bad", a:["dinput8.dll"], b:["dsound.dll"],
       title:"Two ASI loaders installed (dinput8.dll + dsound.dll)",
       detail:"Both try to load your .asi mods. Keep dinput8.dll (the standard one) and remove dsound.dll unless a specific mod demands it." },
-    { a:["heapadjuster.asi"], b:["heaplimitadjuster.asi","heap limit adjuster.asi"],
+    { sev:"warn", a:["heapadjuster.asi"], b:["heaplimitadjuster.asi","heap limit adjuster.asi"],
       title:"Two heap adjusters installed",
       detail:"HeapAdjuster and Heap Limit Adjuster do the same job and fight over memory. Keep one — HeapAdjuster is the usual choice." },
-    { a:["packfilelimitadjuster.asi"], b:["packfilelimitadjusterenhanced.asi"],
+    { sev:"warn", a:["packfilelimitadjuster.asi"], b:["packfilelimitadjusterenhanced.asi"],
       title:"Two packfile limit adjusters installed",
       detail:"Keep only one packfile adjuster in the GTA V root." },
-    { a:["menyoo.asi"], b:["simpletrainer.asi","simple trainer.asi","enhancednativetrainer.asi"],
+    { sev:"info", a:["menyoo.asi","menyoosp.asi"], b:["simpletrainer.asi","simple trainer.asi","enhancednativetrainer.asi"],
       title:"Multiple trainers installed",
-      detail:"Menyoo plus another trainer means overlapping menu keys and options fighting each other. Keep the one trainer you actually use." },
-    { a:["simpletrainer.asi","simple trainer.asi"], b:["enhancednativetrainer.asi"],
+      detail:"Common and usually fine, but trainers share menu keys and options can fight each other. If menus open twice or options undo themselves, keep only the trainer you use." },
+    { sev:"info", a:["simpletrainer.asi","simple trainer.asi"], b:["enhancednativetrainer.asi"],
       title:"Multiple trainers installed",
-      detail:"Simple Trainer plus Enhanced Native Trainer means overlapping menu keys. Keep one trainer." },
-    { a:["nativeui.dll"], b:["lemonui.shvdn3.dll","lemonui.dll","lemonui.rage.dll"],
+      detail:"Simple Trainer plus Enhanced Native Trainer means overlapping menu keys. Keep one trainer if menus clash." },
+    { sev:"info", a:["nativeui.dll"], b:["lemonui.shvdn3.dll","lemonui.dll","lemonui.rage.dll"],
       title:"NativeUI and LemonUI both present",
-      detail:"Not fatal, but NativeUI is deprecated. If no plugin specifically requires NativeUI, remove it and keep LemonUI." },
-    { a:["els.asi"], b:["luxart vehicle control.dll","lvc.dll"],
-      title:"ELS plus Luxart Vehicle Control",
-      detail:"Both control emergency lighting/sirens and can fight over the same keys. Use one lighting system per setup." },
-    { a:["scripthookv.dll"], b:["citizenfx.dll","fivem.exe","adhesive.dll"],
+      detail:"Not fatal — different plugins may need each one. NativeUI is deprecated though: if nothing specifically requires it, remove it and keep LemonUI." },
+    { sev:"warn", a:["els.asi"], b:["luxart vehicle control.dll","lvc.dll","siren mastery.dll"],
+      title:"ELS plus another lighting/siren system",
+      detail:"ELS and Luxart Vehicle Control / Siren Mastery both control emergency lighting and sirens and can fight over the same keys. Use one lighting system per setup." },
+    { sev:"bad", a:["scripthookv.dll"], b:["citizenfx.dll","fivem.exe","adhesive.dll"],
       title:"FiveM files inside a Story Mode / LSPDFR install",
-      detail:"FiveM and LSPDFR should live in separate game copies. Mixed files cause launch failures and bans risk — separate them." }
+      detail:"FiveM and LSPDFR should live in separate game copies. Mixed files cause launch failures — separate them." }
   ];
-  // known minimum-ish versions worth flagging when a version is in the filename
+  // Versions named in a filename below these floors are worth flagging.
   var VERSION_FLOORS = [
     { match:/lspdfr/i,        name:"LSPDFR",            floor:[0,4,9] },
-    { match:/ragepluginhook/i,name:"RAGE Plugin Hook",  floor:[0,51] },
+    { match:/ragepluginhook/i,name:"RAGE Plugin Hook",  floor:[1,0] },
     { match:/scripthookvdotnet/i, name:"ScriptHookVDotNet", floor:[3,6] },
     { match:/lemonui/i,       name:"LemonUI",           floor:[2,0] },
-    { match:/ragenativeui/i,  name:"RageNativeUI",      floor:[1,9] },
-    { match:/els/i,           name:"ELS",               floor:[1,5] }
+    { match:/ragenativeui/i,  name:"RageNativeUI",      floor:[1,9] }
   ];
+  // Core files that should track game updates; a very old timestamp is a
+  // "check for a fresh copy" hint, never proof on its own.
+  var CORE_AGE = [
+    { name:"scripthookv.dll", label:"ScriptHookV", months:12, sev:"warn" },
+    { name:"ragepluginhook.exe", label:"RAGE Plugin Hook", months:12, sev:"warn" },
+    { name:"lspd first response.dll", label:"LSPDFR", months:18, sev:"warn" },
+    { name:"scripthookvdotnet.asi", label:"ScriptHookVDotNet", months:24, sev:"info" },
+    { name:"ragenativeui.dll", label:"RageNativeUI", months:24, sev:"info" }
+  ];
+  var KNOWN_LSPDFR_PLUGINS = /callout|apex|stop\s?the\s?ped|ultimate\s?backup|compulite|grammar\s?police|callout\s?interface|super\s?callouts|686|bejoijo|lspdfr/i;
+  var RELEVANT_EXT = { dll:1, asi:1, exe:1, ini:1, xml:1, meta:1, rpf:1, log:1,
+                       oiv:1, zip:1, rar:1, "7z":1, txt:1 };
 
-  function parseFileList(text){
-    var files = [];
-    text.split(/\r?\n/).forEach(function(raw){
-      var line = raw.trim().replace(/^[-*•>]\s*/, "").replace(/^"+|"+$/g, "").trim();
-      if (!line || line.charAt(0) === "#") return;
-      // dir-listing style: "12/01/2026  10:00 PM     1,234 File.dll" -> keep the tail
-      var m = line.match(/(\S.*?\\[^\\]+|\S.*?\/[^\/]+|[^\s]+\.(?:dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log))$/i);
-      if (m && line.length > m[1].length && /^\d/.test(line)) line = m[1].trim();
-      if (!/\.(dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log)$/i.test(line)) return;
-      var norm = line.replace(/\\/g, "/");
-      var parts = norm.split("/").filter(function(p){ return p && p !== "."; });
-      var base = parts[parts.length - 1];
-      // folder = the meaningful tail of the path (drop drive / user dirs / GTA V root name)
-      var folders = parts.slice(0, -1).map(function(p){ return p.toLowerCase(); });
-      var gi = -1;
-      folders.forEach(function(f, i){
-        if (/^(grand theft auto v|gta ?v|gtav)$/.test(f)) gi = i;
-      });
-      if (gi >= 0) folders = folders.slice(gi + 1);
-      else if (folders.length > 3) folders = folders.slice(-3);
-      files.push({
-        display: line, base: base, lower: base.toLowerCase(),
-        ext: (base.split(".").pop() || "").toLowerCase(),
-        folders: folders, hasPath: parts.length > 1,
-        folderStr: folders.join("/")
-      });
+  /* ---------- Step 1: setup picks ---------- */
+  var PLATFORM_LABEL = { steam:"Steam", epic:"Epic Games", rockstar:"Rockstar Launcher" };
+  function radioValue(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+  }
+  function getSetup(){
+    return {
+      platform: radioValue("setupPlatform"),
+      edition: radioValue("setupEdition"),
+      mods: radioValue("setupMods")
+    };
+  }
+  function setupComplete(s){ return !!(s.platform && s.edition && s.mods); }
+  function setupLabel(s){
+    return "GTA V • " + (PLATFORM_LABEL[s.platform] || "?") + " • " +
+      (s.edition === "enhanced" ? "Enhanced" : "Legacy") +
+      " • mods folder: " + (s.mods === "yes" ? "yes" : "no");
+  }
+  function updateSetupGuide(){
+    var s = getSetup();
+    var guide = $("setupGuide");
+    if (!setupComplete(s)){
+      guide.innerHTML = "Pick your platform, edition, and mods-folder answer above — then we’ll show you exactly which folder to select.";
+      return;
+    }
+    var where, path;
+    if (s.platform === "steam"){
+      where = "In Steam: Library → right-click GTA V → Manage → Browse local files. That opens the folder to pick.";
+      path = s.edition === "enhanced"
+        ? "…\\Steam\\steamapps\\common\\Grand Theft Auto V Enhanced"
+        : "…\\Steam\\steamapps\\common\\Grand Theft Auto V";
+    } else if (s.platform === "epic"){
+      where = "In Epic: Library → GTA V → ⋯ → Manage, then open the installation folder shown there.";
+      path = s.edition === "enhanced"
+        ? "…\\Epic Games\\GTAV Enhanced (folder name can vary)"
+        : "…\\Epic Games\\GTAV";
+    } else {
+      where = "In the Rockstar Games Launcher: Settings → Installed Games → GTA V → View Installation Folder.";
+      path = s.edition === "enhanced"
+        ? "C:\\Program Files\\Rockstar Games\\Grand Theft Auto V Enhanced"
+        : "C:\\Program Files\\Rockstar Games\\Grand Theft Auto V";
+    }
+    var extra = "";
+    if (s.edition === "enhanced"){
+      extra = "<br><strong>Heads up:</strong> LSPDFR, RAGE Plugin Hook, ScriptHookV and .asi mods only run on <strong>Legacy</strong>. Scanning Enhanced will flag any Legacy mods sitting in it — for LSPDFR you need the Legacy install.";
+    }
+    if (s.mods === "yes"){
+      extra += "<br>The scan will also verify your <code>mods</code> folder and that <code>OpenIV.asi</code> is there to load it.";
+    } else {
+      extra += "<br>If the scan finds a <code>mods</code> folder anyway, it will flag it — OpenIV edits only load from there, and only with <code>OpenIV.asi</code> installed.";
+    }
+    guide.innerHTML = "<strong>Folder to pick:</strong> " + esc(where) +
+      "<br>Usually: <code>" + esc(path) + "</code> — pick that folder itself, not Plugins or mods inside it." + extra;
+  }
+  ["setupPlatform","setupEdition","setupMods"].forEach(function(name){
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function(el){
+      el.addEventListener("change", updateSetupGuide);
     });
-    return files;
+  });
+  updateSetupGuide();
+
+  function requireSetup(){
+    var s = getSetup();
+    if (setupComplete(s)) return s;
+    $("scanStatus").textContent = "Step 1 first: pick your platform, edition, and mods-folder answer above.";
+    var first = document.querySelector('input[name="setupPlatform"]');
+    if (first) first.focus();
+    document.querySelector(".setup-group").scrollIntoView({ behavior:"smooth", block:"center" });
+    return null;
+  }
+
+  /* ---------- file model ---------- */
+  function isBackupSegment(seg){
+    return /(^|[\s_-])(backup|backups|disabled|unused|archive|archived|old|not used)([\s_-]|$)/.test(seg);
+  }
+  function makeFile(relPath, ref, size, lastModified, unknownPath){
+    var parts = relPath.split("/").filter(function(p){ return p && p !== "."; });
+    var base = parts[parts.length - 1] || relPath;
+    var folders = parts.slice(0, -1).map(function(p){ return p.toLowerCase(); });
+    var dot = base.lastIndexOf(".");
+    var ext = dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+    return {
+      display: relPath, base: base, lower: base.toLowerCase(), ext: ext,
+      folders: folders, folderStr: folders.join("/"),
+      hasPath: parts.length > 1, unknownPath: !!unknownPath,
+      size: (typeof size === "number" ? size : null),
+      lastModified: lastModified || null, ref: ref || null,
+      backup: folders.some(isBackupSegment) ||
+              /\.(bak|disabled|old|off)$/.test(base.toLowerCase())
+    };
   }
   function stemOf(base){
     return base.toLowerCase()
-      .replace(/\.(dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log)$/, "")
+      .replace(/\.(dll|asi|ini|xml|meta|exe|rpf|log|oiv)$/, "")
       .replace(/\s*\(\d+\)\s*$/, "")
       .replace(/\s*-\s*copy.*$/, "")
       .replace(/[\s_-]*v?\d+(\.\d+){1,3}.*$/, "")
@@ -592,119 +819,316 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
       .trim();
   }
 
-  var lastConflict = null;
-  function analyzeConflicts(){
-    var text = $("conflictInput").value;
-    var files = parseFileList(text);
-    var out = $("conflictResults");
-    if (!files.length){
-      out.innerHTML = '<div class="finding warn"><span class="f-ico">!</span><div>' +
-        '<div class="f-title">No files recognised</div>' +
-        '<div class="f-detail">Paste one filename or path per line — .dll, .asi, .ini, .xml, .meta and similar. The sample shows the format.</div></div></div>';
-      $("conflictReportRow").hidden = true;
-      lastConflict = null;
-      return;
-    }
-    var findings = [];
-    var byBase = {}, byStem = {}, names = {};
-    files.forEach(function(f){
-      (byBase[f.lower] = byBase[f.lower] || []).push(f);
-      var key = stemOf(f.base) + "." + f.ext;
-      (byStem[key] = byStem[key] || []).push(f);
-      names[f.lower] = true;
+  // Pasted list -> files. Full Windows paths are trimmed back to the GTA V
+  // root when the root (or a known subfolder) can be recognised.
+  function parseFileList(text){
+    var files = [];
+    var platformHint = null;
+    text.split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim().replace(/^[-*•>]\s*/, "").replace(/^"+|"+$/g, "").trim();
+      if (!line || line.charAt(0) === "#") return;
+      if (/steamapps/i.test(line)) platformHint = "steam";
+      else if (/epic games/i.test(line)) platformHint = "epic";
+      else if (/rockstar games/i.test(line)) platformHint = "rockstar";
+      var m = line.match(/(\S.*?\\[^\\]+|\S.*?\/[^\/]+|[^\s]+\.(?:dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log|zip|rar|7z))$/i);
+      if (m && line.length > m[1].length && /^\d/.test(line)) line = m[1].trim();
+      if (!/\.(dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log|zip|rar|7z)$/i.test(line)) return;
+      var norm = line.replace(/\\/g, "/").replace(/^[a-z]:\//i, "");
+      var parts = norm.split("/").filter(function(p){ return p && p !== "."; });
+      var folders = parts.slice(0, -1).map(function(p){ return p.toLowerCase(); });
+      var unknown = false;
+      var gi = -1;
+      folders.forEach(function(f, i){
+        if (/^(grand theft auto v( enhanced)?|gtav( enhanced)?|gta ?v)$/.test(f)) gi = i;
+      });
+      if (gi >= 0){
+        parts = parts.slice(gi + 1);
+      } else {
+        var markers = { plugins:1, scripts:1, mods:1, els:1, update:1 };
+        var mi = -1;
+        for (var i = 0; i < folders.length; i++){
+          if (markers[folders[i]]){ mi = i; break; }
+        }
+        if (mi > 0) parts = parts.slice(mi);
+        else if (mi === -1 && folders.length > 0) unknown = true;
+      }
+      files.push(makeFile(parts.join("/"), null, null, null, unknown));
     });
+    return { files: files, platformHint: platformHint };
+  }
 
-    // exact duplicates
-    Object.keys(byBase).forEach(function(k){
-      var g = byBase[k];
+  // Scanned folder -> files relative to the GTA V root. Handles picking the
+  // GTA folder itself, a parent folder (e.g. Steam "common"), or a subfolder.
+  function normalizeScan(raw, pickedName, source){
+    var prefix = null; // array of path segments forming the GTA root
+    var exePrefixes = {};
+    raw.forEach(function(r){
+      var parts = r.path.split("/").filter(Boolean);
+      var base = (parts[parts.length - 1] || "").toLowerCase();
+      if (base === "gta5.exe" || base === "gta5_enhanced.exe"){
+        var p = parts.slice(0, -1).join("/");
+        exePrefixes[p] = (exePrefixes[p] || 0) + 1;
+      }
+    });
+    var exeKeys = Object.keys(exePrefixes);
+    if (exeKeys.length){
+      exeKeys.sort(function(a, b){ return a.split("/").length - b.split("/").length; });
+      prefix = exeKeys[0] ? exeKeys[0].split("/") : [];
+    } else {
+      // No exe: look for a GTA-named folder in the paths.
+      for (var i = 0; i < raw.length && !prefix; i++){
+        var parts2 = raw[i].path.split("/").filter(Boolean);
+        for (var j = 0; j < parts2.length - 1; j++){
+          if (/^(grand theft auto v( enhanced)?|gtav( enhanced)?)$/i.test(parts2[j])){
+            prefix = parts2.slice(0, j + 1);
+            break;
+          }
+        }
+      }
+      if (!prefix && source === "webkit" && raw.length){
+        // webkitdirectory paths start with the picked folder's own name.
+        var first = raw[0].path.split("/")[0];
+        var allSame = raw.every(function(r){ return r.path.split("/")[0] === first; });
+        prefix = allSame ? [first] : [];
+      }
+      if (!prefix) prefix = [];
+    }
+    var prefixStr = prefix.join("/");
+    var files = [], excluded = 0;
+    raw.forEach(function(r){
+      var parts = r.path.split("/").filter(Boolean);
+      if (prefix.length){
+        var head = parts.slice(0, prefix.length).join("/");
+        if (head !== prefixStr){ excluded++; return; }
+        parts = parts.slice(prefix.length);
+      }
+      if (!parts.length) return;
+      files.push(makeFile(parts.join("/"), r.ref, r.size, r.lastModified, false));
+    });
+    return { files: files, excluded: excluded, pickedParent: prefix.length > 1 ||
+             (source === "webkit" && prefix.length > 1) };
+  }
+
+  /* ---------- analysis ---------- */
+  var lastConflict = null;
+
+  function analyzeInstall(files, opts){
+    // opts: {setup, source:"scan"|"paste", pickedName, excluded, platformHint}
+    var s = opts.setup;
+    var findings = [];
+    var active = files.filter(function(f){ return !f.backup; });
+    var backupCount = files.length - active.length;
+    var names = {}, byBase = {};
+    active.forEach(function(f){
+      names[f.lower] = true;
+      (byBase[f.lower] = byBase[f.lower] || []).push(f);
+    });
+    function has(name){ return !!names[name]; }
+    function inFolder(name, folder){
+      return (byBase[name] || []).some(function(f){ return f.folderStr === folder; });
+    }
+    function anyFile(pred){ return active.some(pred); }
+    function countWhere(pred){ return active.filter(pred).length; }
+    var knownPath = function(f){ return !f.unknownPath; };
+
+    // Scope: did we see the whole GTA V root, or only part of it?
+    var rootExe = inFolder("gta5.exe", "");
+    var enhancedExe = inFolder("gta5_enhanced.exe", "");
+    var rootMarkers = rootExe || enhancedExe || inFolder("playgtav.exe", "") ||
+      inFolder("common.rpf", "") ||
+      anyFile(function(f){ return f.folderStr === "update" && f.lower === "update.rpf"; });
+    var pickedSub = /^(plugins|scripts|mods|els|lspdfr)$/i.test(opts.pickedName || "");
+    var fullRoot = opts.source === "scan" && rootMarkers && !pickedSub;
+    var scopeLabel = fullRoot ? "full GTA V folder" :
+      opts.source === "scan" ? "partial folder" : "pasted list";
+
+    if (opts.source === "scan" && !fullRoot){
+      findings.push({ sev:"warn",
+        title: pickedSub
+          ? "You picked the " + opts.pickedName + " folder, not the GTA V folder"
+          : "This doesn’t look like the full GTA V folder",
+        detail:"Root files (loaders, .asi mods, logs) weren’t scanned, so missing-file checks are limited. Go back one level and pick the GTA V folder itself for a complete scan." });
+    }
+    if (opts.excluded > 0){
+      findings.push({ sev:"info", title:"You picked a parent folder",
+        detail:opts.excluded.toLocaleString() + " files outside the GTA V folder were ignored. Picking the GTA V folder directly scans faster next time." });
+    }
+    if (opts.platformHint && s.platform && opts.platformHint !== s.platform){
+      findings.push({ sev:"warn", title:"Paths point at a different install than you picked",
+        detail:"Your setup says " + PLATFORM_LABEL[s.platform] + " but the pasted paths are from a " +
+          PLATFORM_LABEL[opts.platformHint] + " install. If you have GTA V installed twice, mods must go in the copy you actually launch." });
+    }
+
+    // Edition checks
+    var legacyMarkers = has("ragepluginhook.exe") || has("lspd first response.dll") ||
+      has("scripthookv.dll") || anyFile(function(f){ return f.ext === "asi" && f.folderStr === ""; }) ||
+      anyFile(function(f){ return f.folderStr.indexOf("plugins") === 0; });
+    if (s.edition === "enhanced" && legacyMarkers){
+      findings.push({ sev:"bad", title:"Legacy mods inside the Enhanced edition",
+        detail:"LSPDFR, RAGE Plugin Hook, ScriptHookV and .asi mods only run on GTA V Legacy — they will not load in Enhanced. Install them in your Legacy copy instead, and keep Enhanced clean." });
+    }
+    if (fullRoot && s.edition === "legacy" && enhancedExe && !rootExe){
+      findings.push({ sev:"bad", title:"This folder looks like Enhanced, not Legacy",
+        detail:"Found GTA5_Enhanced.exe and no GTA5.exe. You picked Legacy in Step 1 — either scan your Legacy folder, or change the edition pick if this is the install you meant." });
+    }
+    if (fullRoot && s.edition === "enhanced" && rootExe && !enhancedExe){
+      findings.push({ sev:"warn", title:"This folder looks like Legacy, not Enhanced",
+        detail:"Found GTA5.exe and no GTA5_Enhanced.exe. If this is the install you play, change the edition pick to Legacy — that’s the one mods run on." });
+    }
+    if (fullRoot && !rootExe && !enhancedExe){
+      findings.push({ sev:"warn", title:"No GTA5.exe in the scanned folder",
+        detail:"The game executable should sit in the folder you pick. Double-check you selected the GTA V install folder for your " +
+          PLATFORM_LABEL[s.platform] + " copy — a second install elsewhere is a classic cause of “my mods don’t load”." });
+    }
+
+    // Duplicates — scoped to files that actually load, so the hundreds of
+    // legitimately repeated game files (dlc.rpf etc.) stay quiet.
+    var loadable = active.filter(function(f){
+      return (f.ext === "dll" || f.ext === "asi") && knownPath(f) &&
+        f.folderStr.indexOf("mods") !== 0 && f.folderStr.indexOf("update") !== 0 &&
+        f.folderStr.indexOf("x64") !== 0;
+    });
+    var dupByBase = {}, dupByStem = {};
+    loadable.forEach(function(f){
+      (dupByBase[f.lower] = dupByBase[f.lower] || []).push(f);
+      var key = stemOf(f.base) + "." + f.ext;
+      (dupByStem[key] = dupByStem[key] || []).push(f);
+    });
+    Object.keys(dupByBase).forEach(function(k){
+      var g = dupByBase[k];
       if (g.length < 2) return;
-      var places = g.map(function(f){ return f.hasPath ? (f.folderStr || "GTA V root") : "listed twice"; });
-      var sev = (g[0].ext === "dll" || g[0].ext === "asi") ? "bad" : "warn";
-      findings.push({ sev:sev,
+      var places = g.map(function(f){ return f.folderStr || "GTA V root"; });
+      findings.push({ sev:"bad",
         title:"Duplicate: " + g[0].base + " ×" + g.length,
         detail:"Found in " + places.join("  •  ") + ". Two copies of the same " +
-          (g[0].ext === "dll" ? "plugin" : "file") +
+          (g[0].ext === "dll" ? "plugin" : "mod") +
           " can load twice or shadow each other — keep the one in the correct folder and delete the rest." });
     });
-    // same plugin, different versioned filenames
-    Object.keys(byStem).forEach(function(k){
-      var g = byStem[k];
+    Object.keys(dupByStem).forEach(function(k){
       var distinct = {};
-      g.forEach(function(f){ distinct[f.lower] = f.base; });
+      dupByStem[k].forEach(function(f){ distinct[f.lower] = f.base; });
       var list = Object.keys(distinct).map(function(x){ return distinct[x]; });
       if (list.length < 2) return;
-      // skip if this is just the exact-duplicate case already reported
       findings.push({ sev:"bad",
         title:"Multiple versions of the same file: " + list.join("  •  "),
         detail:"These look like different versions of one plugin/file. GTA will load whichever it finds first — delete all but the newest." });
     });
+    // Duplicate ELS vehicle XMLs
+    var elsXml = {};
+    active.forEach(function(f){
+      if (f.ext === "xml" && f.folderStr.indexOf("els") === 0)
+        (elsXml[f.lower] = elsXml[f.lower] || []).push(f);
+    });
+    Object.keys(elsXml).forEach(function(k){
+      if (elsXml[k].length < 2) return;
+      findings.push({ sev:"warn", title:"Duplicate ELS file: " + elsXml[k][0].base,
+        detail:"Found in " + elsXml[k].map(function(f){ return f.folderStr; }).join("  •  ") +
+          ". ELS reads pack_default by default — keep one copy per vehicle so you know which settings are live." });
+    });
 
-    // wrong-folder rules (only when a path was given)
-    files.forEach(function(f){
-      if (!f.hasPath) return;
+    // Wrong-folder rules, grouped so a big scan stays readable.
+    var groups = {};
+    function group(key, sev, title, file, detail){
+      var g = groups[key] || (groups[key] = { sev:sev, title:title, files:[], detail:detail });
+      g.files.push(file);
+    }
+    active.forEach(function(f){
+      if (!knownPath(f)) return;
+      if (opts.source === "paste" && !f.hasPath) return;
       var dir = f.folderStr;
-      var inPlugins = dir === "plugins";
-      var inLspdfrPlugins = dir === "plugins/lspdfr";
-      var inRoot = dir === "";
-      var inScripts = dir === "scripts" || dir.indexOf("scripts/") === 0;
-      var inMods = dir === "mods" || dir.indexOf("mods/") === 0;
-      var inEls = dir === "els" || dir.indexOf("els/") === 0;
+      var inRoot = dir === "", inPlugins = dir === "plugins",
+          inLspdfr = dir === "plugins/lspdfr",
+          inScripts = dir === "scripts" || dir.indexOf("scripts/") === 0,
+          inMods = dir === "mods" || dir.indexOf("mods/") === 0,
+          inEls = dir === "els" || dir.indexOf("els/") === 0;
 
-      if (f.lower === "lspd first response.dll" && !inPlugins){
-        findings.push({ sev:"bad", title:"LSPD First Response.dll is in the wrong folder",
-          detail:"It belongs in Plugins/ (not Plugins/LSPDFR, not the root). Found in: " + (dir || "GTA V root") + "." });
+      if (f.lower === "lspd first response.dll" && !inPlugins && f.hasPath || 
+          f.lower === "lspd first response.dll" && opts.source === "scan" && !inPlugins){
+        group("lspd-wrong", "bad", "LSPD First Response.dll is in the wrong folder", f,
+          "It belongs in Plugins/ — not Plugins/LSPDFR, not the root. LSPDFR will not load from anywhere else.");
       } else if (f.ext === "dll" && inPlugins && f.lower !== "lspd first response.dll"){
-        findings.push({ sev:"warn", title:f.base + " sits directly in Plugins/",
-          detail:"LSPDFR callouts and plugins belong in Plugins/LSPDFR/. Only LSPD First Response.dll lives directly in Plugins/. If this is a callout/plugin, move it down one folder." });
+        group("dll-plugins", "warn", "Plugin .dll files sitting directly in Plugins/", f,
+          "LSPDFR callouts and plugins belong in Plugins/LSPDFR/. Only LSPD First Response.dll lives directly in Plugins/ — anything else here is not loading as an LSPDFR plugin.");
       }
       if (f.ext === "asi" && !inRoot){
-        findings.push({ sev:"bad", title:f.base + " (.asi) is not in the GTA V root",
-          detail:".asi mods only load from the GTA V root folder. Found in: " + dir + " — move it to the root." });
+        group("asi-not-root", "bad", ".asi mods that aren’t in the GTA V root", f,
+          ".asi mods only load from the GTA V root folder, next to GTA5.exe. Move them there (or delete them if they’re spares — keep spares outside the GTA V folder).");
       }
-      if ((f.lower === "scripthookv.dll" || f.lower === "dinput8.dll" || f.lower === "ragepluginhook.exe") && !inRoot){
-        findings.push({ sev:"bad", title:f.base + " must be in the GTA V root",
-          detail:"Found in: " + dir + ". Loaders only work from the root, next to GTA5.exe." });
+      if ((f.lower === "scripthookv.dll" || f.lower === "dinput8.dll" ||
+           f.lower === "ragepluginhook.exe" || f.lower === "ragenativeui.dll" ||
+           f.lower === "lemonui.rage.dll") && !inRoot && f.hasPath){
+        group("loader-not-root", "bad", "Core files that must be in the GTA V root", f,
+          "Loaders and their libraries only work from the root, next to GTA5.exe.");
       }
-      if (f.ext === "dll" && inRoot && /callout|apex|stop the ped|ultimate backup|compulite|grammarpolice/i.test(f.base)){
-        findings.push({ sev:"warn", title:f.base + " is in the GTA V root",
-          detail:"LSPDFR plugins do not load from the root — this belongs in Plugins/LSPDFR/." });
+      if (f.lower === "lemonui.shvdn3.dll" && !inScripts && f.hasPath){
+        group("lemonui-shvdn", "warn", "LemonUI.SHVDN3.dll is not in scripts/", f,
+          "The ScriptHookVDotNet build of LemonUI belongs in the scripts/ folder, next to the scripts that use it.");
       }
-      if (f.ext === "xml" && inEls === false && (inRoot || inPlugins || inLspdfrPlugins) &&
-          !/gameconfig/i.test(f.base)){
-        findings.push({ sev:"info", title:f.base + " — if this is an ELS vehicle file, it belongs in ELS/pack_default/",
-          detail:"ELS reads vehicle XMLs from ELS/pack_default/, named after the vehicle model. Ignore this if the file is something else." });
+      if (f.ext === "dll" && (inRoot || inScripts) && KNOWN_LSPDFR_PLUGINS.test(f.base) &&
+          f.lower !== "lspd first response.dll" && f.lower !== "ragenativeui.dll"){
+        group("lspdfr-plugin-wrong", "warn", "LSPDFR plugins outside Plugins/LSPDFR/", f,
+          "LSPDFR plugins do not load from the root or scripts/ — they belong in Plugins/LSPDFR/.");
       }
-      if ((f.ext === "meta") && (inRoot || inPlugins || inLspdfrPlugins || inScripts)){
-        findings.push({ sev:"warn", title:f.base + " (.meta) outside the mods folder",
-          detail:"Vehicle .meta edits belong inside mods/…/data/ via OpenIV. A loose .meta here does nothing — or worse, overwrites an original." });
+      if (f.ext === "meta" && (inRoot || inPlugins || inLspdfr || inScripts)){
+        group("meta-loose", "warn", "Loose .meta files outside the mods folder", f,
+          "Vehicle .meta edits belong inside mods/…/data/ via OpenIV. A loose .meta here does nothing — or worse, overwrites an original.");
       }
       if (inMods && (f.ext === "asi" || f.ext === "dll")){
-        findings.push({ sev:"warn", title:f.base + " inside mods/",
-          detail:"Plugins and .asi files do not load from mods/. That folder is only for OpenIV game-file edits (vehicles, maps, meta)." });
+        group("mods-dll", "warn", "Plugins/.asi files inside mods/", f,
+          "Plugins and .asi files do not load from mods/. That folder is only for OpenIV game-file edits (vehicles, maps, meta).");
       }
-      if (f.ext === "dll" && inScripts && /lspdfr|callout/i.test(f.base)){
-        findings.push({ sev:"warn", title:f.base + " is in scripts/",
-          detail:"scripts/ is for ScriptHookVDotNet scripts. LSPDFR plugins belong in Plugins/LSPDFR/." });
+      if (f.ext === "xml" && has("els.asi") && (inRoot || inPlugins || inLspdfr) &&
+          !/gameconfig|dlclist|settings/i.test(f.base)){
+        group("els-xml-wrong", "info", "Possible ELS vehicle XMLs outside ELS/pack_default/", f,
+          "ELS reads vehicle XMLs from ELS/pack_default/, named after the vehicle model. Ignore this if these files are something else.");
+      }
+      if (f.ext === "rpf" && inRoot && !/^x64[a-w]\.rpf$/.test(f.lower) && f.lower !== "common.rpf"){
+        group("rpf-root", "warn", "Loose .rpf files in the GTA V root", f,
+          "Add-on packs load from mods/update/x64/dlcpacks/<pack>/dlc.rpf. A loose .rpf in the root is not loaded by the game.");
+      }
+      if ((f.ext === "oiv" || f.ext === "zip" || f.ext === "rar" || f.ext === "7z") &&
+          (inRoot || inPlugins || inLspdfr || inScripts)){
+        group("archive", "info", "Uninstalled packages/archives in the game folder", f,
+          ".oiv files install through OpenIV’s Package Installer; .zip/.rar/.7z archives need extracting. Until then, whatever is inside them is not in your game.");
+      }
+      if (f.size === 0 && RELEVANT_EXT[f.ext] && f.ext !== "log" && f.ext !== "txt"){
+        group("zero-byte", "bad", "Empty (0-byte) files — corrupt or incomplete", f,
+          "A 0-byte mod file usually means a failed download or copy. Re-download and replace it; the game may crash trying to load it.");
       }
     });
+    Object.keys(groups).forEach(function(k){
+      var g = groups[k];
+      var shown = g.files.slice(0, 6).map(function(f){
+        return f.display;
+      }).join("  •  ");
+      if (g.files.length > 6) shown += "  •  +" + (g.files.length - 6) + " more";
+      findings.push({ sev:g.sev,
+        title: g.title + (g.files.length > 1 ? " (" + g.files.length + ")" : ": " + g.files[0].base),
+        detail: shown + " — " + g.detail });
+    });
 
-    // known conflicts
+    // Known conflicts
     CONFLICT_PAIRS.forEach(function(pair){
-      var hasA = pair.a.some(function(n){ return names[n]; });
-      var hasB = pair.b.some(function(n){ return names[n]; });
-      if (hasA && hasB) findings.push({ sev:"warn", title:pair.title, detail:pair.detail });
+      var hasA = pair.a.some(function(n){ return has(n); });
+      var hasB = pair.b.some(function(n){ return has(n); });
+      if (hasA && hasB) findings.push({ sev:pair.sev, title:pair.title, detail:pair.detail });
     });
 
-    // old / deprecated plugins
-    files.forEach(function(f){
+    // Old / deprecated plugins
+    var oldSeen = {};
+    active.forEach(function(f){
       var note = OLD_PLUGINS[f.lower];
-      if (note) findings.push({ sev:"warn", title:"Old plugin: " + f.base, detail:note });
+      if (note && !oldSeen[f.lower]){
+        oldSeen[f.lower] = true;
+        findings.push({ sev:"warn", title:"Old plugin: " + f.base, detail:note });
+      }
     });
 
-    // outdated versions named in filenames
-    files.forEach(function(f){
+    // Outdated: version in filename
+    var versionSeen = {};
+    active.forEach(function(f){
       VERSION_FLOORS.forEach(function(v){
-        if (!v.match.test(f.base)) return;
+        if (!v.match.test(f.base) || versionSeen[v.name]) return;
         var m = f.base.match(/v?(\d+)\.(\d+)(?:\.(\d+))?/);
         if (!m) return;
         var got = [ +m[1], +m[2], +(m[3] || 0) ];
@@ -713,6 +1137,7 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
           (got[0] === floor[0] && (got[1] < floor[1] ||
           (got[1] === floor[1] && got[2] < floor[2])));
         if (older){
+          versionSeen[v.name] = true;
           findings.push({ sev:"warn",
             title:v.name + " looks outdated (" + got.join(".") + " in the filename)",
             detail:"Current setups expect " + v.name + " " + v.floor.join(".") +
@@ -720,84 +1145,579 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
         }
       });
     });
+    // Outdated: core file timestamps from a real scan
+    if (opts.source === "scan"){
+      CORE_AGE.forEach(function(c){
+        var f = (byBase[c.name] || [])[0];
+        if (!f || !f.lastModified) return;
+        var ageMonths = (Date.now() - f.lastModified) / (1000 * 60 * 60 * 24 * 30.44);
+        if (ageMonths > c.months){
+          var when = new Date(f.lastModified).toLocaleDateString(undefined,
+            { year:"numeric", month:"short", day:"numeric" });
+          findings.push({ sev:c.sev,
+            title:c.label + " hasn’t been updated since " + when,
+            detail:"If GTA V has updated since then, grab a fresh " + c.label +
+              " built for your current game version — stale core files are the top cause of crashes right after a game update. If your game is deliberately on an old build, ignore this." });
+        }
+      });
+    }
 
-    // missing pieces (only judge when the list looks like a real folder dump)
-    var hasAsi = files.some(function(f){ return f.ext === "asi"; });
-    if (files.length >= 6){
-      if (hasAsi && !names["dinput8.dll"] && !names["dsound.dll"]){
-        findings.push({ sev:"bad", title:"No ASI loader in the list",
-          detail:"You have .asi mods but no dinput8.dll — without the ASI loader none of them will load. Install ScriptHookV (it includes dinput8.dll) or enable the ASI Loader in OpenIV." });
+    // Missing pieces. Absence is only proof on a full-root scan; on a
+    // partial scan or pasted list these downgrade to "not seen" notes.
+    var missSev = fullRoot ? "bad" : "warn";
+    var notSeen = fullRoot ? "" : " (not seen in what was scanned — may just be outside it)";
+    var hasAsi = anyFile(function(f){ return f.ext === "asi" && f.folderStr === ""; }) ||
+                 (opts.source === "paste" && anyFile(function(f){ return f.ext === "asi"; }));
+    var lspdfrPlugins = countWhere(function(f){
+      return f.folderStr === "plugins/lspdfr" && f.ext === "dll";
+    });
+    var looksLspdfr = has("ragepluginhook.exe") || has("lspd first response.dll") || lspdfrPlugins > 0;
+
+    if (s.edition === "legacy"){
+      if (hasAsi && !has("dinput8.dll") && !has("dsound.dll")){
+        findings.push({ sev:missSev, title:"Missing ASI loader (dinput8.dll)" + notSeen,
+          detail:"You have .asi mods but no ASI loader — without dinput8.dll in the GTA V root none of them will load. Install ScriptHookV (it includes dinput8.dll) or enable the ASI Loader in OpenIV." });
       }
-      if (!names["lspd first response.dll"] && files.some(function(f){ return f.folderStr.indexOf("plugins") === 0; })){
-        findings.push({ sev:"warn", title:"LSPD First Response.dll not in the list",
-          detail:"If this is meant to be an LSPDFR setup, the core plugin is missing from Plugins/ — or your list only covered part of the folder." });
+      if (looksLspdfr && !has("ragepluginhook.exe")){
+        findings.push({ sev:missSev, title:"Missing RAGE Plugin Hook (RagePluginHook.exe)" + notSeen,
+          detail:"LSPDFR launches through RAGE Plugin Hook from the GTA V root. Without it, LSPDFR cannot start — reinstall LSPDFR/RPH or check your antivirus didn’t quarantine it." });
       }
-      if (names["els.asi"] && !files.some(function(f){ return f.folderStr.indexOf("els") === 0; })){
-        findings.push({ sev:"info", title:"ELS.asi present, no ELS vehicle XMLs listed",
-          detail:"ELS needs a matching XML per vehicle in ELS/pack_default/. If your list only covered the root, ignore this." });
+      if (looksLspdfr && !inFolder("lspd first response.dll", "plugins") &&
+          !has("lspd first response.dll")){
+        findings.push({ sev:missSev, title:"Missing LSPD First Response.dll" + notSeen,
+          detail:"The LSPDFR core plugin belongs in Plugins/. Without it there is no LSPDFR to load your callouts into — reinstall LSPDFR." });
       }
-      if (names["scripthookvdotnet.asi"] && !files.some(function(f){ return f.folderStr.indexOf("scripts") === 0; })){
-        findings.push({ sev:"info", title:"ScriptHookVDotNet present, no scripts/ files listed",
-          detail:"DotNet scripts live in the scripts/ folder. If you do not run any, ScriptHookVDotNet can be removed." });
+      if (looksLspdfr && !has("ragenativeui.dll")){
+        findings.push({ sev:fullRoot ? "warn" : "info", title:"RageNativeUI.dll not found" + notSeen,
+          detail:"LSPDFR and many plugins need RageNativeUI.dll in the GTA V root for their menus. If menus are missing or plugins fail to load, this is a likely cause." });
       }
+      if (has("scripthookvdotnet.asi") && !has("scripthookvdotnet3.dll") &&
+          !has("scripthookvdotnet2.dll")){
+        findings.push({ sev:missSev, title:"Missing ScriptHookVDotNet libraries" + notSeen,
+          detail:"ScriptHookVDotNet.asi needs ScriptHookVDotNet3.dll (and usually ScriptHookVDotNet2.dll) in the GTA V root. Reinstall ScriptHookVDotNet as a complete set." });
+      }
+      var scriptDlls = countWhere(function(f){ return f.folderStr === "scripts" && f.ext === "dll"; });
+      if (scriptDlls > 0 && !has("scripthookvdotnet.asi")){
+        findings.push({ sev:fullRoot ? "warn" : "info", title:"scripts/ has .dll scripts but no ScriptHookVDotNet" + notSeen,
+          detail:"DotNet scripts only load through ScriptHookVDotNet.asi in the root. Install it, or those scripts are doing nothing." });
+      }
+      if (has("els.asi") && !has("advancedhookv.dll")){
+        findings.push({ sev:fullRoot ? "warn" : "info", title:"ELS without AdvancedHookV.dll" + notSeen,
+          detail:"ELS needs AdvancedHookV.dll in the GTA V root. Without it ELS usually fails to start — reinstall ELS as a complete set." });
+      }
+      var elsXmlCount = countWhere(function(f){
+        return f.ext === "xml" && f.folderStr.indexOf("els") === 0;
+      });
+      if (has("els.asi") && elsXmlCount === 0){
+        findings.push({ sev:fullRoot ? "warn" : "info", title:"ELS.asi present, no ELS vehicle XMLs found" + notSeen,
+          detail:"ELS needs a matching XML per vehicle in ELS/pack_default/, named after the model. Without them, ELS cars have no light patterns." });
+      }
+      if (!has("els.asi") && elsXmlCount > 0){
+        findings.push({ sev:"warn", title:"ELS vehicle XMLs but no ELS.asi",
+          detail:"The XMLs in ELS/ only do something with ELS.asi (and AdvancedHookV.dll) in the GTA V root." });
+      }
+      if (has("heapadjuster.asi") && !inFolder("heapadjuster.ini", "")){
+        findings.push({ sev:"info", title:"HeapAdjuster.asi without HeapAdjuster.ini",
+          detail:"It will run on default values. The Heap Calculator below sizes it to your PC and mod count." });
+      }
+      if (has("packfilelimitadjuster.asi") && !inFolder("packfilelimitadjuster.ini", "")){
+        findings.push({ sev:"info", title:"PackfileLimitAdjuster.asi without its .ini",
+          detail:"It will run on default values. The Heap Calculator below sizes it to your add-on count." });
+      }
+    }
+
+    // Mods folder vs Step 1 answer
+    var modsFiles = countWhere(function(f){ return f.folderStr.indexOf("mods") === 0; });
+    var dlcPacks = {};
+    active.forEach(function(f){
+      var m = f.folderStr.match(/^mods\/update\/x64\/dlcpacks\/([^/]+)/);
+      if (m) dlcPacks[m[1]] = true;
+    });
+    var dlcPackNames = Object.keys(dlcPacks);
+    if (opts.source === "scan" && fullRoot){
+      if (s.mods === "yes" && modsFiles === 0){
+        findings.push({ sev:"warn", title:"You said mods folder: yes — but there’s no mods folder here",
+          detail:"Either this is a different GTA V copy than the one you mod (check the " +
+            PLATFORM_LABEL[s.platform] + " install you actually launch), or the mods folder was never created in OpenIV. Edits made without a mods folder get overwritten by game updates." });
+      }
+      if (s.mods === "no" && modsFiles > 0){
+        findings.push({ sev:"warn", title:"You said mods folder: no — but this install has one (" +
+            modsFiles.toLocaleString() + " files)",
+          detail:"Those OpenIV edits are part of your game when OpenIV.asi is installed. Worth knowing before troubleshooting: vehicle/map/meta changes live in mods/, not the original files." });
+      }
+    }
+    if (modsFiles > 0 && !has("openiv.asi")){
+      findings.push({ sev:missSev, title:"mods folder present but OpenIV.asi is missing" + notSeen,
+        detail:"Without OpenIV.asi (plus dinput8.dll) in the GTA V root, the game ignores everything in mods/ — add-on cars and meta edits simply won’t appear. Install the OpenIV ASI plugin from OpenIV → Tools → ASI Manager." });
+    }
+    if (dlcPackNames.length > 0){
+      var packsMissingRpf = dlcPackNames.filter(function(pack){
+        return !anyFile(function(f){
+          return f.folderStr === "mods/update/x64/dlcpacks/" + pack && f.lower === "dlc.rpf";
+        });
+      });
+      if (packsMissingRpf.length){
+        findings.push({ sev:"warn",
+          title:"Add-on pack folder(s) without dlc.rpf: " + packsMissingRpf.slice(0, 6).join(", "),
+          detail:"Each add-on in mods/update/x64/dlcpacks/ needs its dlc.rpf inside. An empty or incomplete pack folder usually means a half-finished install — and if it’s listed in dlclist.xml, it can crash loading." });
+      }
+      if (!anyFile(function(f){ return f.folderStr === "mods/update" && f.lower === "update.rpf"; })){
+        findings.push({ sev:"warn", title:"Add-on packs found, but no mods/update/update.rpf",
+          detail:"Add-ons only load when they’re listed in dlclist.xml inside mods/update/update.rpf. If your add-on cars don’t spawn, that’s the first place to check." });
+      }
+      if (dlcPackNames.length >= 10 && !has("heapadjuster.asi") &&
+          !has("packfilelimitadjuster.asi")){
+        findings.push({ sev:"warn", title:dlcPackNames.length + " add-on packs and no heap/packfile adjusters",
+          detail:"That many add-ons without HeapAdjuster + PackfileLimitAdjuster (and a gameconfig sized for them) is a classic texture-loss / ERR_FIL_PACK_1 recipe. The Heap Calculator below gives you values for your PC." });
+      }
+    }
+
+    if (backupCount > 0){
+      findings.push({ sev:"info", title:backupCount + " file(s) in backup/disabled folders or renamed off",
+        detail:"Those aren’t loaded by the game, which is fine if deliberate. Keeping spares outside the GTA V folder entirely makes troubleshooting cleaner." });
+    }
+
+    return { findings: findings, scopeLabel: scopeLabel, fullRoot: fullRoot,
+             dlcPackCount: dlcPackNames.length, lspdfrPlugins: lspdfrPlugins,
+             modsFiles: modsFiles };
+  }
+
+  /* ---------- built-in log check ---------- */
+  var LOG_PRIORITY = [
+    /^ragepluginhook\.log$/, /^scripthookvdotnet\.log$/, /^scripthookv\.log$/,
+    /^asiloader\.log$/, /^els\.log$/, /^reshade\.log$/, /^openiv\.log$/,
+    /^launcher\.log$/, /^socialclub.*\.log$/, /^ragepluginhook.*\.log$/
+  ];
+  function logPriority(f){
+    for (var i = 0; i < LOG_PRIORITY.length; i++){
+      if (LOG_PRIORITY[i].test(f.lower)) return i;
+    }
+    return 99;
+  }
+  function findLogCandidates(files){
+    return files.filter(function(f){
+      return f.ext === "log" && f.ref && !f.backup && logPriority(f) < 99 &&
+        (f.folderStr === "" || f.folderStr === "logs" || f.folderStr === "plugins");
+    }).sort(function(a, b){
+      var pa = logPriority(a) + (a.folderStr === "" ? 0 : 20);
+      var pb = logPriority(b) + (b.folderStr === "" ? 0 : 20);
+      if (pa !== pb) return pa - pb;
+      return (b.lastModified || 0) - (a.lastModified || 0);
+    }).slice(0, 6);
+  }
+
+  function analyzeLogText(name, text, size, lastModified){
+    var lines = text.split(/\r?\n/);
+    var findings = [];
+    var errorLines = lines.filter(function(l){
+      return /exception|fatal|crash|failed to|error/i.test(l);
+    });
+    var warnLines = lines.filter(function(l){ return /warning|warn\b/i.test(l); });
+    function has(re){ return re.test(text); }
+    function add(sev, title, detail){ findings.push({ sev:sev, title:title, detail:detail }); }
+
+    var assemblies = {};
+    var am;
+    var asmRe = /could not load file or assembly ['"]([^'",]+)/gi;
+    while ((am = asmRe.exec(text)) !== null) assemblies[am[1]] = true;
+    Object.keys(assemblies).slice(0, 3).forEach(function(a){
+      add("bad", "Missing dependency: " + a,
+        "A plugin tried to load " + a + " and it isn’t there (or is the wrong version). Reinstall the plugin that needs it, including every file it ships — dependencies usually belong in the GTA V root or Plugins/LSPDFR.");
+    });
+    var missingFiles = {};
+    var fm;
+    var fileRe = /could not find (?:file|a part of the path) ['"]([^'"]+)/gi;
+    while ((fm = fileRe.exec(text)) !== null) missingFiles[fm[1]] = true;
+    Object.keys(missingFiles).slice(0, 3).forEach(function(p){
+      add("bad", "File not found: " + p.split(/[\\/]/).pop(),
+        "The game or a plugin looked for " + p + " and it doesn’t exist. Check the install is complete and in the folder you actually launch.");
+    });
+    if (has(/unsupported game version|unknown game version|game version.*not supported|version.*is not supported/i)){
+      add("bad", "Game version not supported by a core file",
+        "GTA V updated past what ScriptHookV / RAGE Plugin Hook supports, or the reverse. Grab fresh core files built for your exact game version — don’t mix old and new.");
+    }
+    if (has(/err_fil_pack|packfile/i) && has(/err_|error|failed/i)){
+      add("bad", "Packfile limit hit (ERR_FIL_PACK)",
+        "Too many add-on packs for the current packfile limit. Raise PackfileLimitAdjuster and use a gameconfig sized for your add-on count — the Heap Calculator below works out values.");
+    }
+    if (has(/err_mem|out of memory|err_gfx|memory.*exceeded/i)){
+      add("bad", "Out of memory / graphics memory error",
+        "Usually heap limits too low for your mod count, or texture packs too heavy for your VRAM. Check HeapAdjuster + gameconfig values below, and drop texture quality a notch.");
+    }
+    var crashedPlugin = null;
+    var cm = text.match(/plugin ['"]([^'"]+)['"][^\n]*(?:crashed|terminated|has stopped)/i) ||
+             text.match(/unhandled exception[^\n]*?(?:in|from) (?:plugin )?['"]?([A-Za-z0-9 _.-]+)/i);
+    if (cm) crashedPlugin = cm[1].trim();
+    if (has(/lspd first response[^\n]*(?:crashed|terminated)|lspdfr[^\n]*has crashed/i)){
+      add("bad", "LSPDFR itself crashed",
+        "The log shows LSPD First Response terminating. Usually a plugin it loaded, an old core file, or a missing dependency — fix any red items above first, then test with callout plugins removed one group at a time.");
+    } else if (crashedPlugin){
+      add("bad", "Plugin crashed: " + crashedPlugin,
+        "Test without " + crashedPlugin + " first. If the crash stops, update it or replace it — and check it’s built for your LSPDFR version.");
+    } else if (has(/unhandled exception/i)){
+      add("bad", "Unhandled exception in the log",
+        "Something crashed hard enough to throw an unhandled exception. The last error line below is the place to start; the full Log Checker breaks the whole timeline down.");
+    }
+    if (has(/failed to load plugin|could not load plugin|plugin[^\n]*failed to load/i)){
+      add("warn", "A plugin failed to load",
+        "Check that plugin is in Plugins/LSPDFR (LSPDFR plugins) with all its dependency files, and built for your LSPDFR version.");
+    }
+    if (has(/access to the path.*denied|unauthorizedaccess|permission denied/i)){
+      add("warn", "Access denied writing/reading a file",
+        "Often antivirus blocking the game folder, or GTA V installed somewhere Windows protects. Add the GTA V folder to your antivirus exclusions and avoid running everything as admin as a permanent fix.");
+    }
+    if (has(/invalid (?:ped|vehicle|model)|model[^\n]*not (?:found|loaded)/i)){
+      add("warn", "Invalid/missing model referenced",
+        "A plugin or meta entry points at a vehicle/ped model that isn’t installed. Check add-on packs are in dlclist.xml and model names match exactly.");
+    }
+    var lastLoaded = null;
+    lines.forEach(function(l){
+      var m = l.match(/loading plugin[:\s"']+([^"'\n]+)/i) ||
+              l.match(/loaded plugin[:\s"']+([^"'\n]+)/i);
+      if (m) lastLoaded = m[1].trim();
+    });
+    var cleanShutdown = has(/shutting down|game exited|exiting game|unloading plugins|clean shutdown/i);
+    if (!cleanShutdown && errorLines.length > 0 && lastLoaded && !crashedPlugin){
+      add("info", "Last plugin loading before the log ends: " + lastLoaded,
+        "The log stops without a clean shutdown. If the game crashed or froze, test without " + lastLoaded + " first.");
+    }
+    if (!findings.length && errorLines.length === 0){
+      add("good", "No errors found in this log",
+        cleanShutdown
+          ? "The log ends with a clean shutdown — whatever went wrong, it isn’t recorded here. If the game still crashes, launch once more to generate a fresh log, then scan again."
+          : "Nothing in this log looks like a crash. If the game closed unexpectedly, the cause may be outside this log (driver, antivirus, another log) — check the other logs found, or run the full Log Checker.");
+    } else if (!findings.length){
+      add("warn", errorLines.length + " error line(s) in this log",
+        "No single known crash pattern matched. The last error line below is the best starting point; the full Log Checker gives an ordered fix plan.");
     }
 
     var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
     var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
-    var verdict = bad ? "Conflicts found — fix the red items first" :
-                  warn ? "No hard conflicts — a few things to check" :
-                         "Clean list — no conflicts found";
-    var summary = '<div class="verdict ' + (bad ? "bad" : warn ? "warn" : "good") + '" style="margin:16px 0">' +
-      "<h3>" + verdict + "</h3><p>" + files.length + " files checked • " +
-      bad + " must-fix • " + warn + " to check. Fix one group at a time and test in game between changes.</p></div>";
-    renderFindings(out, findings, summary);
-    $("conflictReportRow").hidden = false;
-    lastConflict = { findings: findings, count: files.length };
+    var verdict = bad ? "Crash / serious errors found" :
+                  warn ? "Errors to check" : "Looks clean";
+    var sev = bad ? "bad" : warn ? "warn" : "good";
+    var lastError = errorLines.length ? errorLines[errorLines.length - 1].trim() : "";
+    if (lastError.length > 300) lastError = lastError.slice(0, 300) + "…";
+    return {
+      name: name, verdict: verdict, sev: sev, findings: findings,
+      lineCount: lines.length, errorCount: errorLines.length,
+      warnCount: warnLines.length, lastError: lastError,
+      size: size, lastModified: lastModified
+    };
   }
 
-  $("analyzeConflicts").addEventListener("click", analyzeConflicts);
+  function readLogFile(fileRef, displayName){
+    var MAX = 1500000; // tail of the log is where the crash lives
+    var blob = fileRef.size > MAX ? fileRef.slice(fileRef.size - MAX) : fileRef;
+    return blob.text().then(function(text){
+      return analyzeLogText(displayName, text, fileRef.size, fileRef.lastModified);
+    });
+  }
+
+  function renderLogger(summaries, noteHtml){
+    var el = $("loggerResults");
+    var html = '<h3 class="logger-head">Built-in log check</h3>';
+    if (noteHtml) html += noteHtml;
+    summaries.forEach(function(sg){
+      var meta = sg.lineCount.toLocaleString() + " lines • " +
+        sg.errorCount + " error line(s) • " + sg.warnCount + " warning(s)";
+      if (sg.lastModified){
+        meta += " • last written " + new Date(sg.lastModified).toLocaleString(undefined,
+          { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+      }
+      html += '<div class="log-summary ' + sg.sev + '">' +
+        '<div class="ls-top"><span class="ls-name">' + esc(sg.name) + '</span>' +
+        '<span class="ls-badge">' + esc(sg.verdict) + '</span></div>' +
+        '<div class="ls-meta">' + esc(meta) + '</div>' +
+        '<ul class="ls-findings">' +
+        sg.findings.map(function(f){
+          return "<li><strong>" + esc(f.title) + "</strong>" +
+            (f.detail ? " — " + esc(f.detail) : "") + "</li>";
+        }).join("") + "</ul>" +
+        (sg.lastError
+          ? '<div class="ls-last-label">Last error line</div><div class="ls-last">' +
+            esc(sg.lastError) + "</div>"
+          : "") +
+        "</div>";
+    });
+    if (summaries.length){
+      html += '<p class="note">That’s the quick read. For the full timeline, health rating, and an ordered fix plan, run the same log through the ' +
+        '<a href="https://xpheremsicariox.github.io/ApexLogChecker/" target="_blank" rel="noopener">full Apex Log Checker</a>.</p>';
+    }
+    el.innerHTML = html;
+  }
+
+  function runLoggerOnFiles(files, source){
+    var candidates = findLogCandidates(files);
+    if (!candidates.length){
+      var listedLog = files.some(function(f){ return f.ext === "log"; });
+      renderLogger([], '<div class="finding warn"><span class="f-ico">!</span><div>' +
+        '<div class="f-title">' + (listedLog
+          ? "A log was listed, but a pasted list can’t be read"
+          : "No log files found in the scanned folder") + "</div>" +
+        '<div class="f-detail">' + (listedLog
+          ? "Use “Just check a log file” above and pick RagePluginHook.log from your GTA V root."
+          : "Launch GTA V once the way you normally play (RAGE Plugin Hook for LSPDFR) so it writes RagePluginHook.log in the GTA V root, then scan again — or use “Just check a log file” above.") +
+        "</div></div></div>");
+      return Promise.resolve([]);
+    }
+    $("loggerResults").innerHTML = '<h3 class="logger-head">Built-in log check</h3>' +
+      '<p class="hint">Reading ' + candidates.length + " log file(s) found in your folder…</p>";
+    return Promise.all(candidates.map(function(f){
+      return readLogFile(f.ref, f.display).catch(function(){
+        return analyzeLogText(f.display, "", f.size, f.lastModified);
+      });
+    })).then(function(summaries){
+      renderLogger(summaries, "");
+      return summaries;
+    });
+  }
+
+  /* ---------- results + report ---------- */
+  function renderScanResults(files, opts, result){
+    var findings = result.findings;
+    var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
+    var verdict = bad ? "Problems found — fix the red items first" :
+                  warn ? "No hard conflicts — a few things to check" :
+                         "Clean install — no conflicts found";
+    var folderCount = {};
+    files.forEach(function(f){ folderCount[f.folderStr] = true; });
+    var summary = '<div class="verdict ' + (bad ? "bad" : warn ? "warn" : "good") +
+      '" style="margin:20px 0 6px"><h3>' + verdict + "</h3><p>" +
+      esc(setupLabel(opts.setup)) + " • scanned: " + esc(result.scopeLabel) +
+      ". Fix one group at a time and test in game between changes.</p></div>" +
+      '<div class="scan-stats">' +
+      '<div class="scan-stat"><div class="ss-num">' + files.length.toLocaleString() +
+        '</div><div class="ss-label">Files scanned</div></div>' +
+      '<div class="scan-stat"><div class="ss-num">' + Object.keys(folderCount).length.toLocaleString() +
+        '</div><div class="ss-label">Folders</div></div>' +
+      '<div class="scan-stat"><div class="ss-num">' + bad +
+        '</div><div class="ss-label">Must fix</div></div>' +
+      '<div class="scan-stat"><div class="ss-num">' + warn +
+        '</div><div class="ss-label">To check</div></div>' +
+      '<div class="scan-stat"><div class="ss-num">' + result.lspdfrPlugins +
+        '</div><div class="ss-label">LSPDFR plugins</div></div>' +
+      '<div class="scan-stat"><div class="ss-num">' + result.dlcPackCount +
+        '</div><div class="ss-label">Add-on packs</div></div>' +
+      "</div>";
+    renderFindings($("conflictResults"), findings, summary);
+    $("conflictReportRow").hidden = false;
+    lastConflict = { findings: findings, count: files.length, setup: opts.setup,
+                     scopeLabel: result.scopeLabel, logSummaries: [] };
+  }
+
+  function finishScan(files, opts){
+    var result = analyzeInstall(files, opts);
+    renderScanResults(files, opts, result);
+    $("scanStatus").textContent = "Scan complete — " + files.length.toLocaleString() +
+      " files checked on your device. Nothing was uploaded.";
+    return runLoggerOnFiles(files, opts.source).then(function(summaries){
+      if (lastConflict) lastConflict.logSummaries = summaries;
+    });
+  }
+
+  /* ---------- Step 2: folder picker ---------- */
+  function collectFromDirectoryHandle(dirHandle, prefix, raw, progress){
+    var entries = [];
+    var iterator = dirHandle.values();
+    function next(){
+      return iterator.next().then(function(step){
+        if (step.done) return Promise.all(entries);
+        var entry = step.value;
+        var path = prefix ? prefix + "/" + entry.name : entry.name;
+        if (entry.kind === "directory"){
+          entries.push(collectFromDirectoryHandle(entry, path, raw, progress));
+        } else {
+          var ext = (entry.name.split(".").pop() || "").toLowerCase();
+          if (RELEVANT_EXT[ext]){
+            entries.push(entry.getFile().then(function(file){
+              raw.push({ path: path, ref: file, size: file.size,
+                         lastModified: file.lastModified });
+              progress(raw.length);
+            }).catch(function(){
+              raw.push({ path: path, ref: null, size: null, lastModified: null });
+            }));
+          } else {
+            raw.push({ path: path, ref: null, size: null, lastModified: null });
+            progress(raw.length);
+          }
+        }
+        return next();
+      });
+    }
+    return next();
+  }
+
+  $("scanFolderBtn").addEventListener("click", function(){
+    var setup = requireSetup();
+    if (!setup) return;
+    if (window.showDirectoryPicker){
+      var btn = $("scanFolderBtn");
+      btn.disabled = true;
+      $("scanStatus").textContent = "Pick your GTA V folder…";
+      window.showDirectoryPicker({ id: "apex-gta-v", mode: "read" })
+        .then(function(handle){
+          var raw = [];
+          var lastShown = 0;
+          $("scanStatus").textContent = "Scanning " + handle.name + "…";
+          return collectFromDirectoryHandle(handle, "", raw, function(n){
+            if (n - lastShown >= 500){
+              lastShown = n;
+              $("scanStatus").textContent = "Scanning… " + n.toLocaleString() + " files so far.";
+            }
+          }).then(function(){
+            var norm = normalizeScan(raw, handle.name, "picker");
+            return finishScan(norm.files, { setup: setup, source: "scan",
+              pickedName: handle.name, excluded: norm.excluded });
+          });
+        })
+        .catch(function(err){
+          if (err && err.name === "AbortError"){
+            $("scanStatus").textContent = "Scan cancelled — no folder was picked, nothing was scanned.";
+          } else {
+            // Picker unavailable/blocked in this browser: fall back.
+            $("folderInput").click();
+          }
+        })
+        .then(function(){ btn.disabled = false; });
+    } else {
+      $("folderInput").click();
+    }
+  });
+
+  $("folderInput").addEventListener("change", function(ev){
+    var setup = requireSetup();
+    var list = Array.prototype.slice.call(ev.target.files || []);
+    ev.target.value = "";
+    if (!setup || !list.length) return;
+    var pickedName = "";
+    var raw = list.map(function(file){
+      var path = file.webkitRelativePath || file.name;
+      if (!pickedName) pickedName = path.split("/")[0];
+      return { path: path, ref: file, size: file.size, lastModified: file.lastModified };
+    });
+    $("scanStatus").textContent = "Scanning " + raw.length.toLocaleString() + " files…";
+    var norm = normalizeScan(raw, pickedName, "webkit");
+    finishScan(norm.files, { setup: setup, source: "scan",
+      pickedName: pickedName, excluded: norm.excluded });
+  });
+
+  /* ---------- manual log check ---------- */
+  $("addLogBtn").addEventListener("click", function(){
+    $("logFileInput").click();
+  });
+  $("logFileInput").addEventListener("change", function(ev){
+    var list = Array.prototype.slice.call(ev.target.files || []).slice(0, 6);
+    ev.target.value = "";
+    if (!list.length) return;
+    $("scanStatus").textContent = "Reading log file(s) on your device…";
+    Promise.all(list.map(function(file){
+      return readLogFile(file, file.name);
+    })).then(function(summaries){
+      renderLogger(summaries, "");
+      $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
+      $("conflictReportRow").hidden = false;
+      if (lastConflict){
+        lastConflict.logSummaries = summaries;
+      } else {
+        lastConflict = { findings: [], count: 0, setup: getSetup(),
+                         scopeLabel: "log only", logSummaries: summaries };
+      }
+      $("loggerResults").scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+  });
+
+  /* ---------- paste fallback ---------- */
+  function analyzePasted(){
+    var setup = requireSetup();
+    if (!setup) return;
+    var parsed = parseFileList($("conflictInput").value);
+    if (!parsed.files.length){
+      $("conflictResults").innerHTML = '<div class="finding warn"><span class="f-ico">!</span><div>' +
+        '<div class="f-title">No files recognised</div>' +
+        '<div class="f-detail">Paste one filename or path per line — .dll, .asi, .ini, .xml, .meta and similar. Or use the folder scan above, or try the sample.</div></div></div>';
+      $("loggerResults").innerHTML = "";
+      $("conflictReportRow").hidden = true;
+      lastConflict = null;
+      return;
+    }
+    finishScan(parsed.files, { setup: setup, source: "paste",
+      pickedName: "", excluded: 0, platformHint: parsed.platformHint });
+  }
+  $("analyzeConflicts").addEventListener("click", analyzePasted);
   $("clearConflicts").addEventListener("click", function(){
     $("conflictInput").value = "";
     $("conflictResults").innerHTML = "";
+    $("loggerResults").innerHTML = "";
+    $("scanStatus").textContent = "";
     $("conflictReportRow").hidden = true;
     $("conflictToast").textContent = "";
     lastConflict = null;
   });
   $("sampleConflicts").addEventListener("click", function(){
+    [["setupPlatform","steam"],["setupEdition","legacy"],["setupMods","yes"]]
+      .forEach(function(pair){
+        var el = document.querySelector(
+          'input[name="' + pair[0] + '"][value="' + pair[1] + '"]');
+        if (el) el.checked = true;
+      });
+    updateSetupGuide();
     $("conflictInput").value = [
-      "Plugins/LSPDFR/LSPD First Response.dll",
-      "Plugins/ApexCallouts.dll",
-      "Plugins/LSPDFR/ApexCallouts.dll",
-      "Plugins/LSPDFR/StopThePed.dll",
-      "Plugins/LSPDFR/Traffic Policer.dll",
-      "Plugins/LSPDFR/NativeUI.dll",
-      "scripts/LemonUI.SHVDN3.dll",
-      "ELS.asi",
-      "plugins/HeapAdjuster.asi",
-      "HeapLimitAdjuster.asi",
-      "dinput8.dll",
-      "dsound.dll",
-      "ScriptHookV.dll",
-      "Menyoo.asi",
-      "SimpleTrainer.asi"
+      "Grand Theft Auto V/GTA5.exe",
+      "Grand Theft Auto V/Plugins/LSPD First Response.dll",
+      "Grand Theft Auto V/Plugins/ApexCallouts.dll",
+      "Grand Theft Auto V/Plugins/LSPDFR/ApexCallouts.dll",
+      "Grand Theft Auto V/Plugins/LSPDFR/StopThePed.dll",
+      "Grand Theft Auto V/Plugins/LSPDFR/Traffic Policer.dll",
+      "Grand Theft Auto V/Plugins/LSPDFR/NativeUI.dll",
+      "Grand Theft Auto V/scripts/LemonUI.SHVDN3.dll",
+      "Grand Theft Auto V/ELS.asi",
+      "Grand Theft Auto V/plugins/HeapAdjuster.asi",
+      "Grand Theft Auto V/HeapLimitAdjuster.asi",
+      "Grand Theft Auto V/dinput8.dll",
+      "Grand Theft Auto V/dsound.dll",
+      "Grand Theft Auto V/ScriptHookV.dll",
+      "Grand Theft Auto V/RagePluginHook.exe",
+      "Grand Theft Auto V/RagePluginHook.log",
+      "Grand Theft Auto V/Menyoo.asi",
+      "Grand Theft Auto V/SimpleTrainer.asi",
+      "Grand Theft Auto V/mods/update/x64/dlcpacks/apexpack/dlc.rpf"
     ].join("\n");
-    analyzeConflicts();
+    analyzePasted();
   });
   $("conflictFile").addEventListener("change", function(ev){
     var file = ev.target.files && ev.target.files[0];
     if (!file) return;
     file.text().then(function(t){
       $("conflictInput").value = t;
-      analyzeConflicts();
+      analyzePasted();
     });
     ev.target.value = "";
   });
   $("copyConflictReport").addEventListener("click", function(){
     if (!lastConflict) return;
-    copyText(
-      findingsReport("Mod Conflict Check", lastConflict.findings,
-        ["Files checked: " + lastConflict.count]),
-      $("conflictToast"), "Report copied — paste it in the Discord help channel.");
+    var header = [];
+    if (lastConflict.setup && setupComplete(lastConflict.setup))
+      header.push(setupLabel(lastConflict.setup));
+    if (lastConflict.count)
+      header.push("Files checked: " + lastConflict.count.toLocaleString() +
+        " (" + lastConflict.scopeLabel + ")");
+    var text = findingsReport("Install & Conflict Scan", lastConflict.findings, header);
+    var logs = lastConflict.logSummaries || [];
+    if (logs.length){
+      text += "\n\n**Built-in log check**";
+      logs.forEach(function(sg){
+        text += "\n• " + sg.name + ": **" + sg.verdict + "** (" +
+          sg.errorCount + " error line(s))";
+        sg.findings.slice(0, 4).forEach(function(f){
+          var mark = f.sev === "bad" ? "❌" : f.sev === "warn" ? "⚠️" :
+                     f.sev === "good" ? "✅" : "ℹ️";
+          text += "\n" + mark + " " + f.title;
+        });
+      });
+    }
+    copyText(text, $("conflictToast"), "Report copied — paste it in the Discord help channel.");
   });
 
   /* ================================================================
