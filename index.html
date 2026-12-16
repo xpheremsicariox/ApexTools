@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Apex Tools Hub — APEX HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f3; --panel:#ffffff; --panel2:#f4f6f8; --ink:#14181f; --muted:#5b6572;
+  --line:#d8dde4; --red:#c8102e; --red-dark:#8f0a20; --gold:#b8860b;
+  --green:#137a3f; --green-bg:#e2f3e8; --amber:#9a6200; --amber-bg:#fdf0d3;
+  --miss:#b4232a; --miss-bg:#fde7e8; --code-bg:#11151c; --code-ink:#d7e0ea;
+  --hero-bg:#0b0e13; --hero-ink:#f2f4f7; --shadow:0 10px 28px rgba(16,20,28,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b0e13; --panel:#141922; --panel2:#1a212d; --ink:#eef1f5; --muted:#9aa6b4;
+    --line:#28313f; --red:#e8263f; --red-dark:#ff5a6e; --gold:#e3b341;
+    --green:#4ade80; --green-bg:#12291b; --amber:#fbbf24; --amber-bg:#2b2110;
+    --miss:#ff7a82; --miss-bg:#2e1418; --code-bg:#0a0d12; --code-ink:#d7e0ea;
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,a,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:var(--red-dark)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(115deg,transparent 62%,rgba(200,16,46,.28) 62.2%,rgba(200,16,46,.28) 66%,transparent 66.2%),
+    linear-gradient(115deg,transparent 70%,rgba(227,179,65,.16) 70.2%,rgba(227,179,65,.16) 72.5%,transparent 72.7%),
+    radial-gradient(560px 300px at 85% -10%,rgba(200,16,46,.22),transparent 65%);}
+.hero-in{position:relative;max-width:880px;margin:0 auto;padding:34px 16px 26px}
+.brand{display:flex;align-items:center;gap:12px}
+.shield{flex:0 0 auto;width:46px;height:52px}
+.brand-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;letter-spacing:.14em;line-height:1}
+.brand-sub{font-size:12.5px;letter-spacing:.32em;color:#c8d0da;font-weight:600;margin-top:3px}
+.hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;
+  font-size:clamp(44px,11vw,76px);line-height:.98;margin:26px 0 10px;letter-spacing:.01em;text-transform:uppercase}
+.hero h1 .accent{color:#ff3b52}
+.hero p.lede{margin:0 0 22px;font-size:18px;color:#c8d0da;max-width:34em}
+.quick{display:flex;flex-wrap:wrap;gap:9px}
+.quick a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;
+  border:1px solid #39434f;border-radius:999px;color:var(--hero-ink);text-decoration:none;
+  font-weight:600;font-size:15px;background:rgba(255,255,255,.04)}
+.quick a:active{background:rgba(255,255,255,.12)}
+.quick svg{width:17px;height:17px;flex:0 0 auto}
+
+/* ---------- Sections ---------- */
+section{margin-top:34px;scroll-margin-top:14px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--red);
+  border:1.5px solid var(--red);border-radius:6px;padding:1px 7px;transform:translateY(-3px)}
+h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:700;letter-spacing:.03em;
+  text-transform:uppercase;margin:0;line-height:1.05}
+.sec-sub{color:var(--muted);margin:0 0 16px;max-width:38em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:20px;box-shadow:var(--shadow)}
+@media(max-width:560px){.card{padding:16px}}
+
+/* Log checker */
+.log-card{display:flex;gap:18px;align-items:flex-start}
+.log-ico{flex:0 0 auto;width:56px;height:56px;border-radius:14px;background:var(--red);
+  display:grid;place-items:center;color:#fff}
+.log-ico svg{width:30px;height:30px}
+.log-card h3{margin:2px 0 4px;font-size:21px}
+.log-card p{margin:0 0 6px;color:var(--muted)}
+.log-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+  padding:11px 22px;border-radius:12px;border:1px solid transparent;font-weight:700;
+  font-size:16px;text-decoration:none;transition:transform .08s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+@media(prefers-color-scheme:dark){.btn-red:hover{background:#c8102e}}
+.btn-ghost{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+/* Install checker */
+.progress-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.progress-track{flex:1;height:12px;border-radius:999px;background:var(--panel2);
+  border:1px solid var(--line);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--green);border-radius:999px;
+  transition:width .35s ease}
+.progress-label{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;white-space:nowrap}
+.group-title{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.group-title:first-of-type{margin-top:4px}
+.check-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;
+  background:var(--panel)}
+.check-item[data-state="have"]{border-color:var(--green);background:var(--green-bg)}
+.check-item[data-state="missing"]{border-color:var(--miss);background:var(--miss-bg)}
+.check-item[data-state="skip"]{opacity:.62}
+.ci-top{display:flex;align-items:flex-start;gap:10px}
+.ci-name{font-weight:700;font-size:17px;line-height:1.3}
+.req{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:2.5px 8px;border-radius:5px;margin-top:2px}
+.req.core{background:var(--red);color:#fff}
+.req.opt{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.ci-where{color:var(--muted);font-size:14.5px;margin:3px 0 0}
+.ci-where code{font-family:"JetBrains Mono",monospace;font-size:13px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.seg{display:flex;gap:8px;margin-top:12px}
+.seg button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--panel);color:var(--muted);font-weight:700;font-size:15px;padding:8px 4px}
+.seg button[aria-pressed="true"][data-v="have"]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button[aria-pressed="true"][data-v="missing"]{background:var(--miss);border-color:var(--miss);color:#fff}
+@media(prefers-color-scheme:dark){
+  .seg button[aria-pressed="true"][data-v="have"]{color:#0b1a10}
+  .seg button[aria-pressed="true"][data-v="missing"]{color:#2b0d10}
+}
+.seg button[aria-pressed="true"][data-v="skip"]{background:var(--panel2);color:var(--ink);border-color:var(--muted)}
+.verdict{border-radius:14px;padding:16px 18px;margin-top:18px;border:1px solid var(--line);
+  background:var(--panel2)}
+.verdict.good{border-color:var(--green);background:var(--green-bg)}
+.verdict.bad{border-color:var(--miss);background:var(--miss-bg)}
+.verdict.warn{border-color:var(--amber);background:var(--amber-bg)}
+.verdict h3{margin:0 0 4px;font-size:19px}
+.verdict p{margin:0;color:var(--muted)}
+.verdict ul{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.verdict li{margin:3px 0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:560px){.field-row{grid-template-columns:1fr}}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions .btn{flex:1 1 auto}
+.toast{margin-top:12px;font-weight:600;color:var(--green);min-height:1.5em}
+
+/* Config builder */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;min-height:50px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--panel);color:var(--muted);font-weight:700;font-size:15.5px;padding:8px 6px;
+  font-family:"JetBrains Mono",monospace}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggle-row{display:flex;align-items:center;gap:14px;border:1px solid var(--line);
+  border-radius:14px;padding:13px 16px;margin-bottom:10px;background:var(--panel);cursor:pointer}
+.toggle-row .t-text{flex:1;min-width:0}
+.t-name{font-weight:700;font-size:16.5px;line-height:1.3}
+.t-desc{color:var(--muted);font-size:14px;margin-top:1px}
+.switch{position:relative;flex:0 0 auto;width:56px;height:32px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:var(--line);
+  transition:background .18s ease;pointer-events:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .18s ease}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{left:27px}
+.switch input:focus-visible + .track{outline:2px solid var(--red);outline-offset:2px}
+.mini-actions{display:flex;gap:8px;margin:4px 0 14px}
+.mini-actions button{min-height:40px;padding:6px 16px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;font-size:14.5px}
+pre.preview{background:var(--code-bg);color:var(--code-ink);border-radius:14px;
+  padding:16px;margin:16px 0 0;overflow-x:auto;font-family:"JetBrains Mono",monospace;
+  font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.dest{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+.dest code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--ink)}
+
+/* Links */
+.link-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.link-grid{grid-template-columns:1fr}}
+.link-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;
+  box-shadow:var(--shadow)}
+.link-card:active{transform:scale(.99)}
+.link-card .lc-top{display:flex;align-items:center;gap:11px}
+.link-card .lc-ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.link-card .lc-ico svg{width:23px;height:23px}
+.lc-discord{background:#5865f2}
+.lc-patreon{background:#ff424d}
+.link-card h3{margin:0;font-size:20px}
+.link-card p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.link-card .lc-go{margin-top:12px;font-weight:700;color:var(--red-dark)}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:14px;text-align:center}
+footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
+  color:var(--ink);font-size:16px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <svg class="shield" viewBox="0 0 46 52" aria-hidden="true">
+        <path d="M23 1 43 7v18c0 13-8.5 21.5-20 26C11.5 46.5 3 38 3 25V7Z" fill="none" stroke="#e8263f" stroke-width="3"/>
+        <path d="M23 12 33 38h-6.4l-1.7-5H20.7L19 38h-6.4Zm0 10.6-2 5.6h4Z" fill="#f2f4f7"/>
+      </svg>
+      <div>
+        <div class="brand-name">APEX HQ</div>
+        <div class="brand-sub">PHEREM SICARIO</div>
+      </div>
+    </div>
+    <h1>Apex <span class="accent">Tools</span> Hub</h1>
+    <p class="lede">Crash fix, install check, and config builder for GTA&nbsp;V / LSPDFR — right from your phone. No downloads to run, nothing uploaded.</p>
+    <nav class="quick" aria-label="Tools">
+      <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
+      <a href="#install-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg>Install Checker</a>
+      <a href="#config-builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>Config Builder</a>
+      <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>Discord &amp; Patreon</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. LOG CHECKER -->
+  <section id="log-checker">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Log Checker</h2></div>
+    <p class="sec-sub">Crashed? Start here. Drop in any GTA V log and get a plain-English verdict, what most likely went wrong, and what to try first.</p>
+    <div class="card">
+      <div class="log-card">
+        <div class="log-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/></svg>
+        </div>
+        <div>
+          <h3>Apex Log Checker</h3>
+          <p>Upload or paste your log on phone or PC — no program to install. Health rating, ordered fix plan, worst-first findings, and a ready-to-paste Discord report.</p>
+          <div class="log-tags">
+            <span class="tag">RagePluginHook</span><span class="tag">LSPDFR</span>
+            <span class="tag">ScriptHookV</span><span class="tag">ScriptHookVDotNet</span>
+            <span class="tag">ELS</span><span class="tag">ASI / OpenIV</span>
+            <span class="tag">ReShade</span><span class="tag">FiveM</span>
+            <span class="tag">Launcher / Social Club</span><span class="tag">RAGE MP / alt:V</span>
+          </div>
+          <a class="btn btn-red" href="https://xpheremsicariox.github.io/ApexLogChecker/" target="_blank" rel="noopener">
+            Open Apex Log Checker
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="note">Your log stays on your device — the check runs in your browser and nothing is uploaded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INSTALL CHECKER -->
+  <section id="install-checker">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Install Checker</h2></div>
+    <p class="sec-sub">Walk your GTA V folder top to bottom and mark what you have. You get a verdict, the next fix in order, and a report you can paste straight into Discord help.</p>
+    <div class="card">
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0 / 12 checked</div>
+      </div>
+
+      <div id="checklist"></div>
+
+      <div class="verdict" id="verdict" aria-live="polite">
+        <h3>Start checking</h3>
+        <p>Mark each item as you look in your GTA V folder. Core items are the ones LSPDFR cannot run without.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-gta">GTA V build <span style="color:var(--muted);font-weight:400">(if you know it)</span></label>
+          <input id="f-gta" type="text" inputmode="numeric" placeholder="e.g. 1.0.3889.0" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-problem">What happens?</label>
+          <select id="f-problem">
+            <option value="">Just checking my install</option>
+            <option>Game crashes on launch</option>
+            <option>Crashes going on duty</option>
+            <option>Crashes during a callout / pursuit</option>
+            <option>Textures disappearing</option>
+            <option>Plugin / callouts not loading</option>
+            <option>Very low FPS / stutter</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-red" id="copyReport" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Discord report
+        </button>
+        <button class="btn btn-ghost" id="resetCheck" type="button">Reset</button>
+      </div>
+      <div class="toast" id="checkToast" aria-live="polite"></div>
+      <p class="note">Paste the report in the Discord help channel so nobody has to guess your setup. Everything here runs on your device.</p>
+    </div>
+  </section>
+
+  <!-- 3. CONFIG BUILDER -->
+  <section id="config-builder">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Config Builder</h2></div>
+    <p class="sec-sub">Flip the toggles, then download or copy the finished .ini. No hand-editing, no typos.</p>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Config file">
+        <button type="button" role="tab" id="tab-felony" aria-selected="true">FelonyDispatch.ini</button>
+        <button type="button" role="tab" id="tab-apex" aria-selected="false">ApexHookV.ini</button>
+      </div>
+
+      <div id="panel-felony">
+        <div class="mini-actions">
+          <button type="button" id="allOn">All callouts on</button>
+          <button type="button" id="allOff">All callouts off</button>
+        </div>
+        <div id="felonyToggles"></div>
+        <p class="dest">Goes beside the DLL at <code>Plugins/LSPDFR/FelonyDispatch.ini</code>. Restart LSPDFR (or go off and back on duty) after changing it. A missing file or missing key means that callout stays enabled.</p>
+      </div>
+
+      <div id="panel-apex" hidden>
+        <label class="toggle-row">
+          <span class="t-text">
+            <span class="t-name">Allow unverified game build</span>
+            <span class="t-desc">Let ApexHookV run on a GTA V build that has not been verified yet. Leave on for tester builds.</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="apexUnverified" checked>
+            <span class="track"></span>
+          </span>
+        </label>
+        <div class="field" style="margin-top:14px">
+          <label for="apexDisabled">Disabled plugins <span style="color:var(--muted);font-weight:400">(comma-separated, leave blank for none)</span></label>
+          <input id="apexDisabled" type="text" placeholder="e.g. ApexSample.dll" autocomplete="off">
+        </div>
+        <p class="dest">Goes at <code>ApexHookV/ApexHookV.ini</code>, next to the <code>addons</code> folder. Restart the game after changing it.</p>
+      </div>
+
+      <pre class="preview" id="iniPreview" aria-label="Generated config preview"></pre>
+
+      <div class="actions">
+        <button class="btn btn-red" id="downloadIni" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+          <span id="downloadLabel">Download FelonyDispatch.ini</span>
+        </button>
+        <button class="btn btn-ghost" id="copyIni" type="button">Copy config</button>
+      </div>
+      <div class="toast" id="iniToast" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 4. LINKS -->
+  <section id="links">
+    <div class="sec-head"><span class="sec-num">04</span><h2>APEX HQ</h2></div>
+    <p class="sec-sub">Help, tester builds, and every Apex release live in these two places.</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://discord.gg/JPfVURdYNN" target="_blank" rel="noopener">
+        <span class="lc-top">
+          <span class="lc-ico lc-discord" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.6 2.3 15.6 15.6 0 0 0-13.6 0A18 18 0 0 1 10.8 3.4L10.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 2.2 18.1a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-3.8-13.7ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/></svg>
+          </span>
+          <h3>Discord — APEX HQ</h3>
+        </span>
+        <p>Help channels, tester reports, guides, and announcements. Paste your install or log report there.</p>
+        <span class="lc-go">Join the Discord →</span>
+      </a>
+      <a class="link-card" href="https://www.patreon.com/pherem" target="_blank" rel="noopener">
+        <span class="lc-top">
+          <span class="lc-ico lc-patreon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 3a6.3 6.3 0 1 1 0 12.6A6.3 6.3 0 0 1 15.4 3ZM3 3h3.4v18H3Z"/></svg>
+          </span>
+          <h3>Patreon — PHEREM SICARIO</h3>
+        </span>
+        <p>Apex Visuals, ApexTactics, tester builds, and every release — free posts included.</p>
+        <span class="lc-go">Open Patreon →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">APEX HQ · PHEREM SICARIO</div>
+    <p>GTA V / LSPDFR tools for the community. Every tool on this page runs on your device.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Install checker ---------------- */
+  var GROUPS = [
+    { title:"Core — LSPDFR needs these", items:[
+      { id:"gtav", name:"GTA V Legacy (Story Mode)", core:true,
+        where:"Launches clean on its own first. Story Mode build — not Enhanced, not Online.",
+        fix:"Get GTA V Legacy launching clean in Story Mode before adding any mods." },
+      { id:"lspdfr", name:"LSPDFR", core:true,
+        where:"<code>lspdfr</code> folder + <code>Plugins/LSPD First Response.dll</code> in your GTA V folder.",
+        fix:"Install LSPDFR into the GTA V folder so Plugins/LSPD First Response.dll exists." },
+      { id:"rph", name:"RAGE Plugin Hook", core:true,
+        where:"<code>RAGEPluginHook.exe</code> in the GTA V root. Launch the game through it for LSPDFR.",
+        fix:"Install RAGE Plugin Hook in the GTA V root and launch through RAGEPluginHook.exe." },
+      { id:"plugins-folder", name:"Plugins/LSPDFR folder", core:true,
+        where:"<code>Plugins/LSPDFR</code> exists — Apex and callout DLLs live here, not in the root.",
+        fix:"Create Plugins/LSPDFR and move callout/plugin DLLs into it." }
+    ]},
+    { title:"Loaders & memory", items:[
+      { id:"shv", name:"ScriptHookV", core:false,
+        where:"<code>ScriptHookV.dll</code> + <code>dinput8.dll</code> in the GTA V root. Needed for .asi mods.",
+        fix:"Add ScriptHookV.dll and dinput8.dll to the GTA V root for .asi mods." },
+      { id:"shvdn", name:"ScriptHookVDotNet", core:false,
+        where:"<code>ScriptHookVDotNet.asi</code> in root + a <code>scripts</code> folder. Only if you run .NET scripts.",
+        fix:"Add ScriptHookVDotNet if any of your scripts need the scripts folder." },
+      { id:"openiv", name:"OpenIV + ASI Loader", core:false,
+        where:"OpenIV installed, ASI Loader + OpenIV.asi enabled in OpenIV's ASI Manager.",
+        fix:"Install OpenIV and enable ASI Loader + OpenIV.asi in its ASI Manager." },
+      { id:"mods-folder", name:"mods folder", core:false,
+        where:"A <code>mods</code> folder in the GTA V root — vehicle/map edits go here, never in the original files.",
+        fix:"Create a mods folder and keep all OpenIV edits inside it." },
+      { id:"heap", name:"HeapAdjuster + gameconfig", core:false,
+        where:"<code>HeapAdjuster.asi</code> in root + a gameconfig matched to your game build. Stops memory crashes with add-on cars.",
+        fix:"Add HeapAdjuster.asi and a gameconfig for your exact game build." },
+      { id:"packfile", name:"Packfile Limit Adjuster", core:false,
+        where:"<code>PackfileLimitAdjuster.asi</code> in root. Needed once you stack lots of add-on packs.",
+        fix:"Add Packfile Limit Adjuster if you run many add-on vehicles/packs." }
+    ]},
+    { title:"Apex & common plugins", items:[
+      { id:"apexcommon", name:"ApexCommon", core:false,
+        where:"<code>Plugins/LSPDFR/ApexCommon.dll</code> — shared backbone for Apex plugins that use it.",
+        fix:"Drop ApexCommon.dll into Plugins/LSPDFR for Apex plugins that need it." },
+      { id:"lemonui", name:"LemonUI / NativeUI", core:false,
+        where:"<code>LemonUI.SHVDN3.dll</code> (or NativeUI) where your menu plugins expect it — usually <code>scripts</code> or <code>Plugins/LSPDFR</code>.",
+        fix:"Add the LemonUI/NativeUI build your menu plugins ask for." }
+    ]}
+  ];
+
+  var state = {}; // id -> "have" | "missing" | "skip"
+  var allItems = [];
+  GROUPS.forEach(function(g){ g.items.forEach(function(it){ allItems.push(it); }); });
+
+  var listEl = document.getElementById("checklist");
+  GROUPS.forEach(function(g){
+    var h = document.createElement("div");
+    h.className = "group-title";
+    h.textContent = g.title;
+    listEl.appendChild(h);
+    g.items.forEach(function(it){
+      var box = document.createElement("div");
+      box.className = "check-item";
+      box.id = "item-" + it.id;
+      box.innerHTML =
+        '<div class="ci-top"><span class="ci-name"></span>' +
+        '<span class="req ' + (it.core ? "core" : "opt") + '">' + (it.core ? "Core" : "Optional") + '</span></div>' +
+        '<p class="ci-where">' + it.where + '</p>' +
+        '<div class="seg" role="group" aria-label="Status for ' + it.name + '">' +
+          '<button type="button" data-v="have" aria-pressed="false">✓ Have it</button>' +
+          '<button type="button" data-v="missing" aria-pressed="false">✕ Missing</button>' +
+          '<button type="button" data-v="skip" aria-pressed="false">— Skip</button>' +
+        '</div>';
+      box.querySelector(".ci-name").textContent = it.name;
+      box.querySelectorAll(".seg button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var v = btn.getAttribute("data-v");
+          if (state[it.id] === v) { delete state[it.id]; }
+          else { state[it.id] = v; }
+          renderCheck();
+        });
+      });
+      listEl.appendChild(box);
+    });
+  });
+
+  var verdictEl = document.getElementById("verdict");
+  function renderCheck(){
+    allItems.forEach(function(it){
+      var box = document.getElementById("item-" + it.id);
+      var v = state[it.id] || "";
+      if (v) { box.setAttribute("data-state", v); } else { box.removeAttribute("data-state"); }
+      box.querySelectorAll(".seg button").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false");
+      });
+    });
+
+    var checked = allItems.filter(function(it){ return state[it.id]; }).length;
+    var pct = Math.round(checked / allItems.length * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = checked + " / " + allItems.length + " checked";
+    document.getElementById("progressTrack").setAttribute("aria-valuenow", String(pct));
+
+    var missingCore = allItems.filter(function(it){ return it.core && state[it.id] === "missing"; });
+    var missingOpt  = allItems.filter(function(it){ return !it.core && state[it.id] === "missing"; });
+    var uncheckedCore = allItems.filter(function(it){ return it.core && !state[it.id]; });
+
+    verdictEl.className = "verdict";
+    if (missingCore.length){
+      verdictEl.classList.add("bad");
+      verdictEl.innerHTML = "<h3>Core piece missing — fix this first</h3>" +
+        "<p>LSPDFR will not run right until these are in place:</p><ul>" +
+        missingCore.map(function(it){ return "<li><strong>" + it.name + "</strong> — " + it.fix + "</li>"; }).join("") +
+        "</ul>";
+    } else if (checked === allItems.length && !missingOpt.length){
+      verdictEl.classList.add("good");
+      verdictEl.innerHTML = "<h3>Install looks complete</h3>" +
+        "<p>Core and extras are all in place. Still crashing? Run your log through the Apex Log Checker above — the answer is in there.</p>";
+    } else if (missingOpt.length && !uncheckedCore.length){
+      verdictEl.classList.add("warn");
+      verdictEl.innerHTML = "<h3>Core is good — extras to add</h3>" +
+        "<p>These are not blockers for LSPDFR itself, but they are the usual crash causes:</p><ul>" +
+        missingOpt.map(function(it){ return "<li><strong>" + it.name + "</strong> — " + it.fix + "</li>"; }).join("") +
+        "</ul>";
+    } else if (checked > 0){
+      verdictEl.innerHTML = "<h3>Keep going</h3><p>" +
+        (uncheckedCore.length
+          ? "Still to check (core): " + uncheckedCore.map(function(it){ return it.name; }).join(", ") + "."
+          : "Core items are covered. Finish the rest for the full picture.") + "</p>";
+    } else {
+      verdictEl.innerHTML = "<h3>Start checking</h3>" +
+        "<p>Mark each item as you look in your GTA V folder. Core items are the ones LSPDFR cannot run without.</p>";
+    }
+  }
+  renderCheck();
+
+  function checkReport(){
+    var lines = ["**APEX HQ — Install Check**"];
+    var build = document.getElementById("f-gta").value.trim();
+    var problem = document.getElementById("f-problem").value;
+    if (build) lines.push("GTA V build: " + build);
+    if (problem) lines.push("Problem: " + problem);
+    lines.push("");
+    GROUPS.forEach(function(g){
+      lines.push("**" + g.title + "**");
+      g.items.forEach(function(it){
+        var mark = state[it.id] === "have" ? "✅" :
+                   state[it.id] === "missing" ? "❌" :
+                   state[it.id] === "skip" ? "➖" : "❔";
+        lines.push(mark + " " + it.name + (it.core ? " (core)" : ""));
+      });
+      lines.push("");
+    });
+    var missingCore = allItems.filter(function(it){ return it.core && state[it.id] === "missing"; });
+    if (missingCore.length){
+      lines.push("⚠️ Missing core: " + missingCore.map(function(it){ return it.name; }).join(", "));
+    } else if (allItems.every(function(it){ return state[it.id]; })){
+      lines.push("Install check complete — no core pieces missing.");
+    }
+    return lines.join("\n").trim();
+  }
+
+  function copyText(text, toastEl, okMsg){
+    function done(){ toastEl.textContent = okMsg; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toastEl.textContent = "Copy blocked — long-press the text to copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  document.getElementById("copyReport").addEventListener("click", function(){
+    copyText(checkReport(), document.getElementById("checkToast"),
+      "Report copied — paste it in the Discord help channel.");
+  });
+  document.getElementById("resetCheck").addEventListener("click", function(){
+    state = {};
+    document.getElementById("f-gta").value = "";
+    document.getElementById("f-problem").selectedIndex = 0;
+    document.getElementById("checkToast").textContent = "";
+    renderCheck();
+  });
+
+  /* ---------------- Config builder ---------------- */
+  var CALLOUTS = [
+    { key:"OfficerDown",       name:"Officer Down",        desc:"Assess the officer, request emergency units, interview a witness." },
+    { key:"ArmedCarjacking",   name:"Armed Carjacking",    desc:"Get the plate, locate the sedan, resolve the pursuit." },
+    { key:"HoldTheLine",       name:"Hold the Line",       desc:"Store robbery — confirm the clerk is safe, contact the suspect." },
+    { key:"WitnessUnderThreat",name:"Witness Under Threat",desc:"Escort the witness from Pink Cage Motel to the detective." },
+    { key:"NoiseComplaint",    name:"Noise Complaint",     desc:"Loud stereo call — warn the driver, check back with the caller." },
+    { key:"UnpaidTickets",     name:"Unpaid Tickets",      desc:"Plate check on a parked car — notice, receipt, or stolen plate." },
+    { key:"ChopShopRaid",      name:"Chop Shop Raid",      desc:"La Mesa auto yard — check vehicles, speak to the worker." },
+    { key:"SwatAssist",        name:"SWAT Assist",         desc:"Pillbox Hill — check in with the team lead, account for civilians." }
+  ];
+
+  var felonyEl = document.getElementById("felonyToggles");
+  CALLOUTS.forEach(function(c){
+    var label = document.createElement("label");
+    label.className = "toggle-row";
+    label.innerHTML =
+      '<span class="t-text"><span class="t-name"></span>' +
+      '<span class="t-desc" style="display:block"></span></span>' +
+      '<span class="switch"><input type="checkbox" checked data-key="' + c.key + '">' +
+      '<span class="track"></span></span>';
+    label.querySelector(".t-name").textContent = c.name;
+    label.querySelector(".t-desc").textContent = c.desc;
+    felonyEl.appendChild(label);
+  });
+
+  var activeTab = "felony";
+  var tabFelony = document.getElementById("tab-felony");
+  var tabApex = document.getElementById("tab-apex");
+  function setTab(which){
+    activeTab = which;
+    tabFelony.setAttribute("aria-selected", which === "felony" ? "true" : "false");
+    tabApex.setAttribute("aria-selected", which === "apex" ? "true" : "false");
+    document.getElementById("panel-felony").hidden = which !== "felony";
+    document.getElementById("panel-apex").hidden = which !== "apex";
+    document.getElementById("downloadLabel").textContent =
+      "Download " + (which === "felony" ? "FelonyDispatch.ini" : "ApexHookV.ini");
+    renderIni();
+  }
+  tabFelony.addEventListener("click", function(){ setTab("felony"); });
+  tabApex.addEventListener("click", function(){ setTab("apex"); });
+
+  function felonyIni(){
+    var lines = [
+      "; Felony Dispatch | Pherem Sicario",
+      "; Optional. Place beside FelonyDispatch.dll in Plugins/LSPDFR.",
+      "; Set a callout to false to stop it being offered. Missing file or",
+      "; missing keys = enabled. Restart LSPDFR / go off and back on duty",
+      "; after changing this file.",
+      "",
+      "[Callouts]"
+    ];
+    CALLOUTS.forEach(function(c){
+      var input = felonyEl.querySelector('input[data-key="' + c.key + '"]');
+      lines.push(c.key + "=" + (input.checked ? "true" : "false"));
+    });
+    return lines.join("\n") + "\n";
+  }
+  function apexIni(){
+    var lines = [
+      "; ApexHookV | Pherem Sicario",
+      "; Place at ApexHookV/ApexHookV.ini. Restart the game after changing.",
+      "",
+      "allow_unverified=" + (document.getElementById("apexUnverified").checked ? "true" : "false")
+    ];
+    var disabled = document.getElementById("apexDisabled").value.trim();
+    lines.push("disabled_plugins=" + disabled);
+    return lines.join("\n") + "\n";
+  }
+  function currentIni(){ return activeTab === "felony" ? felonyIni() : apexIni(); }
+  function renderIni(){
+    document.getElementById("iniPreview").textContent = currentIni();
+  }
+
+  felonyEl.addEventListener("change", renderIni);
+  document.getElementById("apexUnverified").addEventListener("change", renderIni);
+  document.getElementById("apexDisabled").addEventListener("input", renderIni);
+  document.getElementById("allOn").addEventListener("click", function(){
+    felonyEl.querySelectorAll("input").forEach(function(i){ i.checked = true; });
+    renderIni();
+  });
+  document.getElementById("allOff").addEventListener("click", function(){
+    felonyEl.querySelectorAll("input").forEach(function(i){ i.checked = false; });
+    renderIni();
+  });
+
+  document.getElementById("copyIni").addEventListener("click", function(){
+    copyText(currentIni(), document.getElementById("iniToast"),
+      "Config copied — paste it into the .ini file.");
+  });
+  document.getElementById("downloadIni").addEventListener("click", function(){
+    var name = activeTab === "felony" ? "FelonyDispatch.ini" : "ApexHookV.ini";
+    var blob = new Blob([currentIni()], { type:"text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    document.getElementById("iniToast").textContent =
+      name + " downloaded — move it into place as shown above.";
+  });
+
+  renderIni();
+})();
+</script>
+</body>
+</html>
