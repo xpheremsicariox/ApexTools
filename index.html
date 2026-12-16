@@ -189,6 +189,43 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
   color:var(--muted);font-size:14px;text-align:center}
 footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
   color:var(--ink);font-size:16px}
+
+/* New tools */
+[hidden]{display:none !important}
+textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--panel);color:var(--ink);font-family:"JetBrains Mono",monospace;
+  font-size:13.5px;line-height:1.55;resize:vertical}
+textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+.file-btn{cursor:pointer}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.calc-grid{grid-template-columns:1fr}}
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.value-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.v-label{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.v-value{font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:700;line-height:1.15;margin:2px 0}
+.v-note{font-size:13.5px;color:var(--muted)}
+.finding{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;margin-top:10px;background:var(--panel);align-items:flex-start}
+.finding.bad{border-color:var(--miss);background:var(--miss-bg)}
+.finding.warn{border-color:var(--amber);background:var(--amber-bg)}
+.finding.good{border-color:var(--green);background:var(--green-bg)}
+.f-ico{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:14px;background:var(--panel2);border:1.5px solid var(--line);margin-top:1px}
+.finding.bad .f-ico{background:var(--miss);border-color:var(--miss);color:#fff}
+.finding.warn .f-ico{background:var(--amber);border-color:var(--amber);color:#fff}
+.finding.good .f-ico{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){
+  .finding.bad .f-ico,.finding.warn .f-ico,.finding.good .f-ico{color:#14181f}
+}
+.f-title{font-weight:700;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.f-detail{color:var(--muted);font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
+.file-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.file-chips:empty{margin-top:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+  padding:5px 6px 5px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.chip button{min-height:28px;width:28px;border-radius:50%;border:none;background:transparent;
+  color:var(--muted);font-size:13px;padding:0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -210,11 +247,12 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
       </div>
     </div>
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
-    <p class="lede">Crash fix, install check, and config builder for GTA&nbsp;V / LSPDFR — right from your phone. No downloads to run, nothing uploaded.</p>
+    <p class="lede">Crash fix, conflict check, memory calculator, and meta checker for GTA&nbsp;V / LSPDFR — right from your phone. No downloads to run, nothing uploaded.</p>
     <nav class="quick" aria-label="Tools">
       <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
-      <a href="#install-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg>Install Checker</a>
-      <a href="#config-builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>Config Builder</a>
+      <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Conflict Checker</a>
+      <a href="#heap-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Heap Calculator</a>
+      <a href="#meta-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg>Meta Checker</a>
       <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>Discord &amp; Patreon</a>
     </nav>
   </div>
@@ -251,98 +289,118 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
     </div>
   </section>
 
-  <!-- 2. INSTALL CHECKER -->
-  <section id="install-checker">
-    <div class="sec-head"><span class="sec-num">02</span><h2>Install Checker</h2></div>
-    <p class="sec-sub">Walk your GTA V folder top to bottom and mark what you have. You get a verdict, the next fix in order, and a report you can paste straight into Discord help.</p>
+  <!-- 2. CONFLICT CHECKER -->
+  <section id="conflict-checker">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Mod Conflict Checker</h2></div>
+    <p class="sec-sub">Paste a list of your plugin and mod files — one per line, paths included if you have them — or upload a .txt list. It flags duplicates, files in the wrong folder, known conflicts, and old plugins that commonly crash current LSPDFR.</p>
     <div class="card">
-      <div class="progress-row">
-        <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-label" id="progressLabel">0 / 12 checked</div>
+      <div class="field">
+        <label for="conflictInput">Your file list</label>
+        <textarea id="conflictInput" rows="9" spellcheck="false" placeholder="Plugins/LSPDFR/ApexCallouts.dll&#10;Plugins/LSPD First Response.dll&#10;ELS.asi&#10;dinput8.dll&#10;…one file per line"></textarea>
       </div>
-
-      <div id="checklist"></div>
-
-      <div class="verdict" id="verdict" aria-live="polite">
-        <h3>Start checking</h3>
-        <p>Mark each item as you look in your GTA V folder. Core items are the ones LSPDFR cannot run without.</p>
+      <p class="hint">Tip: paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A plain list of filenames still catches duplicates and conflicts.</p>
+      <div class="actions">
+        <button class="btn btn-red" id="analyzeConflicts" type="button">Check for conflicts</button>
+        <label class="btn btn-ghost file-btn">Upload .txt list
+          <input type="file" id="conflictFile" accept=".txt,.log,.ini,text/plain" hidden>
+        </label>
+        <button class="btn btn-ghost" id="sampleConflicts" type="button">Try a sample list</button>
+        <button class="btn btn-ghost" id="clearConflicts" type="button">Clear</button>
       </div>
+      <div id="conflictResults" aria-live="polite"></div>
+      <div class="actions" id="conflictReportRow" hidden>
+        <button class="btn btn-red" id="copyConflictReport" type="button">Copy Discord report</button>
+      </div>
+      <div class="toast" id="conflictToast" aria-live="polite"></div>
+    </div>
+  </section>
 
-      <div class="field-row">
+  <!-- 3. HEAP / GAMECONFIG CALCULATOR -->
+  <section id="heap-calculator">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Heap &amp; Gameconfig Calculator</h2></div>
+    <p class="sec-sub">Texture loss and “ERR_FIL_PACK_1” / memory crashes usually mean your limits are too low for your mod count — or too high for your PC. Put in your specs and get HeapAdjuster, Packfile, and gameconfig values sized to both.</p>
+    <div class="card">
+      <div class="calc-grid">
         <div class="field">
-          <label for="f-gta">GTA V build <span style="color:var(--muted);font-weight:400">(if you know it)</span></label>
-          <input id="f-gta" type="text" inputmode="numeric" placeholder="e.g. 1.0.3889.0" autocomplete="off">
+          <label for="calcRam">System RAM (GB)</label>
+          <input id="calcRam" type="number" min="4" max="128" step="1" value="16" inputmode="numeric">
         </div>
         <div class="field">
-          <label for="f-problem">What happens?</label>
-          <select id="f-problem">
-            <option value="">Just checking my install</option>
-            <option>Game crashes on launch</option>
-            <option>Crashes going on duty</option>
-            <option>Crashes during a callout / pursuit</option>
-            <option>Textures disappearing</option>
-            <option>Plugin / callouts not loading</option>
-            <option>Very low FPS / stutter</option>
-            <option>Something else</option>
+          <label for="calcVram">Graphics card VRAM (GB)</label>
+          <input id="calcVram" type="number" min="1" max="48" step="1" value="8" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="calcAddons">Add-on vehicles</label>
+          <input id="calcAddons" type="number" min="0" max="1000" step="1" value="25" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="calcMods">Plugins &amp; scripts</label>
+          <input id="calcMods" type="number" min="0" max="500" step="1" value="20" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="calcTextures">Texture / graphics mods</label>
+          <select id="calcTextures">
+            <option value="0">None — vanilla textures</option>
+            <option value="1" selected>Light — some retextures</option>
+            <option value="2">Heavy — big texture packs</option>
+            <option value="3">4K packs / full overhaul</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcTraffic">Traffic &amp; ped density you want</label>
+          <select id="calcTraffic">
+            <option value="0">Low — performance first</option>
+            <option value="1" selected>Normal — vanilla feel</option>
+            <option value="2">High — busy city</option>
+            <option value="3">Max — packed streets</option>
           </select>
         </div>
       </div>
 
+      <div class="value-grid" id="calcValues" aria-live="polite"></div>
+      <div id="calcWarnings"></div>
+
+      <pre class="preview" id="calcPreview" aria-label="Recommended config values"></pre>
+      <p class="dest">HeapAdjuster.ini and PackfileLimitAdjuster.ini go in your <code>GTA V root</code>, next to their .asi files. If your existing .ini files use slightly different key names, keep your key names and change only the numbers. Always use a gameconfig built for your exact GTA V build — the tier above tells you which strength to download.</p>
       <div class="actions">
-        <button class="btn btn-red" id="copyReport" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy Discord report
-        </button>
-        <button class="btn btn-ghost" id="resetCheck" type="button">Reset</button>
+        <button class="btn btn-red" id="copyCalcReport" type="button">Copy values &amp; report</button>
+        <button class="btn btn-ghost" id="downloadHeap" type="button">Download HeapAdjuster.ini</button>
+        <button class="btn btn-ghost" id="downloadPackfile" type="button">Download PackfileLimitAdjuster.ini</button>
       </div>
-      <div class="toast" id="checkToast" aria-live="polite"></div>
-      <p class="note">Paste the report in the Discord help channel so nobody has to guess your setup. Everything here runs on your device.</p>
+      <div class="toast" id="calcToast" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- 3. CONFIG BUILDER -->
-  <section id="config-builder">
-    <div class="sec-head"><span class="sec-num">03</span><h2>Config Builder</h2></div>
-    <p class="sec-sub">Flip the toggle, then download or copy the finished ApexHookV .ini. No hand-editing, no typos.</p>
+  <!-- 4. ELS / VEHICLE META CHECKER -->
+  <section id="meta-checker">
+    <div class="sec-head"><span class="sec-num">04</span><h2>ELS &amp; Vehicle Meta Checker</h2></div>
+    <p class="sec-sub">Paste a vehicles.meta, carvariations.meta, or ELS vehicle XML — or upload several files at once to cross-check them. It validates the XML, finds missing fields and duplicate model names, and flags sirenSettings mismatches before they crash your game.</p>
     <div class="card">
-      <p class="config-file">ApexHookV.ini</p>
-
-      <div id="panel-apex">
-        <label class="toggle-row">
-          <span class="t-text">
-            <span class="t-name">Allow unverified game build</span>
-            <span class="t-desc">Let ApexHookV run on a GTA V build that has not been verified yet. Leave on for tester builds.</span>
-          </span>
-          <span class="switch">
-            <input type="checkbox" id="apexUnverified" checked>
-            <span class="track"></span>
-          </span>
-        </label>
-        <div class="field" style="margin-top:14px">
-          <label for="apexDisabled">Disabled plugins <span style="color:var(--muted);font-weight:400">(comma-separated, leave blank for none)</span></label>
-          <input id="apexDisabled" type="text" placeholder="e.g. ApexSample.dll" autocomplete="off">
-        </div>
-        <p class="dest">Goes at <code>ApexHookV/ApexHookV.ini</code>, next to the <code>addons</code> folder. Restart the game after changing it.</p>
+      <div class="field">
+        <label for="metaInput">Paste file contents</label>
+        <textarea id="metaInput" rows="9" spellcheck="false" placeholder="&lt;CVehicleModelInfo__InitDataList&gt; … vehicles.meta&#10;or &lt;CVehicleModelInfoVariation&gt; … carvariations.meta&#10;or &lt;vcfroot&gt; … ELS vehicle XML"></textarea>
       </div>
-
-      <pre class="preview" id="iniPreview" aria-label="Generated config preview"></pre>
-
+      <div id="metaFiles" class="file-chips" aria-live="polite"></div>
+      <p class="hint">Cross-check tip: upload vehicles.meta and carvariations.meta together — models missing from either file, and sirenSettings clashes, get flagged.</p>
       <div class="actions">
-        <button class="btn btn-red" id="downloadIni" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
-          <span id="downloadLabel">Download ApexHookV.ini</span>
-        </button>
-        <button class="btn btn-ghost" id="copyIni" type="button">Copy config</button>
+        <button class="btn btn-red" id="analyzeMeta" type="button">Check meta / ELS</button>
+        <label class="btn btn-ghost file-btn">Upload file(s)
+          <input type="file" id="metaFile" accept=".meta,.xml,.txt,text/plain,text/xml" multiple hidden>
+        </label>
+        <button class="btn btn-ghost" id="sampleMeta" type="button">Try sample files</button>
+        <button class="btn btn-ghost" id="clearMeta" type="button">Clear</button>
       </div>
-      <div class="toast" id="iniToast" aria-live="polite"></div>
+      <div id="metaResults" aria-live="polite"></div>
+      <div class="actions" id="metaReportRow" hidden>
+        <button class="btn btn-red" id="copyMetaReport" type="button">Copy Discord report</button>
+      </div>
+      <div class="toast" id="metaToast" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- 4. LINKS -->
+  <!-- 5. LINKS -->
   <section id="links">
-    <div class="sec-head"><span class="sec-num">04</span><h2>APEX HQ</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>APEX HQ</h2></div>
     <p class="sec-sub">Help, tester builds, and every Apex release live in these two places.</p>
     <div class="link-grid">
       <a class="link-card" href="https://discord.gg/JPfVURdYNN" target="_blank" rel="noopener">
@@ -352,7 +410,7 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
           </span>
           <h3>Discord — APEX HQ</h3>
         </span>
-        <p>Help channels, tester reports, guides, and announcements. Paste your install or log report there.</p>
+        <p>Help channels, tester reports, guides, and announcements. Paste your log, conflict, or meta report there.</p>
         <span class="lc-go">Join the Discord →</span>
       </a>
       <a class="link-card" href="https://www.patreon.com/pherem" target="_blank" rel="noopener">
@@ -378,164 +436,13 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
 (function(){
   "use strict";
 
-  /* ---------------- Install checker ---------------- */
-  var GROUPS = [
-    { title:"Core — LSPDFR needs these", items:[
-      { id:"gtav", name:"GTA V Legacy (Story Mode)", core:true,
-        where:"Launches clean on its own first. Story Mode build — not Enhanced, not Online.",
-        fix:"Get GTA V Legacy launching clean in Story Mode before adding any mods." },
-      { id:"lspdfr", name:"LSPDFR", core:true,
-        where:"<code>lspdfr</code> folder + <code>Plugins/LSPD First Response.dll</code> in your GTA V folder.",
-        fix:"Install LSPDFR into the GTA V folder so Plugins/LSPD First Response.dll exists." },
-      { id:"rph", name:"RAGE Plugin Hook", core:true,
-        where:"<code>RAGEPluginHook.exe</code> in the GTA V root. Launch the game through it for LSPDFR.",
-        fix:"Install RAGE Plugin Hook in the GTA V root and launch through RAGEPluginHook.exe." },
-      { id:"plugins-folder", name:"Plugins/LSPDFR folder", core:true,
-        where:"<code>Plugins/LSPDFR</code> exists — Apex and callout DLLs live here, not in the root.",
-        fix:"Create Plugins/LSPDFR and move callout/plugin DLLs into it." }
-    ]},
-    { title:"Loaders & memory", items:[
-      { id:"shv", name:"ScriptHookV", core:false,
-        where:"<code>ScriptHookV.dll</code> + <code>dinput8.dll</code> in the GTA V root. Needed for .asi mods.",
-        fix:"Add ScriptHookV.dll and dinput8.dll to the GTA V root for .asi mods." },
-      { id:"shvdn", name:"ScriptHookVDotNet", core:false,
-        where:"<code>ScriptHookVDotNet.asi</code> in root + a <code>scripts</code> folder. Only if you run .NET scripts.",
-        fix:"Add ScriptHookVDotNet if any of your scripts need the scripts folder." },
-      { id:"openiv", name:"OpenIV + ASI Loader", core:false,
-        where:"OpenIV installed, ASI Loader + OpenIV.asi enabled in OpenIV's ASI Manager.",
-        fix:"Install OpenIV and enable ASI Loader + OpenIV.asi in its ASI Manager." },
-      { id:"mods-folder", name:"mods folder", core:false,
-        where:"A <code>mods</code> folder in the GTA V root — vehicle/map edits go here, never in the original files.",
-        fix:"Create a mods folder and keep all OpenIV edits inside it." },
-      { id:"heap", name:"HeapAdjuster + gameconfig", core:false,
-        where:"<code>HeapAdjuster.asi</code> in root + a gameconfig matched to your game build. Stops memory crashes with add-on cars.",
-        fix:"Add HeapAdjuster.asi and a gameconfig for your exact game build." },
-      { id:"packfile", name:"Packfile Limit Adjuster", core:false,
-        where:"<code>PackfileLimitAdjuster.asi</code> in root. Needed once you stack lots of add-on packs.",
-        fix:"Add Packfile Limit Adjuster if you run many add-on vehicles/packs." }
-    ]},
-    { title:"Apex & common plugins", items:[
-      { id:"apexcommon", name:"ApexCommon", core:false,
-        where:"<code>Plugins/LSPDFR/ApexCommon.dll</code> — shared backbone for Apex plugins that use it.",
-        fix:"Drop ApexCommon.dll into Plugins/LSPDFR for Apex plugins that need it." },
-      { id:"lemonui", name:"LemonUI / NativeUI", core:false,
-        where:"<code>LemonUI.SHVDN3.dll</code> (or NativeUI) where your menu plugins expect it — usually <code>scripts</code> or <code>Plugins/LSPDFR</code>.",
-        fix:"Add the LemonUI/NativeUI build your menu plugins ask for." }
-    ]}
-  ];
-
-  var state = {}; // id -> "have" | "missing" | "skip"
-  var allItems = [];
-  GROUPS.forEach(function(g){ g.items.forEach(function(it){ allItems.push(it); }); });
-
-  var listEl = document.getElementById("checklist");
-  GROUPS.forEach(function(g){
-    var h = document.createElement("div");
-    h.className = "group-title";
-    h.textContent = g.title;
-    listEl.appendChild(h);
-    g.items.forEach(function(it){
-      var box = document.createElement("div");
-      box.className = "check-item";
-      box.id = "item-" + it.id;
-      box.innerHTML =
-        '<div class="ci-top"><span class="ci-name"></span>' +
-        '<span class="req ' + (it.core ? "core" : "opt") + '">' + (it.core ? "Core" : "Optional") + '</span></div>' +
-        '<p class="ci-where">' + it.where + '</p>' +
-        '<div class="seg" role="group" aria-label="Status for ' + it.name + '">' +
-          '<button type="button" data-v="have" aria-pressed="false">✓ Have it</button>' +
-          '<button type="button" data-v="missing" aria-pressed="false">✕ Missing</button>' +
-          '<button type="button" data-v="skip" aria-pressed="false">— Skip</button>' +
-        '</div>';
-      box.querySelector(".ci-name").textContent = it.name;
-      box.querySelectorAll(".seg button").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var v = btn.getAttribute("data-v");
-          if (state[it.id] === v) { delete state[it.id]; }
-          else { state[it.id] = v; }
-          renderCheck();
-        });
-      });
-      listEl.appendChild(box);
+  /* ---------------- shared helpers ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
-  });
-
-  var verdictEl = document.getElementById("verdict");
-  function renderCheck(){
-    allItems.forEach(function(it){
-      var box = document.getElementById("item-" + it.id);
-      var v = state[it.id] || "";
-      if (v) { box.setAttribute("data-state", v); } else { box.removeAttribute("data-state"); }
-      box.querySelectorAll(".seg button").forEach(function(b){
-        b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false");
-      });
-    });
-
-    var checked = allItems.filter(function(it){ return state[it.id]; }).length;
-    var pct = Math.round(checked / allItems.length * 100);
-    document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("progressLabel").textContent = checked + " / " + allItems.length + " checked";
-    document.getElementById("progressTrack").setAttribute("aria-valuenow", String(pct));
-
-    var missingCore = allItems.filter(function(it){ return it.core && state[it.id] === "missing"; });
-    var missingOpt  = allItems.filter(function(it){ return !it.core && state[it.id] === "missing"; });
-    var uncheckedCore = allItems.filter(function(it){ return it.core && !state[it.id]; });
-
-    verdictEl.className = "verdict";
-    if (missingCore.length){
-      verdictEl.classList.add("bad");
-      verdictEl.innerHTML = "<h3>Core piece missing — fix this first</h3>" +
-        "<p>LSPDFR will not run right until these are in place:</p><ul>" +
-        missingCore.map(function(it){ return "<li><strong>" + it.name + "</strong> — " + it.fix + "</li>"; }).join("") +
-        "</ul>";
-    } else if (checked === allItems.length && !missingOpt.length){
-      verdictEl.classList.add("good");
-      verdictEl.innerHTML = "<h3>Install looks complete</h3>" +
-        "<p>Core and extras are all in place. Still crashing? Run your log through the Apex Log Checker above — the answer is in there.</p>";
-    } else if (missingOpt.length && !uncheckedCore.length){
-      verdictEl.classList.add("warn");
-      verdictEl.innerHTML = "<h3>Core is good — extras to add</h3>" +
-        "<p>These are not blockers for LSPDFR itself, but they are the usual crash causes:</p><ul>" +
-        missingOpt.map(function(it){ return "<li><strong>" + it.name + "</strong> — " + it.fix + "</li>"; }).join("") +
-        "</ul>";
-    } else if (checked > 0){
-      verdictEl.innerHTML = "<h3>Keep going</h3><p>" +
-        (uncheckedCore.length
-          ? "Still to check (core): " + uncheckedCore.map(function(it){ return it.name; }).join(", ") + "."
-          : "Core items are covered. Finish the rest for the full picture.") + "</p>";
-    } else {
-      verdictEl.innerHTML = "<h3>Start checking</h3>" +
-        "<p>Mark each item as you look in your GTA V folder. Core items are the ones LSPDFR cannot run without.</p>";
-    }
   }
-  renderCheck();
-
-  function checkReport(){
-    var lines = ["**APEX HQ — Install Check**"];
-    var build = document.getElementById("f-gta").value.trim();
-    var problem = document.getElementById("f-problem").value;
-    if (build) lines.push("GTA V build: " + build);
-    if (problem) lines.push("Problem: " + problem);
-    lines.push("");
-    GROUPS.forEach(function(g){
-      lines.push("**" + g.title + "**");
-      g.items.forEach(function(it){
-        var mark = state[it.id] === "have" ? "✅" :
-                   state[it.id] === "missing" ? "❌" :
-                   state[it.id] === "skip" ? "➖" : "❔";
-        lines.push(mark + " " + it.name + (it.core ? " (core)" : ""));
-      });
-      lines.push("");
-    });
-    var missingCore = allItems.filter(function(it){ return it.core && state[it.id] === "missing"; });
-    if (missingCore.length){
-      lines.push("⚠️ Missing core: " + missingCore.map(function(it){ return it.name; }).join(", "));
-    } else if (allItems.every(function(it){ return state[it.id]; })){
-      lines.push("Install check complete — no core pieces missing.");
-    }
-    return lines.join("\n").trim();
-  }
-
   function copyText(text, toastEl, okMsg){
     function done(){ toastEl.textContent = okMsg; }
     function fallback(){
@@ -552,58 +459,812 @@ footer .f-brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter
       navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }
   }
-
-  document.getElementById("copyReport").addEventListener("click", function(){
-    copyText(checkReport(), document.getElementById("checkToast"),
-      "Report copied — paste it in the Discord help channel.");
-  });
-  document.getElementById("resetCheck").addEventListener("click", function(){
-    state = {};
-    document.getElementById("f-gta").value = "";
-    document.getElementById("f-problem").selectedIndex = 0;
-    document.getElementById("checkToast").textContent = "";
-    renderCheck();
-  });
-
-  /* ---------------- Config builder (ApexHookV.ini) ---------------- */
-  function apexIni(){
-    var lines = [
-      "; ApexHookV | Pherem Sicario",
-      "; Place at ApexHookV/ApexHookV.ini. Restart the game after changing.",
-      "",
-      "allow_unverified=" + (document.getElementById("apexUnverified").checked ? "true" : "false")
-    ];
-    var disabled = document.getElementById("apexDisabled").value.trim();
-    lines.push("disabled_plugins=" + disabled);
-    return lines.join("\n") + "\n";
-  }
-  function renderIni(){
-    document.getElementById("iniPreview").textContent = apexIni();
-  }
-
-  document.getElementById("apexUnverified").addEventListener("change", renderIni);
-  document.getElementById("apexDisabled").addEventListener("input", renderIni);
-
-  document.getElementById("copyIni").addEventListener("click", function(){
-    copyText(apexIni(), document.getElementById("iniToast"),
-      "Config copied \u2014 paste it into ApexHookV.ini.");
-  });
-  document.getElementById("downloadIni").addEventListener("click", function(){
-    var name = "ApexHookV.ini";
-    var blob = new Blob([apexIni()], { type:"text/plain;charset=utf-8" });
+  function download(name, text, toastEl){
+    var blob = new Blob([text], { type:"text/plain;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    document.getElementById("iniToast").textContent =
-      name + " downloaded \u2014 move it into place as shown above.";
+    if (toastEl) toastEl.textContent = name + " downloaded — move it into your GTA V root.";
+  }
+  var SEV = {
+    bad:  { label:"Fix first", icon:"✕" },
+    warn: { label:"Check",     icon:"!" },
+    info: { label:"Note",      icon:"i" },
+    good: { label:"Good",      icon:"✓" }
+  };
+  function renderFindings(el, findings, summaryHtml){
+    var order = { bad:0, warn:1, info:2, good:3 };
+    findings.sort(function(a,b){ return order[a.sev] - order[b.sev]; });
+    var html = summaryHtml || "";
+    if (!findings.length){
+      html += '<div class="finding good"><span class="f-ico">✓</span><div>' +
+        '<div class="f-title">Nothing flagged</div>' +
+        '<div class="f-detail">No duplicates, conflicts, or structural problems found in what you pasted.</div></div></div>';
+    }
+    findings.forEach(function(f){
+      html += '<div class="finding ' + f.sev + '"><span class="f-ico">' + SEV[f.sev].icon + '</span><div>' +
+        '<div class="f-title">' + esc(f.title) + '</div>' +
+        (f.detail ? '<div class="f-detail">' + esc(f.detail) + '</div>' : "") +
+        '</div></div>';
+    });
+    el.innerHTML = html;
+  }
+  function findingsReport(title, findings, headerLines){
+    var lines = ["**APEX HQ — " + title + "**"].concat(headerLines || []);
+    lines.push("");
+    if (!findings.length) lines.push("✅ Nothing flagged.");
+    var order = { bad:0, warn:1, info:2, good:3 };
+    findings.slice().sort(function(a,b){ return order[a.sev] - order[b.sev]; }).forEach(function(f){
+      var mark = f.sev === "bad" ? "❌" : f.sev === "warn" ? "⚠️" : f.sev === "good" ? "✅" : "ℹ️";
+      lines.push(mark + " **" + f.title + "**" + (f.detail ? " — " + f.detail : ""));
+    });
+    return lines.join("\n");
+  }
+
+  /* ================================================================
+     1) MOD CONFLICT / DUPLICATE CHECKER
+     ================================================================ */
+  var OLD_PLUGINS = {
+    "traffic policer.dll":"Albo1125 plugin from an older LSPDFR era — a common crash cause on current LSPDFR. Remove it, or replace it with a maintained alternative.",
+    "arrest manager.dll":"Albo1125 plugin from an older LSPDFR era — a common crash cause on current LSPDFR. Remove it, or replace it with a maintained alternative.",
+    "assorted callouts.dll":"Old Albo1125 callout pack — frequently crashes current LSPDFR. Remove or replace with a maintained callout pack.",
+    "lspdfr+.dll":"Old plugin built for early LSPDFR 0.4 — known to crash current builds. Remove it.",
+    "police smartradio.dll":"Old Albo1125 plugin — known crash cause on current LSPDFR. Remove or replace.",
+    "nativeui.dll":"NativeUI is deprecated — most menu plugins now use LemonUI. Keep NativeUI only if a specific plugin still demands it.",
+    "calloutsv.dll":"Very old callout pack — check for a maintained replacement if you get crashes on duty.",
+    "agency callouts.dll":"Old callout pack — check for updates; old callouts are a top cause of on-duty crashes.",
+    "wilderness callouts.dll":"Old callout pack — check for updates; old callouts are a top cause of on-duty crashes."
+  };
+  var CONFLICT_PAIRS = [
+    { a:["dinput8.dll"], b:["dsound.dll"],
+      title:"Two ASI loaders installed (dinput8.dll + dsound.dll)",
+      detail:"Both try to load your .asi mods. Keep dinput8.dll (the standard one) and remove dsound.dll unless a specific mod demands it." },
+    { a:["heapadjuster.asi"], b:["heaplimitadjuster.asi","heap limit adjuster.asi"],
+      title:"Two heap adjusters installed",
+      detail:"HeapAdjuster and Heap Limit Adjuster do the same job and fight over memory. Keep one — HeapAdjuster is the usual choice." },
+    { a:["packfilelimitadjuster.asi"], b:["packfilelimitadjusterenhanced.asi"],
+      title:"Two packfile limit adjusters installed",
+      detail:"Keep only one packfile adjuster in the GTA V root." },
+    { a:["menyoo.asi"], b:["simpletrainer.asi","simple trainer.asi","enhancednativetrainer.asi"],
+      title:"Multiple trainers installed",
+      detail:"Menyoo plus another trainer means overlapping menu keys and options fighting each other. Keep the one trainer you actually use." },
+    { a:["simpletrainer.asi","simple trainer.asi"], b:["enhancednativetrainer.asi"],
+      title:"Multiple trainers installed",
+      detail:"Simple Trainer plus Enhanced Native Trainer means overlapping menu keys. Keep one trainer." },
+    { a:["nativeui.dll"], b:["lemonui.shvdn3.dll","lemonui.dll","lemonui.rage.dll"],
+      title:"NativeUI and LemonUI both present",
+      detail:"Not fatal, but NativeUI is deprecated. If no plugin specifically requires NativeUI, remove it and keep LemonUI." },
+    { a:["els.asi"], b:["luxart vehicle control.dll","lvc.dll"],
+      title:"ELS plus Luxart Vehicle Control",
+      detail:"Both control emergency lighting/sirens and can fight over the same keys. Use one lighting system per setup." },
+    { a:["scripthookv.dll"], b:["citizenfx.dll","fivem.exe","adhesive.dll"],
+      title:"FiveM files inside a Story Mode / LSPDFR install",
+      detail:"FiveM and LSPDFR should live in separate game copies. Mixed files cause launch failures and bans risk — separate them." }
+  ];
+  // known minimum-ish versions worth flagging when a version is in the filename
+  var VERSION_FLOORS = [
+    { match:/lspdfr/i,        name:"LSPDFR",            floor:[0,4,9] },
+    { match:/ragepluginhook/i,name:"RAGE Plugin Hook",  floor:[0,51] },
+    { match:/scripthookvdotnet/i, name:"ScriptHookVDotNet", floor:[3,6] },
+    { match:/lemonui/i,       name:"LemonUI",           floor:[2,0] },
+    { match:/ragenativeui/i,  name:"RageNativeUI",      floor:[1,9] },
+    { match:/els/i,           name:"ELS",               floor:[1,5] }
+  ];
+
+  function parseFileList(text){
+    var files = [];
+    text.split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim().replace(/^[-*•>]\s*/, "").replace(/^"+|"+$/g, "").trim();
+      if (!line || line.charAt(0) === "#") return;
+      // dir-listing style: "12/01/2026  10:00 PM     1,234 File.dll" -> keep the tail
+      var m = line.match(/(\S.*?\\[^\\]+|\S.*?\/[^\/]+|[^\s]+\.(?:dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log))$/i);
+      if (m && line.length > m[1].length && /^\d/.test(line)) line = m[1].trim();
+      if (!/\.(dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log)$/i.test(line)) return;
+      var norm = line.replace(/\\/g, "/");
+      var parts = norm.split("/").filter(function(p){ return p && p !== "."; });
+      var base = parts[parts.length - 1];
+      // folder = the meaningful tail of the path (drop drive / user dirs / GTA V root name)
+      var folders = parts.slice(0, -1).map(function(p){ return p.toLowerCase(); });
+      var gi = -1;
+      folders.forEach(function(f, i){
+        if (/^(grand theft auto v|gta ?v|gtav)$/.test(f)) gi = i;
+      });
+      if (gi >= 0) folders = folders.slice(gi + 1);
+      else if (folders.length > 3) folders = folders.slice(-3);
+      files.push({
+        display: line, base: base, lower: base.toLowerCase(),
+        ext: (base.split(".").pop() || "").toLowerCase(),
+        folders: folders, hasPath: parts.length > 1,
+        folderStr: folders.join("/")
+      });
+    });
+    return files;
+  }
+  function stemOf(base){
+    return base.toLowerCase()
+      .replace(/\.(dll|asi|ini|xml|meta|exe|rpf|ytd|yft|oiv|log)$/, "")
+      .replace(/\s*\(\d+\)\s*$/, "")
+      .replace(/\s*-\s*copy.*$/, "")
+      .replace(/[\s_-]*v?\d+(\.\d+){1,3}.*$/, "")
+      .replace(/[\s_-]+$/, "")
+      .trim();
+  }
+
+  var lastConflict = null;
+  function analyzeConflicts(){
+    var text = $("conflictInput").value;
+    var files = parseFileList(text);
+    var out = $("conflictResults");
+    if (!files.length){
+      out.innerHTML = '<div class="finding warn"><span class="f-ico">!</span><div>' +
+        '<div class="f-title">No files recognised</div>' +
+        '<div class="f-detail">Paste one filename or path per line — .dll, .asi, .ini, .xml, .meta and similar. The sample shows the format.</div></div></div>';
+      $("conflictReportRow").hidden = true;
+      lastConflict = null;
+      return;
+    }
+    var findings = [];
+    var byBase = {}, byStem = {}, names = {};
+    files.forEach(function(f){
+      (byBase[f.lower] = byBase[f.lower] || []).push(f);
+      var key = stemOf(f.base) + "." + f.ext;
+      (byStem[key] = byStem[key] || []).push(f);
+      names[f.lower] = true;
+    });
+
+    // exact duplicates
+    Object.keys(byBase).forEach(function(k){
+      var g = byBase[k];
+      if (g.length < 2) return;
+      var places = g.map(function(f){ return f.hasPath ? (f.folderStr || "GTA V root") : "listed twice"; });
+      var sev = (g[0].ext === "dll" || g[0].ext === "asi") ? "bad" : "warn";
+      findings.push({ sev:sev,
+        title:"Duplicate: " + g[0].base + " ×" + g.length,
+        detail:"Found in " + places.join("  •  ") + ". Two copies of the same " +
+          (g[0].ext === "dll" ? "plugin" : "file") +
+          " can load twice or shadow each other — keep the one in the correct folder and delete the rest." });
+    });
+    // same plugin, different versioned filenames
+    Object.keys(byStem).forEach(function(k){
+      var g = byStem[k];
+      var distinct = {};
+      g.forEach(function(f){ distinct[f.lower] = f.base; });
+      var list = Object.keys(distinct).map(function(x){ return distinct[x]; });
+      if (list.length < 2) return;
+      // skip if this is just the exact-duplicate case already reported
+      findings.push({ sev:"bad",
+        title:"Multiple versions of the same file: " + list.join("  •  "),
+        detail:"These look like different versions of one plugin/file. GTA will load whichever it finds first — delete all but the newest." });
+    });
+
+    // wrong-folder rules (only when a path was given)
+    files.forEach(function(f){
+      if (!f.hasPath) return;
+      var dir = f.folderStr;
+      var inPlugins = dir === "plugins";
+      var inLspdfrPlugins = dir === "plugins/lspdfr";
+      var inRoot = dir === "";
+      var inScripts = dir === "scripts" || dir.indexOf("scripts/") === 0;
+      var inMods = dir === "mods" || dir.indexOf("mods/") === 0;
+      var inEls = dir === "els" || dir.indexOf("els/") === 0;
+
+      if (f.lower === "lspd first response.dll" && !inPlugins){
+        findings.push({ sev:"bad", title:"LSPD First Response.dll is in the wrong folder",
+          detail:"It belongs in Plugins/ (not Plugins/LSPDFR, not the root). Found in: " + (dir || "GTA V root") + "." });
+      } else if (f.ext === "dll" && inPlugins && f.lower !== "lspd first response.dll"){
+        findings.push({ sev:"warn", title:f.base + " sits directly in Plugins/",
+          detail:"LSPDFR callouts and plugins belong in Plugins/LSPDFR/. Only LSPD First Response.dll lives directly in Plugins/. If this is a callout/plugin, move it down one folder." });
+      }
+      if (f.ext === "asi" && !inRoot){
+        findings.push({ sev:"bad", title:f.base + " (.asi) is not in the GTA V root",
+          detail:".asi mods only load from the GTA V root folder. Found in: " + dir + " — move it to the root." });
+      }
+      if ((f.lower === "scripthookv.dll" || f.lower === "dinput8.dll" || f.lower === "ragepluginhook.exe") && !inRoot){
+        findings.push({ sev:"bad", title:f.base + " must be in the GTA V root",
+          detail:"Found in: " + dir + ". Loaders only work from the root, next to GTA5.exe." });
+      }
+      if (f.ext === "dll" && inRoot && /callout|apex|stop the ped|ultimate backup|compulite|grammarpolice/i.test(f.base)){
+        findings.push({ sev:"warn", title:f.base + " is in the GTA V root",
+          detail:"LSPDFR plugins do not load from the root — this belongs in Plugins/LSPDFR/." });
+      }
+      if (f.ext === "xml" && inEls === false && (inRoot || inPlugins || inLspdfrPlugins) &&
+          !/gameconfig/i.test(f.base)){
+        findings.push({ sev:"info", title:f.base + " — if this is an ELS vehicle file, it belongs in ELS/pack_default/",
+          detail:"ELS reads vehicle XMLs from ELS/pack_default/, named after the vehicle model. Ignore this if the file is something else." });
+      }
+      if ((f.ext === "meta") && (inRoot || inPlugins || inLspdfrPlugins || inScripts)){
+        findings.push({ sev:"warn", title:f.base + " (.meta) outside the mods folder",
+          detail:"Vehicle .meta edits belong inside mods/…/data/ via OpenIV. A loose .meta here does nothing — or worse, overwrites an original." });
+      }
+      if (inMods && (f.ext === "asi" || f.ext === "dll")){
+        findings.push({ sev:"warn", title:f.base + " inside mods/",
+          detail:"Plugins and .asi files do not load from mods/. That folder is only for OpenIV game-file edits (vehicles, maps, meta)." });
+      }
+      if (f.ext === "dll" && inScripts && /lspdfr|callout/i.test(f.base)){
+        findings.push({ sev:"warn", title:f.base + " is in scripts/",
+          detail:"scripts/ is for ScriptHookVDotNet scripts. LSPDFR plugins belong in Plugins/LSPDFR/." });
+      }
+    });
+
+    // known conflicts
+    CONFLICT_PAIRS.forEach(function(pair){
+      var hasA = pair.a.some(function(n){ return names[n]; });
+      var hasB = pair.b.some(function(n){ return names[n]; });
+      if (hasA && hasB) findings.push({ sev:"warn", title:pair.title, detail:pair.detail });
+    });
+
+    // old / deprecated plugins
+    files.forEach(function(f){
+      var note = OLD_PLUGINS[f.lower];
+      if (note) findings.push({ sev:"warn", title:"Old plugin: " + f.base, detail:note });
+    });
+
+    // outdated versions named in filenames
+    files.forEach(function(f){
+      VERSION_FLOORS.forEach(function(v){
+        if (!v.match.test(f.base)) return;
+        var m = f.base.match(/v?(\d+)\.(\d+)(?:\.(\d+))?/);
+        if (!m) return;
+        var got = [ +m[1], +m[2], +(m[3] || 0) ];
+        var floor = [ v.floor[0], v.floor[1], v.floor[2] || 0 ];
+        var older = got[0] < floor[0] ||
+          (got[0] === floor[0] && (got[1] < floor[1] ||
+          (got[1] === floor[1] && got[2] < floor[2])));
+        if (older){
+          findings.push({ sev:"warn",
+            title:v.name + " looks outdated (" + got.join(".") + " in the filename)",
+            detail:"Current setups expect " + v.name + " " + v.floor.join(".") +
+              " or newer. Update it before troubleshooting anything else — old core files break everything downstream." });
+        }
+      });
+    });
+
+    // missing pieces (only judge when the list looks like a real folder dump)
+    var hasAsi = files.some(function(f){ return f.ext === "asi"; });
+    if (files.length >= 6){
+      if (hasAsi && !names["dinput8.dll"] && !names["dsound.dll"]){
+        findings.push({ sev:"bad", title:"No ASI loader in the list",
+          detail:"You have .asi mods but no dinput8.dll — without the ASI loader none of them will load. Install ScriptHookV (it includes dinput8.dll) or enable the ASI Loader in OpenIV." });
+      }
+      if (!names["lspd first response.dll"] && files.some(function(f){ return f.folderStr.indexOf("plugins") === 0; })){
+        findings.push({ sev:"warn", title:"LSPD First Response.dll not in the list",
+          detail:"If this is meant to be an LSPDFR setup, the core plugin is missing from Plugins/ — or your list only covered part of the folder." });
+      }
+      if (names["els.asi"] && !files.some(function(f){ return f.folderStr.indexOf("els") === 0; })){
+        findings.push({ sev:"info", title:"ELS.asi present, no ELS vehicle XMLs listed",
+          detail:"ELS needs a matching XML per vehicle in ELS/pack_default/. If your list only covered the root, ignore this." });
+      }
+      if (names["scripthookvdotnet.asi"] && !files.some(function(f){ return f.folderStr.indexOf("scripts") === 0; })){
+        findings.push({ sev:"info", title:"ScriptHookVDotNet present, no scripts/ files listed",
+          detail:"DotNet scripts live in the scripts/ folder. If you do not run any, ScriptHookVDotNet can be removed." });
+      }
+    }
+
+    var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
+    var verdict = bad ? "Conflicts found — fix the red items first" :
+                  warn ? "No hard conflicts — a few things to check" :
+                         "Clean list — no conflicts found";
+    var summary = '<div class="verdict ' + (bad ? "bad" : warn ? "warn" : "good") + '" style="margin:16px 0">' +
+      "<h3>" + verdict + "</h3><p>" + files.length + " files checked • " +
+      bad + " must-fix • " + warn + " to check. Fix one group at a time and test in game between changes.</p></div>";
+    renderFindings(out, findings, summary);
+    $("conflictReportRow").hidden = false;
+    lastConflict = { findings: findings, count: files.length };
+  }
+
+  $("analyzeConflicts").addEventListener("click", analyzeConflicts);
+  $("clearConflicts").addEventListener("click", function(){
+    $("conflictInput").value = "";
+    $("conflictResults").innerHTML = "";
+    $("conflictReportRow").hidden = true;
+    $("conflictToast").textContent = "";
+    lastConflict = null;
+  });
+  $("sampleConflicts").addEventListener("click", function(){
+    $("conflictInput").value = [
+      "Plugins/LSPDFR/LSPD First Response.dll",
+      "Plugins/ApexCallouts.dll",
+      "Plugins/LSPDFR/ApexCallouts.dll",
+      "Plugins/LSPDFR/StopThePed.dll",
+      "Plugins/LSPDFR/Traffic Policer.dll",
+      "Plugins/LSPDFR/NativeUI.dll",
+      "scripts/LemonUI.SHVDN3.dll",
+      "ELS.asi",
+      "plugins/HeapAdjuster.asi",
+      "HeapLimitAdjuster.asi",
+      "dinput8.dll",
+      "dsound.dll",
+      "ScriptHookV.dll",
+      "Menyoo.asi",
+      "SimpleTrainer.asi"
+    ].join("\n");
+    analyzeConflicts();
+  });
+  $("conflictFile").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    file.text().then(function(t){
+      $("conflictInput").value = t;
+      analyzeConflicts();
+    });
+    ev.target.value = "";
+  });
+  $("copyConflictReport").addEventListener("click", function(){
+    if (!lastConflict) return;
+    copyText(
+      findingsReport("Mod Conflict Check", lastConflict.findings,
+        ["Files checked: " + lastConflict.count]),
+      $("conflictToast"), "Report copied — paste it in the Discord help channel.");
   });
 
-  renderIni();
+  /* ================================================================
+     2) HEAP / GAMECONFIG CALCULATOR
+     ================================================================ */
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+  function calcValues(){
+    var ram = clamp(+$("calcRam").value || 16, 4, 128);
+    var vram = clamp(+$("calcVram").value || 8, 1, 48);
+    var addons = clamp(+$("calcAddons").value || 0, 0, 1000);
+    var mods = clamp(+$("calcMods").value || 0, 0, 500);
+    var tex = +$("calcTextures").value;
+    var traffic = +$("calcTraffic").value;
+
+    var load = addons * 2 + mods + tex * 25;
+
+    // HeapAdjuster HeapSize: 650 baseline, grows with load, capped by RAM
+    var heapCap = ram <= 8 ? 1000 : ram <= 12 ? 1250 : ram <= 16 ? 1750 : ram <= 24 ? 2250 : 3000;
+    var heap = 650 + addons * 4 + mods * 3 + tex * 150 + traffic * 50;
+    heap = clamp(Math.round(heap / 50) * 50, 650, heapCap);
+
+    // Packfile limit: grows with add-on packs
+    var pack = 5200 + addons * 24 + mods * 8 + tex * 300;
+    pack = clamp(Math.round(pack / 100) * 100, 5200, 16384);
+
+    // Gameconfig strength tier
+    var tier, tierNote;
+    if (load < 40)       { tier = "1.5x"; }
+    else if (load < 130) { tier = "2x"; }
+    else if (load < 300) { tier = "3x"; }
+    else                 { tier = "4x–5x"; }
+    if (ram <= 8 && (tier === "3x" || tier === "4x–5x")){
+      tierNote = "Capped by your RAM — a " + tier + " gameconfig on 8 GB usually trades memory crashes for stutter. Start at 2x and trim add-on cars.";
+      tier = "2x";
+    } else if (traffic >= 3 && load < 40){
+      tierNote = "You asked for max traffic, so pick the traffic/ped-heavy variant of this tier.";
+    } else {
+      tierNote = "Pick the " + tier + " variant built for your exact GTA V build.";
+    }
+
+    // Suggested in-game density / texture settings from VRAM + RAM
+    var density = traffic === 0 ? "30–50%" : traffic === 1 ? "50–75%" : traffic === 2 ? "75–100%" : "100%";
+    if (ram <= 8 || vram <= 4) density = "30–50% (your hardware is the limit here)";
+    var texQuality = vram <= 4 ? "Normal" : vram <= 6 ? "High" : "Very High";
+    if (tex >= 2 && vram <= 6) texQuality += " — heavy texture packs on " + vram + " GB VRAM cause texture loss; drop texture quality a notch";
+
+    var warnings = [];
+    if (ram <= 8 && addons > 30)
+      warnings.push({ sev:"warn", title:addons + " add-on vehicles on " + ram + " GB RAM is a lot",
+        detail:"Expect texture loss and stutter no matter the values. Cutting add-on cars helps more than any config." });
+    if (tex >= 3 && vram <= 8)
+      warnings.push({ sev:"warn", title:"4K texture packs on " + vram + " GB VRAM",
+        detail:"That combination is the classic texture-loss recipe. Lower texture quality or use lighter packs." });
+    if (addons === 0 && mods === 0)
+      warnings.push({ sev:"info", title:"Light setup",
+        detail:"With no add-ons, near-default values are correct — raising limits you do not need only costs performance." });
+    if (heap >= heapCap && load >= 130)
+      warnings.push({ sev:"info", title:"Heap value is capped by your RAM",
+        detail:"Your mod load wants more heap than " + ram + " GB RAM can comfortably give. If memory crashes continue, trim mods rather than raising the number." });
+
+    return { ram:ram, vram:vram, addons:addons, mods:mods, tex:tex, traffic:traffic,
+             heap:heap, pack:pack, tier:tier, tierNote:tierNote,
+             density:density, texQuality:texQuality, warnings:warnings };
+  }
+  function heapIni(v){
+    return "; HeapAdjuster.ini — APEX HQ recommended values\n" +
+           "; Place in your GTA V root, next to HeapAdjuster.asi\n\n" +
+           "[HEAP]\nHeapSize = " + v.heap + "\n";
+  }
+  function packIni(v){
+    return "; PackfileLimitAdjuster.ini — APEX HQ recommended values\n" +
+           "; Place in your GTA V root, next to PackfileLimitAdjuster.asi\n\n" +
+           "[PACKFILELIMIT]\nPackfileLimit = " + v.pack + "\n";
+  }
+  function renderCalc(){
+    var v = calcValues();
+    var cards = [
+      { label:"HeapAdjuster — HeapSize", value:String(v.heap),
+        note:"In HeapAdjuster.ini (GTA V root)" },
+      { label:"Packfile Limit", value:String(v.pack),
+        note:"In PackfileLimitAdjuster.ini (GTA V root)" },
+      { label:"Gameconfig strength", value:v.tier,
+        note:v.tierNote },
+      { label:"Traffic / ped density", value:v.density,
+        note:"In-game settings slider suggestion" },
+      { label:"Texture quality", value:v.texQuality,
+        note:"For " + v.vram + " GB VRAM" }
+    ];
+    $("calcValues").innerHTML = cards.map(function(c){
+      return '<div class="value-card"><div class="v-label">' + esc(c.label) + '</div>' +
+        '<div class="v-value">' + esc(c.value) + '</div>' +
+        '<div class="v-note">' + esc(c.note) + '</div></div>';
+    }).join("");
+    var w = $("calcWarnings");
+    if (v.warnings.length){
+      renderFindings(w, v.warnings.slice(), "");
+    } else { w.innerHTML = ""; }
+    $("calcPreview").textContent = heapIni(v) + "\n" + packIni(v) +
+      "\n; Gameconfig: download the " + v.tier + " variant for your exact GTA V build.\n";
+    return v;
+  }
+  ["calcRam","calcVram","calcAddons","calcMods","calcTextures","calcTraffic"].forEach(function(id){
+    $(id).addEventListener("input", renderCalc);
+    $(id).addEventListener("change", renderCalc);
+  });
+  $("copyCalcReport").addEventListener("click", function(){
+    var v = calcValues();
+    var texNames = ["none","light","heavy","4K packs"];
+    var lines = [
+      "**APEX HQ — Heap & Gameconfig Values**",
+      "RAM " + v.ram + " GB • VRAM " + v.vram + " GB • " + v.addons +
+        " add-on vehicles • " + v.mods + " plugins/scripts • textures: " + texNames[v.tex],
+      "",
+      "HeapAdjuster HeapSize: **" + v.heap + "**",
+      "PackfileLimit: **" + v.pack + "**",
+      "Gameconfig: **" + v.tier + "** (for my exact GTA V build)",
+      "Traffic/ped density: " + v.density,
+      "Texture quality: " + v.texQuality
+    ];
+    v.warnings.forEach(function(w){ lines.push("⚠️ " + w.title); });
+    copyText(lines.join("\n"), $("calcToast"), "Values copied — paste them in Discord or your notes.");
+  });
+  $("downloadHeap").addEventListener("click", function(){
+    download("HeapAdjuster.ini", heapIni(calcValues()), $("calcToast"));
+  });
+  $("downloadPackfile").addEventListener("click", function(){
+    download("PackfileLimitAdjuster.ini", packIni(calcValues()), $("calcToast"));
+  });
+  renderCalc();
+
+  /* ================================================================
+     3) ELS / VEHICLE META CHECKER
+     ================================================================ */
+  var metaDocs = []; // {name, text}
+  var lastMeta = null;
+
+  function renderMetaChips(){
+    $("metaFiles").innerHTML = metaDocs.map(function(d, i){
+      return '<span class="chip">' + esc(d.name) +
+        ' <button type="button" data-rm="' + i + '" aria-label="Remove ' + esc(d.name) + '">✕</button></span>';
+    }).join("");
+    $("metaFiles").querySelectorAll("[data-rm]").forEach(function(b){
+      b.addEventListener("click", function(){
+        metaDocs.splice(+b.getAttribute("data-rm"), 1);
+        renderMetaChips();
+      });
+    });
+  }
+  function childText(el, tag){
+    if (!el) return "";
+    var kids = el.children;
+    for (var i = 0; i < kids.length; i++){
+      if (kids[i].tagName.toLowerCase() === tag.toLowerCase())
+        return (kids[i].textContent || "").trim();
+    }
+    return "";
+  }
+  function findAll(root, tag){
+    return Array.prototype.slice.call(root.getElementsByTagName(tag));
+  }
+  function detectType(rootTag, text){
+    var t = rootTag.toLowerCase();
+    if (t.indexOf("cvehiclemodelinfo__initdatalist") === 0) return "vehicles.meta";
+    if (t.indexOf("cvehiclemodelinfovariation") === 0) return "carvariations.meta";
+    if (t === "vcfroot" || t === "els") return "ELS vehicle XML";
+    if (/modelName/i.test(text) && /sirenSettings/i.test(text)) return "carvariations.meta";
+    if (/modelName/i.test(text)) return "vehicles.meta";
+    if (/EOVERRIDE|vcfroot/i.test(text)) return "ELS vehicle XML";
+    return "XML";
+  }
+
+  function checkMetaDoc(doc, findings, pools){
+    var parser = new DOMParser();
+    var xml = parser.parseFromString(doc.text, "text/xml");
+    var err = xml.getElementsByTagName("parsererror")[0];
+    if (err){
+      var msg = (err.textContent || "Invalid XML").replace(/\s+/g, " ").trim().slice(0, 220);
+      findings.push({ sev:"bad", title:doc.name + ": XML is broken — the game will reject this file",
+        detail:msg + " Common causes: an unclosed tag, a stray & (write &amp;), or a missing </Item>." });
+      return null;
+    }
+    var root = xml.documentElement;
+    var type = detectType(root.tagName, doc.text);
+    var models = [];
+
+    if (type === "vehicles.meta"){
+      var items = findAll(xml, "Item").filter(function(it){
+        return childText(it, "modelName") !== "" || childText(it, "txdName") !== "" ||
+               it.getElementsByTagName("modelName").length > 0;
+      });
+      if (!items.length){
+        findings.push({ sev:"warn", title:doc.name + ": no vehicle entries found",
+          detail:"A vehicles.meta should contain <Item> entries with <modelName>. Check you pasted the whole file." });
+      }
+      items.forEach(function(it, idx){
+        var model = childText(it, "modelName");
+        var label = model || ("entry #" + (idx + 1));
+        if (model) models.push(model.toLowerCase());
+        ["modelName","txdName","handlingId","gameName"].forEach(function(field){
+          if (!childText(it, field)){
+            findings.push({ sev: field === "gameName" ? "warn" : "bad",
+              title:doc.name + ": " + label + " is missing <" + field + ">",
+              detail: field === "handlingId"
+                ? "Without a handlingId the car spawns with broken/no handling — or crashes. It must match an entry in handling.meta."
+                : field === "txdName"
+                ? "txdName must match the vehicle's .ytd texture dictionary name, or the car spawns textureless/invisible."
+                : field === "modelName"
+                ? "modelName is the spawn name and must match the .yft/.ytd filenames exactly."
+                : "gameName is the in-game display name key — missing it shows a placeholder name." });
+          }
+        });
+        if (model && /[\s]/.test(model)){
+          findings.push({ sev:"bad", title:doc.name + ": modelName \"" + model + "\" contains a space",
+            detail:"Spawn names cannot contain spaces. Rename the model, its .yft/.ytd files, and every meta reference together." });
+        } else if (model && model !== model.toLowerCase()){
+          findings.push({ sev:"info", title:doc.name + ": modelName \"" + model + "\" has capital letters",
+            detail:"GTA usually tolerates this, but lowercase model names avoid mismatches with filenames and ELS XMLs." });
+        }
+        var txd = childText(it, "txdName");
+        if (model && txd && txd.toLowerCase() !== model.toLowerCase()){
+          findings.push({ sev:"info", title:doc.name + ": " + model + " uses txdName \"" + txd + "\"",
+            detail:"Fine if that .ytd really exists (shared texture packs do this). If not, the car spawns without textures." });
+        }
+      });
+      pools.vehicles = pools.vehicles.concat(models);
+    }
+
+    if (type === "carvariations.meta"){
+      var vItems = findAll(xml, "Item").filter(function(it){
+        return it.getElementsByTagName("modelName").length > 0;
+      });
+      if (!vItems.length){
+        findings.push({ sev:"warn", title:doc.name + ": no variation entries found",
+          detail:"A carvariations.meta should contain <Item> entries with <modelName> and <sirenSettings>." });
+      }
+      vItems.forEach(function(it){
+        var model = childText(it, "modelName");
+        if (!model){
+          findings.push({ sev:"bad", title:doc.name + ": a variation entry has no <modelName>",
+            detail:"Every carvariations entry must name its model, matching vehicles.meta." });
+          return;
+        }
+        models.push(model.toLowerCase());
+        var sirenEl = it.getElementsByTagName("sirenSettings")[0];
+        var siren = sirenEl ? (sirenEl.getAttribute("value") || (sirenEl.textContent || "").trim()) : "";
+        if (siren === "" || siren === null){
+          findings.push({ sev:"warn", title:doc.name + ": " + model + " has no sirenSettings value",
+            detail:"Emergency vehicles need a sirenSettings ID that exists in carcols.meta, or their lightbar/siren pattern will be wrong or silent." });
+        } else {
+          var sid = String(siren).trim();
+          (pools.sirenByModel[model.toLowerCase()] = pools.sirenByModel[model.toLowerCase()] || []).push(sid);
+          (pools.modelsBySiren[sid] = pools.modelsBySiren[sid] || []).push(model.toLowerCase());
+          if ((sid === "0" || sid === "-1") && /police|sheriff|fbi|ambulance|fire|ems|state|highway/i.test(model)){
+            findings.push({ sev:"warn", title:doc.name + ": " + model + " has sirenSettings " + sid,
+              detail:"That looks like an emergency vehicle with no siren setting — lights/sirens likely will not work. Point it at a real sirenSettings ID from carcols.meta." });
+          }
+        }
+        if (!it.getElementsByTagName("colors")[0] && !it.getElementsByTagName("kits")[0]){
+          findings.push({ sev:"info", title:doc.name + ": " + model + " has no colors/kits section",
+            detail:"Usually harmless, but the car may spawn in a default colour with no mod-kit options." });
+        }
+      });
+      pools.variations = pools.variations.concat(models);
+    }
+
+    if (type === "ELS vehicle XML"){
+      ["EOVERRIDE","INTERFACE","MISC","LIGHTS"].forEach(function(sec){
+        if (!xml.getElementsByTagName(sec)[0]){
+          findings.push({ sev:"bad", title:doc.name + ": missing <" + sec + "> section",
+            detail:"A complete ELS vehicle file needs EOVERRIDE, INTERFACE, MISC and LIGHTS sections. A missing section can stop ELS loading the car — compare against a working ELS XML." });
+        }
+      });
+      var lights = xml.getElementsByTagName("LIGHTS")[0];
+      if (lights){
+        var missingExtras = [];
+        for (var n = 1; n <= 12; n++){
+          var tag = "Extra" + (n < 10 ? "0" + n : n);
+          if (!lights.getElementsByTagName(tag)[0]) missingExtras.push(tag);
+        }
+        if (missingExtras.length){
+          findings.push({ sev:"warn", title:doc.name + ": LIGHTS is missing " + missingExtras.join(", "),
+            detail:"ELS expects Extra01–Extra12 entries. Missing extras can make those light stages dead or throw errors." });
+        }
+      }
+      findAll(xml, "AllowUse").concat(findAll(xml, "VehicleSiren")).forEach(function(el){
+        var v = (el.textContent || "").trim().toLowerCase();
+        if (v && v !== "true" && v !== "false"){
+          findings.push({ sev:"warn", title:doc.name + ": <" + el.tagName + "> value \"" + v + "\" is not true/false",
+            detail:"ELS boolean fields must be exactly true or false." });
+        }
+      });
+      var fileModel = doc.name.replace(/\.(xml|meta|txt)$/i, "").toLowerCase();
+      if (fileModel && fileModel !== "pasted text" && /[\s]/.test(fileModel)){
+        findings.push({ sev:"warn", title:doc.name + ": filename contains a space",
+          detail:"An ELS XML must be named exactly after the vehicle model (e.g. police.xml) with no spaces, or ELS will not match it to the car." });
+      }
+      pools.els.push({ name:doc.name, model:fileModel });
+    }
+
+    if (type === "XML"){
+      findings.push({ sev:"info", title:doc.name + ": valid XML, type not recognised",
+        detail:"It parsed cleanly but does not look like vehicles.meta, carvariations.meta, or an ELS vehicle file, so only the XML check ran." });
+    }
+
+    // duplicate model names within this file
+    var seen = {}, dups = {};
+    models.forEach(function(m){
+      if (seen[m]) dups[m] = true;
+      seen[m] = true;
+    });
+    Object.keys(dups).forEach(function(m){
+      findings.push({ sev:"bad", title:doc.name + ": duplicate modelName \"" + m + "\"",
+        detail:"The same model is defined more than once in this file. GTA uses one and ignores/conflicts with the other — delete the stale entry." });
+    });
+
+    return { name:doc.name, type:type, modelCount:models.length };
+  }
+
+  function analyzeMeta(){
+    var docs = metaDocs.slice();
+    var pasted = $("metaInput").value.trim();
+    if (pasted) docs.unshift({ name:"Pasted text", text:pasted });
+    var out = $("metaResults");
+    if (!docs.length){
+      out.innerHTML = '<div class="finding warn"><span class="f-ico">!</span><div>' +
+        '<div class="f-title">Nothing to check yet</div>' +
+        '<div class="f-detail">Paste a vehicles.meta, carvariations.meta, or ELS XML above, upload file(s), or try the sample.</div></div></div>';
+      $("metaReportRow").hidden = true;
+      lastMeta = null;
+      return;
+    }
+    var findings = [];
+    var pools = { vehicles:[], variations:[], sirenByModel:{}, modelsBySiren:{}, els:[] };
+    var checked = [];
+    docs.forEach(function(doc){
+      var r = checkMetaDoc(doc, findings, pools);
+      if (r) checked.push(r);
+    });
+
+    // cross-file checks
+    if (pools.vehicles.length && pools.variations.length){
+      var varSet = {}, vehSet = {};
+      pools.variations.forEach(function(m){ varSet[m] = true; });
+      pools.vehicles.forEach(function(m){ vehSet[m] = true; });
+      pools.vehicles.filter(function(m, i, a){ return a.indexOf(m) === i && !varSet[m]; })
+        .forEach(function(m){
+          findings.push({ sev:"warn", title:"\"" + m + "\" is in vehicles.meta but not carvariations.meta",
+            detail:"Without a carvariations entry the car gets default colours and no sirenSettings — emergency lights/sirens may not work." });
+        });
+      pools.variations.filter(function(m, i, a){ return a.indexOf(m) === i && !vehSet[m]; })
+        .forEach(function(m){
+          findings.push({ sev:"warn", title:"\"" + m + "\" is in carvariations.meta but not vehicles.meta",
+            detail:"Either the model name is misspelled in one file, or the vehicle entry is missing — the variation will never apply." });
+        });
+    }
+    Object.keys(pools.sirenByModel).forEach(function(model){
+      var ids = pools.sirenByModel[model].filter(function(v, i, a){ return a.indexOf(v) === i; });
+      if (ids.length > 1){
+        findings.push({ sev:"bad", title:"sirenSettings mismatch for \"" + model + "\": " + ids.join(" vs "),
+          detail:"The same model points at different sirenSettings IDs in different entries. Keep one entry with the ID that exists in carcols.meta." });
+      }
+    });
+    Object.keys(pools.modelsBySiren).forEach(function(sid){
+      var ms = pools.modelsBySiren[sid].filter(function(v, i, a){ return a.indexOf(v) === i; });
+      if (ms.length > 2 && sid !== "0"){
+        findings.push({ sev:"info", title:"sirenSettings " + sid + " is shared by " + ms.length + " models (" + ms.join(", ") + ")",
+          detail:"Sharing is fine when they use the same lightbar pattern. If their lights look wrong, each needs its own sirenSettings entry in carcols.meta." });
+      }
+    });
+    if (pools.els.length && pools.vehicles.length){
+      pools.els.forEach(function(e){
+        if (e.model && e.model !== "pasted text" && pools.vehicles.indexOf(e.model) === -1){
+          findings.push({ sev:"warn", title:"ELS file \"" + e.name + "\" matches no model in vehicles.meta",
+            detail:"ELS matches the XML filename to the vehicle model name. Rename the XML to the exact modelName, or add the vehicle entry." });
+        }
+      });
+    }
+
+    var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
+    var verdict = bad ? "Problems found — fix the red items first" :
+                  warn ? "Usable, with things to check" :
+                         "Clean — no problems found";
+    var desc = checked.map(function(c){
+      return c.name + " (" + c.type + (c.modelCount ? ", " + c.modelCount + " models" : "") + ")";
+    }).join(" • ");
+    var summary = '<div class="verdict ' + (bad ? "bad" : warn ? "warn" : "good") + '" style="margin:16px 0">' +
+      "<h3>" + verdict + "</h3><p>Checked: " + esc(desc || docs.length + " file(s)") +
+      " • " + bad + " must-fix • " + warn + " to check.</p></div>";
+    renderFindings(out, findings, summary);
+    $("metaReportRow").hidden = false;
+    lastMeta = { findings: findings, desc: desc };
+  }
+
+  $("analyzeMeta").addEventListener("click", analyzeMeta);
+  $("clearMeta").addEventListener("click", function(){
+    $("metaInput").value = "";
+    metaDocs = [];
+    renderMetaChips();
+    $("metaResults").innerHTML = "";
+    $("metaReportRow").hidden = true;
+    $("metaToast").textContent = "";
+    lastMeta = null;
+  });
+  $("sampleMeta").addEventListener("click", function(){
+    metaDocs = [{
+      name:"carvariations.meta (sample)",
+      text:[
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<CVehicleModelInfoVariation>',
+        '  <variationData>',
+        '    <Item>',
+        '      <modelName>apexpolice</modelName>',
+        '      <colors><Item><indices content="char_array">0 0 0 0</indices></Item></colors>',
+        '      <sirenSettings value="999"/>',
+        '    </Item>',
+        '    <Item>',
+        '      <modelName>apexpolice</modelName>',
+        '      <sirenSettings value="12"/>',
+        '    </Item>',
+        '    <Item>',
+        '      <modelName>sheriff2</modelName>',
+        '    </Item>',
+        '  </variationData>',
+        '</CVehicleModelInfoVariation>'
+      ].join("\n")
+    }];
+    $("metaInput").value = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<CVehicleModelInfo__InitDataList>',
+      '  <InitDatas>',
+      '    <Item>',
+      '      <modelName>apexpolice</modelName>',
+      '      <txdName>apexpolice</txdName>',
+      '      <handlingId>POLICE</handlingId>',
+      '      <gameName>APEXPOL</gameName>',
+      '    </Item>',
+      '    <Item>',
+      '      <modelName>apex suv</modelName>',
+      '      <txdName>apexsuv</txdName>',
+      '      <gameName>APEXSUV</gameName>',
+      '    </Item>',
+      '  </InitDatas>',
+      '</CVehicleModelInfo__InitDataList>'
+    ].join("\n");
+    renderMetaChips();
+    analyzeMeta();
+  });
+  $("metaFile").addEventListener("change", function(ev){
+    var files = Array.prototype.slice.call(ev.target.files || []);
+    if (!files.length) return;
+    Promise.all(files.map(function(f){
+      return f.text().then(function(t){ return { name:f.name, text:t }; });
+    })).then(function(docs){
+      metaDocs = metaDocs.concat(docs);
+      renderMetaChips();
+      analyzeMeta();
+    });
+    ev.target.value = "";
+  });
+  $("copyMetaReport").addEventListener("click", function(){
+    if (!lastMeta) return;
+    copyText(
+      findingsReport("ELS / Vehicle Meta Check", lastMeta.findings,
+        ["Checked: " + (lastMeta.desc || "pasted file")]),
+      $("metaToast"), "Report copied — paste it in the Discord help channel.");
+  });
 })();
 </script>
 </body>
