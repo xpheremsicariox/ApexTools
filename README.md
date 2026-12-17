@@ -6,4 +6,8 @@ Live: https://xpheremsicariox.github.io/ApexTools/
 Patreon: https://www.patreon.com/pherem
 Discord: https://discord.gg/JPfVURdYNN
 
-Copyright (c) 2026 PHEREM SICARIO. All rights reserved.
+## License
+
+PolyForm Noncommercial License 1.0.0 — see [LICENSE](LICENSE).
+
+In plain words: fork it, make your own version, and share it free. Keep the copyright notice. No selling or commercial use.
