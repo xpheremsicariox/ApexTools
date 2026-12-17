@@ -345,6 +345,16 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   outline:none;resize:none;overflow:hidden;min-width:100%;min-height:100%;width:100%}
 .ed-code textarea::selection{background:rgba(200,16,46,.5);color:transparent}
 .ed-code textarea::placeholder{color:#8b949e}
+/* Large-file mode: the textarea scrolls itself and the highlight layer is
+   off, so a huge .meta can't build a giant DOM/layer and freeze the tab. */
+.ed-gutter{white-space:pre}
+.editor-shell.ed-large .ed-code{overflow:hidden}
+.editor-shell.ed-large .ed-code pre{display:none}
+.editor-shell.ed-large .ed-code textarea{position:absolute;inset:0;
+  width:100% !important;height:100% !important;overflow:auto;color:var(--code-ink)}
+.editor-shell.ed-large .ed-code textarea::selection{color:#fff}
+.editor-shell.ed-large.wrap .ed-code textarea{white-space:pre-wrap;
+  word-break:break-all;overflow-wrap:anywhere}
 .editor-shell.wrap .ed-code pre,.editor-shell.wrap .ed-code textarea{
   white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
 .tok-tag{color:#ff7b8a;font-weight:600}
@@ -714,6 +724,11 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     return String(s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
+  }
+  function yieldUI(){
+    // Let the browser paint a status update before heavy work starts,
+    // so a big scan/open never looks like a frozen page.
+    return new Promise(function(resolve){ setTimeout(resolve, 30); });
   }
   function copyText(text, toastEl, okMsg){
     function done(){ toastEl.textContent = okMsg; }
@@ -1540,6 +1555,23 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     };
   }
 
+  // One log at a time with a breather between, so several big logs
+  // can't lock up a low-end phone in one synchronous burst.
+  function readLogsSequential(items){
+    var summaries = [];
+    var chain = Promise.resolve();
+    items.forEach(function(item){
+      chain = chain.then(function(){
+        return readLogFile(item.ref, item.name).catch(function(){
+          return analyzeLogText(item.name, "", item.size, item.lastModified);
+        }).then(function(sg){
+          summaries.push(sg);
+          return yieldUI();
+        });
+      });
+    });
+    return chain.then(function(){ return summaries; });
+  }
   function readLogFile(fileRef, displayName){
     var MAX = 1500000; // tail of the log is where the crash lives
     var blob = fileRef.size > MAX ? fileRef.slice(fileRef.size - MAX) : fileRef;
@@ -1597,10 +1629,8 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     }
     $("loggerResults").innerHTML = '<h3 class="logger-head">Built-in log check</h3>' +
       '<p class="hint">Reading ' + candidates.length + " log file(s) found in your folder…</p>";
-    return Promise.all(candidates.map(function(f){
-      return readLogFile(f.ref, f.display).catch(function(){
-        return analyzeLogText(f.display, "", f.size, f.lastModified);
-      });
+    return readLogsSequential(candidates.map(function(f){
+      return { ref: f.ref, name: f.display, size: f.size, lastModified: f.lastModified };
     })).then(function(summaries){
       renderLogger(summaries, "");
       return summaries;
@@ -1642,45 +1672,66 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   }
 
   function finishScan(files, opts){
-    var result = analyzeInstall(files, opts);
-    renderScanResults(files, opts, result);
-    $("scanStatus").textContent = "Scan complete — " + files.length.toLocaleString() +
-      " files checked on your device. Nothing was uploaded.";
-    return runLoggerOnFiles(files, opts.source).then(function(summaries){
+    $("scanStatus").textContent = "Checking " + files.length.toLocaleString() +
+      " files for conflicts…";
+    return yieldUI().then(function(){
+      var result = analyzeInstall(files, opts);
+      renderScanResults(files, opts, result);
+      $("scanStatus").textContent = "Scan complete — " + files.length.toLocaleString() +
+        " files checked on your device. Nothing was uploaded.";
+      return runLoggerOnFiles(files, opts.source);
+    }).then(function(summaries){
       if (lastConflict) lastConflict.logSummaries = summaries;
     });
   }
 
   /* ---------- Step 2: folder picker ---------- */
   function collectFromDirectoryHandle(dirHandle, prefix, raw, progress){
-    var entries = [];
-    var iterator = dirHandle.values();
-    function next(){
-      return iterator.next().then(function(step){
-        if (step.done) return Promise.all(entries);
-        var entry = step.value;
-        var path = prefix ? prefix + "/" + entry.name : entry.name;
-        if (entry.kind === "directory"){
-          entries.push(collectFromDirectoryHandle(entry, path, raw, progress));
-        } else {
-          var ext = (entry.name.split(".").pop() || "").toLowerCase();
-          if (RELEVANT_EXT[ext]){
-            entries.push(entry.getFile().then(function(file){
-              raw.push({ path: path, ref: file, size: file.size,
-                         lastModified: file.lastModified });
-              progress(raw.length);
-            }).catch(function(){
-              raw.push({ path: path, ref: null, size: null, lastModified: null });
-            }));
-          } else {
-            raw.push({ path: path, ref: null, size: null, lastModified: null });
-            progress(raw.length);
-          }
-        }
-        return next();
-      });
+    // Walk the tree first (cheap), collecting handles. Resolving every
+    // file with getFile() all at once can swamp a low-end device when a
+    // GTA folder holds tens of thousands of relevant files.
+    var pending = [];
+    function walk(handle, pre){
+      var iterator = handle.values();
+      function next(){
+        return iterator.next().then(function(step){
+          if (step.done) return null;
+          var entry = step.value;
+          var path = pre ? pre + "/" + entry.name : entry.name;
+          var descend = entry.kind === "directory"
+            ? walk(entry, path)
+            : Promise.resolve().then(function(){
+                var ext = (entry.name.split(".").pop() || "").toLowerCase();
+                if (RELEVANT_EXT[ext]) pending.push({ path: path, entry: entry });
+                else raw.push({ path: path, ref: null, size: null, lastModified: null });
+                progress(raw.length + pending.length);
+              });
+          return descend.then(next);
+        });
+      }
+      return next();
     }
-    return next();
+    return walk(dirHandle, prefix).then(function(){
+      // Resolve handles in small batches, yielding between batches.
+      var i = 0;
+      function batch(){
+        var slice = pending.slice(i, i + 32);
+        if (!slice.length) return Promise.resolve();
+        i += slice.length;
+        return Promise.all(slice.map(function(item){
+          return item.entry.getFile().then(function(file){
+            raw.push({ path: item.path, ref: file, size: file.size,
+                       lastModified: file.lastModified });
+          }).catch(function(){
+            raw.push({ path: item.path, ref: null, size: null, lastModified: null });
+          });
+        })).then(function(){
+          progress(raw.length);
+          return yieldUI().then(batch);
+        });
+      }
+      return batch();
+    });
   }
 
   var folderPickerBlocked = false;
@@ -1736,9 +1787,11 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       return { path: path, ref: file, size: file.size, lastModified: file.lastModified };
     });
     $("scanStatus").textContent = "Scanning " + raw.length.toLocaleString() + " files…";
-    var norm = normalizeScan(raw, pickedName, "webkit");
-    finishScan(norm.files, { setup: setup, source: "scan",
-      pickedName: pickedName, excluded: norm.excluded });
+    yieldUI().then(function(){
+      var norm = normalizeScan(raw, pickedName, "webkit");
+      return finishScan(norm.files, { setup: setup, source: "scan",
+        pickedName: pickedName, excluded: norm.excluded });
+    });
   });
 
   /* ---------- manual log check ---------- */
@@ -1747,8 +1800,8 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     ev.target.value = "";
     if (!list.length) return;
     $("scanStatus").textContent = "Reading log file(s) on your device…";
-    Promise.all(list.map(function(file){
-      return readLogFile(file, file.name);
+    readLogsSequential(list.map(function(file){
+      return { ref: file, name: file.name, size: file.size, lastModified: file.lastModified };
     })).then(function(summaries){
       renderLogger(summaries, "");
       $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
@@ -1973,6 +2026,24 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       edHighlight = $("edHighlight"), edHighlightCode = $("edHighlightCode"),
       edShell = $("edShell");
   var ED_MAX_BYTES = 12 * 1024 * 1024;
+  // Past this size the highlight overlay + per-line gutter divs can
+  // freeze a low-end phone, so big files switch to a fast plain mode:
+  // the textarea scrolls itself, gutter is one text node, no spans.
+  var ED_LARGE_CHARS = 200000, ED_LARGE_LINES = 6000;
+  var edLarge = false, edGutterKey = "";
+  function countLinesUpTo(text, cap){
+    var n = 1, i = -1;
+    while ((i = text.indexOf("\n", i + 1)) !== -1){
+      n++;
+      if (n > cap) return n;
+    }
+    return text ? n : 0;
+  }
+  function isLargeText(text){
+    return text.length > ED_LARGE_CHARS ||
+      countLinesUpTo(text, ED_LARGE_LINES) > ED_LARGE_LINES;
+  }
+  function edScroller(){ return edLarge ? edInput : edCode; }
 
   function edTab(){ return edActive >= 0 ? edTabs[edActive] : null; }
   function extOf(name){
@@ -1994,15 +2065,18 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   }
   function caretLineCol(){
     var pos = edInput.selectionStart || 0;
-    var before = edInput.value.slice(0, pos);
-    var lines = before.split("\n");
-    return { line: lines.length, col: lines[lines.length - 1].length + 1 };
+    var text = edInput.value;
+    var line = 1, i = -1, lastNl = -1;
+    while ((i = text.indexOf("\n", i + 1)) !== -1 && i < pos){
+      line++; lastNl = i;
+    }
+    return { line: line, col: pos - lastNl };
   }
   function updateEdMeta(){
     var tab = edTab();
     if (!tab){ $("edMeta").textContent = ""; return; }
     var text = tab.text;
-    var lines = text ? text.split("\n").length : 0;
+    var lines = countLinesUpTo(text, Infinity);
     var lc = caretLineCol();
     $("edMeta").textContent =
       lines.toLocaleString() + " lines • " + text.length.toLocaleString() +
@@ -2047,14 +2121,20 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       $(id).disabled = !tab;
     });
     edInput.value = tab ? tab.text : "";
+    edLarge = !!tab && isLargeText(tab.text);
+    edShell.classList.toggle("ed-large", edLarge);
+    edGutterKey = "";
     edCode.scrollTop = 0; edCode.scrollLeft = 0; edGutter.scrollTop = 0;
+    edInput.scrollTop = 0; edInput.scrollLeft = 0;
     renderEdTabs();
     renderCode();
     updateEdMeta();
     updateMatchCount();
     if (tab) setEdStatus(tab.binary
       ? tab.name + " looks like a binary file — showing a read-only hex view so it can’t be corrupted. Download or send keeps the original bytes."
-      : "Opened " + tab.name + " — edit away, then download or send it.", tab.binary ? "warn" : "");
+      : "Opened " + tab.name + " — edit away, then download or send it." +
+        (edLarge ? " Large file, so syntax highlighting is off to keep it fast." : ""),
+      tab.binary ? "warn" : "");
   }
   function closeTab(i){
     edTabs.splice(i, 1);
@@ -2070,12 +2150,13 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       edTabs[existing].binary = !!opts.binary;
       edTabs[existing].blob = opts.blob || null;
       edTabs[existing].dirty = false;
-      activateTab(existing);
-      return;
+      if (!opts.noActivate) activateTab(existing);
+      return existing;
     }
     edTabs.push({ name: name, text: text, binary: !!opts.binary,
                   blob: opts.blob || null, dirty: !!opts.dirty });
-    activateTab(edTabs.length - 1);
+    if (!opts.noActivate) activateTab(edTabs.length - 1);
+    return edTabs.length - 1;
   }
 
   /* ----- syntax highlighting ----- */
@@ -2138,7 +2219,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     return out + esc(text.slice(last));
   }
   function highlightCode(text, mode){
-    if (text.length > 600000) return esc(text); // keep huge files responsive
+    if (text.length > 150000) return esc(text); // keep huge files responsive
     if (mode === "xml") return highlightXml(text);
     if (mode === "ini") return highlightIni(text);
     return highlightPlain(text);
@@ -2152,7 +2233,40 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     return ctx.measureText("MMMMMMMMMM").width / 10 || edFont * 0.6;
   }
   function lineHeightPx(){ return Math.round(edFont * 1.55); }
+  function renderLarge(){
+    // No highlight layer, no per-line divs: one gutter text node,
+    // rebuilt only when line count / wrap / width / font changes.
+    if (edHighlightCode.innerHTML) edHighlightCode.innerHTML = "";
+    var text = edInput.value;
+    var lineCount = countLinesUpTo(text, Infinity);
+    var key = lineCount + "|" + edWrap + "|" + edCode.clientWidth + "|" + edFont;
+    if (key !== edGutterKey){
+      edGutterKey = key;
+      var cw = charWidth();
+      var charsPerRow = Math.max(8, Math.floor((edCode.clientWidth - 30) / cw));
+      var lines = edWrap ? text.split("\n") : null;
+      var parts = [];
+      for (var i = 0; i < lineCount; i++){
+        parts.push(String(i + 1));
+        if (lines){
+          var shown = lines[i].replace(/\t/g, "    ").length;
+          var rows = Math.max(1, Math.ceil(shown / charsPerRow));
+          for (var r = 1; r < rows; r++) parts.push("");
+        }
+      }
+      edGutter.textContent = parts.join("\n");
+    }
+    edGutter.scrollTop = edInput.scrollTop;
+  }
   function renderCode(){
+    // Pasting a huge file into a small tab switches to fast mode too.
+    if (!edLarge && edTab() && isLargeText(edInput.value)){
+      edLarge = true;
+      edShell.classList.add("ed-large");
+      edGutterKey = "";
+      setEdStatus("Large file — syntax highlighting off so it stays fast.", "warn");
+    }
+    if (edLarge){ renderLarge(); return; }
     var tab = edTab();
     var text = edInput.value;
     var mode = modeOf(tab);
@@ -2190,25 +2304,38 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   var renderTimer = null;
   function scheduleRender(){
     clearTimeout(renderTimer);
-    renderTimer = setTimeout(renderCode, 110);
+    renderTimer = setTimeout(renderCode, edLarge ? 450 : 110);
+  }
+  var metaTimer = null;
+  function scheduleEdMeta(){
+    clearTimeout(metaTimer);
+    metaTimer = setTimeout(updateEdMeta, 160);
   }
   edCode.addEventListener("scroll", function(){
-    edGutter.scrollTop = edCode.scrollTop;
+    if (!edLarge) edGutter.scrollTop = edCode.scrollTop;
+  });
+  edInput.addEventListener("scroll", function(){
+    if (edLarge) edGutter.scrollTop = edInput.scrollTop;
   });
   edInput.addEventListener("input", function(){
     var tab = edTab();
     if (!tab) return;
     tab.text = edInput.value;
     if (!tab.dirty){ tab.dirty = true; renderEdTabs(); }
-    updateEdMeta();
-    updateMatchCount();
+    scheduleEdMeta();
+    scheduleMatchCount();
     scheduleRender();
   });
   ["keyup", "click"].forEach(function(ev){
-    edInput.addEventListener(ev, updateEdMeta);
+    edInput.addEventListener(ev, scheduleEdMeta);
   });
-  var resizeTimer = null;
+  var resizeTimer = null, lastWinWidth = window.innerWidth;
   window.addEventListener("resize", function(){
+    // Mobile browsers fire resize when the URL bar shows/hides during
+    // scroll — only a real width change needs an editor re-render.
+    if (window.innerWidth === lastWinWidth) return;
+    lastWinWidth = window.innerWidth;
+    if (!edTab()) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(renderCode, 160);
   });
@@ -2259,8 +2386,9 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   function openEditorFiles(fileList){
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return Promise.resolve(0);
-    var opened = 0, skipped = [];
-    var chain = Promise.resolve();
+    var opened = 0, skipped = [], lastIndex = -1;
+    setEdStatus("Opening " + files.length + " file(s)…", "");
+    var chain = yieldUI();
     files.forEach(function(file){
       chain = chain.then(function(){
         if (file.size > ED_MAX_BYTES){
@@ -2268,13 +2396,18 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
           return null;
         }
         return decodeFile(file).then(function(decoded){
-          addTab(file.name, decoded.text,
-            { binary: decoded.binary, blob: file, forceNew: files.length > 1 });
+          // Defer activation: rendering every file as it opens is what
+          // froze the tab when several (or big) files were picked.
+          lastIndex = addTab(file.name, decoded.text,
+            { binary: decoded.binary, blob: file,
+              forceNew: files.length > 1, noActivate: true });
           opened++;
+          return yieldUI();
         }).catch(function(){ skipped.push(file.name); });
       });
     });
     return chain.then(function(){
+      if (lastIndex >= 0) activateTab(lastIndex);
       if (skipped.length)
         setEdStatus("Opened " + opened + " file(s). Skipped: " + skipped.join(", ") +
           " — too big for the editor, or unreadable.", "warn");
@@ -2388,7 +2521,9 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     edInput.focus();
     edInput.setSelectionRange(0, edInput.value.length);
     var ok = false;
-    try { ok = document.execCommand("insertText", false, newText); } catch (e) { ok = false; }
+    if (newText.length <= ED_LARGE_CHARS){
+      try { ok = document.execCommand("insertText", false, newText); } catch (e) { ok = false; }
+    }
     if (!ok) edInput.value = newText;
     tab.text = edInput.value;
     tab.dirty = true;
@@ -2404,8 +2539,8 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     for (var i = 0; i < idx; i++) pos += lines[i].length + 1;
     edInput.focus();
     edInput.setSelectionRange(pos, pos + lines[idx].length);
-    edCode.scrollTop = Math.max(0, idx * lineHeightPx() - 90);
-    edCode.scrollLeft = 0;
+    edScroller().scrollTop = Math.max(0, idx * lineHeightPx() - 90);
+    edScroller().scrollLeft = 0;
     updateEdMeta();
   }
   function validateCurrent(silent){
@@ -2536,7 +2671,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   });
 
   /* ----- search & replace ----- */
-  function findMatches(){
+  function findMatches(limit){
     var q = $("edFind").value;
     if (!q || !edTab()) return [];
     var hay = edCase ? edInput.value : edInput.value.toLowerCase();
@@ -2544,6 +2679,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     var out = [], i = hay.indexOf(needle);
     while (i !== -1){
       out.push(i);
+      if (limit && out.length >= limit) break;
       i = hay.indexOf(needle, i + Math.max(1, needle.length));
     }
     return out;
@@ -2551,8 +2687,14 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   function updateMatchCount(){
     var q = $("edFind").value;
     if (!q || !edTab()){ $("edMatchCount").textContent = ""; return; }
-    var n = findMatches().length;
-    $("edMatchCount").textContent = n ? n + " match" + (n === 1 ? "" : "es") : "no matches";
+    var n = findMatches(10000).length;
+    $("edMatchCount").textContent = !n ? "no matches" :
+      n >= 10000 ? "10,000+ matches" : n + " match" + (n === 1 ? "" : "es");
+  }
+  var matchTimer = null;
+  function scheduleMatchCount(){
+    clearTimeout(matchTimer);
+    matchTimer = setTimeout(updateMatchCount, 250);
   }
   function selectMatch(pos, len){
     edInput.focus();
@@ -2560,9 +2702,9 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     var before = edInput.value.slice(0, pos);
     var line = before.split("\n").length - 1;
     var col = pos - (before.lastIndexOf("\n") + 1);
-    edCode.scrollTop = Math.max(0, line * lineHeightPx() - 110);
+    edScroller().scrollTop = Math.max(0, line * lineHeightPx() - 110);
     if (!edWrap)
-      edCode.scrollLeft = Math.max(0, col * charWidth() - 60);
+      edScroller().scrollLeft = Math.max(0, col * charWidth() - 60);
     updateEdMeta();
   }
   function stepMatch(dir){
@@ -2584,7 +2726,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     selectMatch(target, $("edFind").value.length);
     setEdStatus("Match " + (matches.indexOf(target) + 1) + " of " + matches.length + ".", "");
   }
-  $("edFind").addEventListener("input", updateMatchCount);
+  $("edFind").addEventListener("input", scheduleMatchCount);
   $("edFind").addEventListener("keydown", function(ev){
     if (ev.key === "Enter"){ ev.preventDefault(); stepMatch(ev.shiftKey ? -1 : 1); }
   });
@@ -2739,8 +2881,8 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   function checkDroppedLogs(files){
     var list = files.slice(0, 6);
     $("scanStatus").textContent = "Reading dropped log file(s) on your device…";
-    Promise.all(list.map(function(file){
-      return readLogFile(file, file.name);
+    readLogsSequential(list.map(function(file){
+      return { ref: file, name: file.name, size: file.size, lastModified: file.lastModified };
     })).then(function(summaries){
       renderLogger(summaries, "");
       $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
@@ -2878,13 +3020,16 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     dragDepth++;
     $("dropOverlay").classList.add("show");
   });
+  var dragSection = null;
   document.addEventListener("dragover", function(ev){
     if (!dragHasFiles(ev)) return;
     ev.preventDefault();
     ev.dataTransfer.dropEffect = "copy";
-    clearDropHighlight();
     var section = ev.target && ev.target.closest
       ? ev.target.closest("section") : null;
+    if (section === dragSection) return;
+    dragSection = section;
+    clearDropHighlight();
     if (section) section.classList.add("drop-active");
   });
   document.addEventListener("dragleave", function(ev){
@@ -2899,6 +3044,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     if (!dragHasFiles(ev)) return;
     ev.preventDefault();
     dragDepth = 0;
+    dragSection = null;
     $("dropOverlay").classList.remove("show");
     clearDropHighlight();
     var section = ev.target && ev.target.closest
