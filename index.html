@@ -387,6 +387,44 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
 .ed-status .st-msg.bad{color:var(--miss)}
 .ed-status .st-msg.warn{color:var(--amber)}
 .ed-meta{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+/* OIV maker + checker */
+.oiv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.oiv-grid{grid-template-columns:1fr}}
+.oiv-grid .field input,.oiv-grid .field select{width:100%}
+.field textarea{font-family:"Barlow",sans-serif;font-size:15.5px}
+.oiv-check{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:13px;padding:12px 14px;background:var(--panel);cursor:pointer;margin-top:10px}
+.oiv-check input{width:21px;height:21px;flex:0 0 auto;margin-top:2px;accent-color:var(--red)}
+.oiv-check .oc-name{font-weight:700}
+.oiv-check .oc-note{color:var(--muted);font-size:14px}
+.oiv-file{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--panel)}
+.oiv-file.dup{border-color:var(--miss);background:var(--miss-bg)}
+.oiv-file-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.oiv-file-name{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.oiv-file-meta{color:var(--muted);font-size:13px}
+.oiv-file-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:560px){.oiv-file-grid{grid-template-columns:1fr}}
+.oiv-file-grid label{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+.oiv-file-grid select,.oiv-file-grid input{width:100%;min-height:46px;padding:9px 11px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px}
+.oiv-file-grid input{font-family:"JetBrains Mono",monospace;font-size:13px}
+.oiv-suggest{color:var(--muted);font-size:13.5px;margin-top:8px}
+.oiv-status{font-weight:600;color:var(--muted);min-height:1.5em;margin-top:10px}
+.verdict-badge{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-weight:700;
+  letter-spacing:.08em;font-size:17px;padding:3px 14px;border-radius:999px;color:#fff}
+.verdict-badge.pass{background:var(--green)}
+.verdict-badge.warn{background:var(--amber)}
+.verdict-badge.fail{background:var(--miss)}
+@media(prefers-color-scheme:dark){.verdict-badge{color:#14181f}}
+.pkg-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;background:var(--panel2)}
+.pkg-card h3{margin:0;font-size:21px;overflow-wrap:anywhere}
+.pkg-meta{color:var(--muted);font-size:14.5px;margin-top:4px;overflow-wrap:anywhere}
+.map-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;
+  border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-top:8px;background:var(--panel);
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;overflow-wrap:anywhere}
+.map-row .map-arrow{color:var(--red);font-weight:700}
+@media(max-width:560px){.map-row{grid-template-columns:1fr}.map-row .map-arrow{transform:rotate(90deg);justify-self:start}}
+pre.preview.oiv-preview{max-height:420px;overflow:auto}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -408,11 +446,13 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       </div>
     </div>
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
-    <p class="lede">Check a crash log, scan your GTA&nbsp;V folder for conflicts, or read and edit .meta / .xml / .ini files like Notepad++ on your phone. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
+    <p class="lede">Check a crash log, scan your GTA&nbsp;V folder for conflicts, edit .meta / .xml / .ini files like Notepad++ on your phone, build OpenIV .oiv packages, or check an .oiv for errors before you install or share it. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
     <nav class="quick" aria-label="Tools">
       <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
       <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Install Scanner</a>
       <a href="#file-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Meta / XML Editor</a>
+      <a href="#oiv-maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>OIV Maker</a>
+      <a href="#oiv-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>OIV Checker</a>
       <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>Discord &amp; Patreon</a>
     </nav>
   </div>
@@ -673,9 +713,127 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     </div>
   </section>
 
-  <!-- 4. LINKS -->
+  <!-- 4. OIV MAKER -->
+  <section id="oiv-maker">
+    <div class="sec-head"><span class="sec-num">04</span><h2>OIV Maker</h2></div>
+    <p class="sec-sub">Build a proper OpenIV package (.oiv) on your phone or PC — no OpenIV needed to make it. Add files or whole folders, pick where each file installs (smart suggestions included), split into modules if you want, then download the .oiv and/or a manual-install zip. Everything is built on your device.</p>
+    <div class="card">
+      <h3 class="step-title"><span class="step-badge">Step 1</span> Package info</h3>
+      <div class="oiv-grid">
+        <div class="field"><label for="oivName">Package name</label>
+          <input type="text" id="oivName" placeholder="e.g. SVE Realism Remastered — Core AI" autocomplete="off"></div>
+        <div class="field"><label for="oivAuthor">Author</label>
+          <input type="text" id="oivAuthor" value="PHEREM SICARIO" autocomplete="off"></div>
+        <div class="field"><label for="oivVersion">Version</label>
+          <input type="text" id="oivVersion" value="1.0" placeholder="1.0" autocomplete="off"></div>
+        <div class="field"><label for="oivDlcName">Add-on dlcpack name (if used)</label>
+          <input type="text" id="oivDlcName" placeholder="e.g. apexpack" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="oivDesc">Description (shown in OpenIV)</label>
+        <textarea id="oivDesc" rows="3" placeholder="What this package installs, what it changes, and anything testers should know…"></textarea></div>
+      <div class="actions">
+        <label class="btn btn-ghost file-label" tabindex="0" role="button" for="oivIconInput">Add package icon (optional .png)</label>
+        <span class="tag" id="oivIconTag">no icon</span>
+      </div>
+      <input type="file" id="oivIconInput" class="file-input" tabindex="-1" aria-label="Pick a package icon image">
+
+      <h3 class="step-title"><span class="step-badge">Step 2</span> Add your files</h3>
+      <div class="actions" style="margin-top:0">
+        <label class="btn btn-red file-label" tabindex="0" role="button" for="oivFilesInput">Add file(s)</label>
+        <label class="btn btn-ghost file-label" tabindex="0" role="button" for="oivFolderInput">Add a whole folder</label>
+        <button class="btn btn-ghost" id="oivSampleBtn" type="button">Load sample pack</button>
+        <button class="btn btn-ghost" id="oivClearBtn" type="button">Clear files</button>
+      </div>
+      <input type="file" id="oivFilesInput" class="file-input" multiple tabindex="-1" aria-label="Add files to the package">
+      <input type="file" id="oivFolderInput" class="file-input" webkitdirectory directory multiple tabindex="-1" aria-label="Add a folder to the package">
+      <div class="drop-hint"><strong>Drag &amp; drop files or folders here</strong> — folder structure is kept, and each file gets a suggested install target you can change. On a phone, use the buttons above.</div>
+      <div class="oiv-status" id="oivStatus" aria-live="polite"></div>
+
+      <div class="oiv-grid" style="margin-top:6px">
+        <div class="field"><label for="oivBulkPreset">Bulk: set every file’s install target to</label>
+          <select id="oivBulkPreset"></select></div>
+        <div class="field"><label for="oivBulkModule">Bulk: put every file in module</label>
+          <input type="text" id="oivBulkModule" placeholder="e.g. Core-AI" autocomplete="off"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="oivBulkApply" type="button">Apply target to all</button>
+        <button class="btn btn-ghost" id="oivBulkModuleApply" type="button">Apply module to all</button>
+      </div>
+
+      <div id="oivFileList" aria-live="polite"></div>
+      <div class="actions" id="oivMoreRow" hidden>
+        <button class="btn btn-ghost" id="oivMoreBtn" type="button">Show more files</button>
+      </div>
+
+      <h3 class="step-title"><span class="step-badge">Step 3</span> Options &amp; build</h3>
+      <label class="oiv-check"><input type="checkbox" id="oivHeaderOpt" checked>
+        <span><span class="oc-name">Insert “Modified by” header in text files</span><br>
+        <span class="oc-note">Adds <em>Modified by PHEREM SICARIO + today’s date</em> to .meta / .xml / .ini / .txt files — always <strong>after</strong> the XML declaration, so the file stays valid.</span></span></label>
+      <label class="oiv-check"><input type="checkbox" id="oivDlclistOpt" checked>
+        <span><span class="oc-name">Add dlclist.xml entry for add-on pack</span><br>
+        <span class="oc-note">When files target an add-on dlcpack, the package also registers it in <em>update.rpf/common/data/dlclist.xml</em> so the game loads it.</span></span></label>
+      <label class="oiv-check"><input type="checkbox" id="oivSplitOpt">
+        <span><span class="oc-name">Split into modules</span><br>
+        <span class="oc-note">Each module name (set per file above) becomes its own .oiv, plus one All-in-One .oiv with everything. Download them one by one or as a single zip.</span></span></label>
+      <div class="field" style="margin-top:12px"><label for="oivDeletes">Files to delete on install (optional, one path per line)</label>
+        <textarea id="oivDeletes" rows="2" spellcheck="false" placeholder="mods/update/update.rpf/common/data/old-file.meta"></textarea></div>
+
+      <div id="oivValidation" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn btn-red" id="oivBuildBtn" type="button">Build &amp; download .oiv</button>
+        <button class="btn btn-ghost" id="oivManualBtn" type="button">Download manual-install zip</button>
+        <button class="btn btn-ghost" id="oivValidateBtn" type="button">Re-check package</button>
+      </div>
+      <div id="oivDownloads"></div>
+      <p class="note"><strong>Test before you share:</strong> install your new .oiv with OpenIV on a backed-up game (or send it to testers first), launch GTA V, and confirm the changes load. A package that builds cleanly can still contain a bad .meta — run it through the OIV Checker below, too.</p>
+
+      <details class="paste-fallback">
+        <summary>Preview assembly.xml (the OpenIV install script)</summary>
+        <pre class="preview oiv-preview" id="oivPreview">Add files above and the install script appears here.</pre>
+        <div class="actions">
+          <button class="btn btn-ghost" id="oivCopyXmlBtn" type="button">Copy assembly.xml</button>
+        </div>
+      </details>
+      <div class="toast" id="oivToast" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 5. OIV CHECKER -->
+  <section id="oiv-checker">
+    <div class="sec-head"><span class="sec-num">05</span><h2>OIV Checker</h2></div>
+    <p class="sec-sub">Scan any .oiv before you install or share it. It opens the package on your device and checks the install script, every file it promises, target paths, XML validity (including the declaration-must-be-first trap), duplicates, missing dlclist entries, and more — then gives a PASS / WARN / FAIL verdict with one-click fixes where they’re safe. A .zip containing .oiv files works too.</p>
+    <div class="card">
+      <div class="actions" style="margin-top:0">
+        <label class="btn btn-red file-label" tabindex="0" role="button" for="oivCheckInput">Pick .oiv file(s) to check</label>
+        <button class="btn btn-ghost" id="oivCheckSample" type="button">Try a broken sample</button>
+        <button class="btn btn-ghost" id="oivCheckClear" type="button">Clear results</button>
+      </div>
+      <input type="file" id="oivCheckInput" class="file-input" multiple tabindex="-1" aria-label="Pick OIV packages to check">
+      <div class="drop-hint"><strong>Drag &amp; drop .oiv files here</strong> — one or many at once for a batch summary. On a phone, use the button above; every file is selectable.</div>
+      <div class="oiv-status" id="oivCheckStatus" aria-live="polite"></div>
+      <div id="oivCheckResults" aria-live="polite"></div>
+      <details class="webhook-box" id="oivWebhookBox">
+        <summary>Send straight to Discord — optional webhook setup</summary>
+        <p>A web page can’t post into a Discord server on its own — Discord requires a <strong>webhook</strong> (or a bot) for that. Add your channel’s webhook URL below once and each package’s “Send report to Discord” button uploads its report automatically. No webhook? It just copies the report so you can paste it yourself.</p>
+        <ol>
+          <li>In Discord, open your server → <strong>Server Settings → Integrations → Webhooks</strong> (server admins only).</li>
+          <li><strong>New Webhook</strong> → pick the channel → <strong>Copy Webhook URL</strong>.</li>
+          <li>Paste it here. Treat it like a password — anyone with it can post to that channel, so never share it publicly.</li>
+        </ol>
+        <div class="webhook-row">
+          <input type="password" class="webhook-input" autocomplete="off" spellcheck="false"
+            placeholder="https://discord.com/api/webhooks/…" aria-label="Discord webhook URL">
+          <button class="btn btn-ghost webhook-toggle" type="button">Show</button>
+        </div>
+        <p>Kept only in this tab’s memory — never stored, never shared, gone when you refresh. The same webhook is used by the other tools on this page.</p>
+      </details>
+      <div class="toast" id="oivCheckToast" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 6. LINKS -->
   <section id="links">
-    <div class="sec-head"><span class="sec-num">04</span><h2>APEX HQ</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>APEX HQ</h2></div>
     <p class="sec-sub">Help, tester builds, and every Apex release live in these two places.</p>
     <div class="link-grid">
       <a class="link-card" href="https://discord.gg/JPfVURdYNN" target="_blank" rel="noopener">
@@ -704,13 +862,14 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   <footer>
     <div class="f-brand">APEX HQ · PHEREM SICARIO</div>
     <p>GTA V / LSPDFR tools for the community. Every tool on this page runs on your device — the only upload is a report or file you choose to send to your own Discord webhook.</p>
+    <p>Copyright © 2026 PHEREM SICARIO. All rights reserved.</p>
   </footer>
 </main>
 
 <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
   <div class="do-box">
     <div class="do-title">Drop to open</div>
-    <p>GTA V folder → install scan &nbsp;•&nbsp; .log → log check &nbsp;•&nbsp; .meta / .xml / .ini → editor</p>
+    <p>GTA V folder → install scan &nbsp;•&nbsp; .log → log check &nbsp;•&nbsp; .meta / .xml / .ini → editor &nbsp;•&nbsp; .oiv → OIV Checker (drop on the Maker to add files)</p>
   </div>
 </div>
 
@@ -2856,7 +3015,1457 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   }
 
   /* ================================================================
-     4) DRAG & DROP EVERYWHERE
+     4) ZIP ENGINE (in-browser, nothing uploaded)
+     .oiv is a zip. Writing uses deflate when the browser offers it,
+     stored otherwise; reading supports both. Work is yielded
+     between files so big packages never freeze the tab.
+     ================================================================ */
+  function fmtBytes(n){
+    if (n == null || isNaN(n)) return "?";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    if (n < 1024 * 1024 * 1024) return (n / 1048576).toFixed(1) + " MB";
+    return (n / 1073741824).toFixed(2) + " GB";
+  }
+  function normPath(p){
+    return String(p || "").replace(/\\/g, "/").replace(/^\.\//, "")
+      .replace(/\/{2,}/g, "/").replace(/^\//, "");
+  }
+  function baseName(p){
+    var parts = normPath(p).split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "";
+  }
+  var CRC_TABLE = null;
+  function crc32(bytes){
+    if (!CRC_TABLE){
+      CRC_TABLE = new Int32Array(256);
+      for (var n = 0; n < 256; n++){
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[n] = c;
+      }
+    }
+    var crc = -1;
+    for (var i = 0; i < bytes.length; i++)
+      crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ -1) >>> 0;
+  }
+  function dosDateTime(d){
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) |
+      ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((Math.max(1980, d.getFullYear()) - 1980) & 127) << 9) |
+      (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes){
+    if (typeof CompressionStream === "undefined") return null;
+    try {
+      var stream = new Blob([bytes]).stream()
+        .pipeThrough(new CompressionStream("deflate-raw"));
+      var buf = await new Response(stream).arrayBuffer();
+      var out = new Uint8Array(buf);
+      return out.length < bytes.length ? out : null;
+    } catch(e){ return null; }
+  }
+  async function inflateRaw(bytes){
+    if (typeof DecompressionStream === "undefined")
+      throw new Error("This browser can’t unzip deflated entries — try Chrome/Edge or a newer browser.");
+    var stream = new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  // entries: [{name, data:Uint8Array|Blob}] -> Blob (zip)
+  async function zipBuild(entries, onProgress){
+    var chunks = [], central = [], offset = 0;
+    var enc = new TextEncoder(), dt = dosDateTime(new Date());
+    for (var i = 0; i < entries.length; i++){
+      var entry = entries[i];
+      var data = entry.data instanceof Uint8Array ? entry.data
+        : new Uint8Array(await entry.data.arrayBuffer());
+      var nameBytes = enc.encode(normPath(entry.name));
+      var crc = crc32(data);
+      var compressed = data.length > 1024 ? await deflateRaw(data) : null;
+      var method = compressed ? 8 : 0;
+      var payload = compressed || data;
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true); // UTF-8 names
+      local.setUint16(8, method, true);
+      local.setUint16(10, dt.time, true);
+      local.setUint16(12, dt.date, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, payload.length, true);
+      local.setUint32(22, data.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(local.buffer), nameBytes, payload);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, method, true);
+      cen.setUint16(12, dt.time, true);
+      cen.setUint16(14, dt.date, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, payload.length, true);
+      cen.setUint32(24, data.length, true);
+      cen.setUint16(28, nameBytes.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameBytes);
+      offset += 30 + nameBytes.length + payload.length;
+      if (onProgress) onProgress(i + 1, entries.length, entry.name);
+      if (i % 4 === 3) await yieldUI();
+    }
+    var centralSize = central.reduce(function(s, c){ return s + c.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, entries.length, true);
+    end.setUint16(10, entries.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+      { type: "application/zip" });
+  }
+  async function zipParse(blob){
+    var buf = new Uint8Array(await blob.arrayBuffer());
+    if (buf.length < 22) throw new Error("File is too small to be a zip/.oiv package.");
+    var view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    var eocd = -1;
+    var minPos = Math.max(0, buf.length - 22 - 65536);
+    for (var i = buf.length - 22; i >= minPos; i--){
+      if (view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("No zip directory found — this isn’t a valid .oiv/.zip file (or it’s corrupted).");
+    var count = view.getUint16(eocd + 10, true);
+    var pos = view.getUint32(eocd + 16, true);
+    var dec = new TextDecoder("utf-8");
+    var entries = [];
+    for (var n = 0; n < count; n++){
+      if (pos + 46 > buf.length || view.getUint32(pos, true) !== 0x02014b50)
+        throw new Error("Zip directory is damaged at entry " + (n + 1) + ".");
+      var nameLen = view.getUint16(pos + 28, true);
+      var extraLen = view.getUint16(pos + 30, true);
+      var commentLen = view.getUint16(pos + 32, true);
+      entries.push({
+        name: dec.decode(buf.subarray(pos + 46, pos + 46 + nameLen)),
+        method: view.getUint16(pos + 10, true),
+        crc: view.getUint32(pos + 16, true),
+        compSize: view.getUint32(pos + 20, true),
+        size: view.getUint32(pos + 24, true),
+        localOffset: view.getUint32(pos + 42, true)
+      });
+      pos += 46 + nameLen + extraLen + commentLen;
+      if (n % 500 === 499) await yieldUI();
+    }
+    return { entries: entries, bytes: buf };
+  }
+  async function zipExtract(parsed, entry){
+    var buf = parsed.bytes;
+    var view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    var pos = entry.localOffset;
+    if (pos + 30 > buf.length || view.getUint32(pos, true) !== 0x04034b50)
+      throw new Error("Entry “" + entry.name + "” has a damaged local header.");
+    var nameLen = view.getUint16(pos + 26, true);
+    var extraLen = view.getUint16(pos + 28, true);
+    var start = pos + 30 + nameLen + extraLen;
+    var payload = buf.subarray(start, start + entry.compSize);
+    var data;
+    if (entry.method === 0) data = new Uint8Array(payload);
+    else if (entry.method === 8) data = await inflateRaw(payload);
+    else throw new Error("Entry “" + entry.name + "” uses unsupported compression method " + entry.method + ".");
+    if (data.length !== entry.size)
+      throw new Error("Entry “" + entry.name + "” extracted to " + data.length +
+        " bytes but the directory says " + entry.size + " — package is damaged.");
+    return data;
+  }
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 6000);
+  }
+  function safeFileName(name, fallback){
+    var clean = String(name || "").trim().replace(/[\\/:*?"<>|]+/g, "-")
+      .replace(/\s+/g, " ").replace(/^\.+|\.+$/g, "");
+    return clean || fallback || "apex-package";
+  }
+  function xmlEsc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function fixXmlDeclaration(text){
+    // Move <?xml ...?> to the very front (after an optional BOM),
+    // keeping any header comment that was wrongly placed before it.
+    var bom = text.charCodeAt(0) === 0xFEFF ? "\uFEFF" : "";
+    var body = bom ? text.slice(1) : text;
+    var m = body.match(/<\?xml[\s\S]*?\?>/);
+    if (!m) return text;
+    if (m.index === 0) return text;
+    var decl = m[0];
+    var rest = (body.slice(0, m.index) + body.slice(m.index + decl.length))
+      .replace(/^\s+/, "");
+    return bom + decl + "\n" + rest;
+  }
+  function modifiedByHeader(){
+    var d = new Date();
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return "Modified by PHEREM SICARIO - " + months[d.getMonth()] + " " +
+      d.getDate() + ", " + d.getFullYear();
+  }
+  function insertModifiedHeader(text, ext){
+    if (/Modified by PHEREM SICARIO/i.test(text.slice(0, 600))) return text;
+    var header = modifiedByHeader();
+    if (ext === "ini" || ext === "cfg" || ext === "txt")
+      return "; " + header + "\n" + text;
+    var fixed = fixXmlDeclaration(text);
+    var m = fixed.match(/^(\uFEFF?<\?xml[\s\S]*?\?>\r?\n?)/);
+    if (m) return m[1] + "<!-- " + header + " -->\n" + fixed.slice(m[1].length);
+    return "<!-- " + header + " -->\n" + fixed;
+  }
+
+  /* ================================================================
+     5) OIV MAKER
+     ================================================================ */
+  var OIV_PRESETS = [
+    ["auto", "Auto (suggested)"],
+    ["root", "Game root (GTA V folder)"],
+    ["mods", "mods folder root"],
+    ["plugins", "plugins"],
+    ["plugins-lspdfr", "plugins / LSPDFR"],
+    ["scripts", "scripts"],
+    ["els", "ELS / pack_default"],
+    ["update-data", "update.rpf → common/data"],
+    ["update-ai", "update.rpf → common/data/ai"],
+    ["levels", "update.rpf → common/data/levels/gta5"],
+    ["addon-dlc", "Add-on dlcpack (dlc.rpf, auto dlclist)"],
+    ["existing-dlc", "Inside existing dlc.rpf"],
+    ["custom", "Custom exact path (edit target below)"]
+  ];
+  var KNOWN_DATA = {
+    "handling.meta":1,"vehicles.meta":1,"carvariations.meta":1,"carcols.meta":1,
+    "vehiclelayouts.meta":1,"popgroups.ymt":1,"popcycle.dat":1,"gameconfig.xml":1,
+    "weaponcomponents.meta":1,"weapons.meta":1,"pedpersonality.ymt":1,
+    "vehiclemodelsets.meta":1,"trafficvariations.meta":1,"wantedtuning.ymt":1,
+    "loadouts.meta":1,"dispatch.meta":1,"dlclist.xml":1,"extratitleupdatedata.meta":1,
+    "content.xml":1,"setup2.xml":1,"vehicles.rpf":1,"pedaccuracy.meta":1,
+    "combatbehaviour.meta":1,"relationships.dat":1,"scenarios.meta":1,
+    "stealth_kills.meta":1,"procedural.meta":1,"vfx.meta":1,"taskdata.meta":1,
+    "weaponanimations.meta":1,"vehicleaihandlinginfo.meta":1
+  };
+  var KNOWN_AI = {
+    "dispatch.meta":1,"loadouts.meta":1,"pedaccuracy.meta":1,
+    "combatbehaviour.meta":1,"relationships.dat":1,"scenarios.meta":1,
+    "stealth_kills.meta":1,"taskdata.meta":1,"vehicleaihandlinginfo.meta":1
+  };
+  function stripPrefix(rel, prefix){
+    var lower = rel.toLowerCase(), p = prefix.toLowerCase();
+    return lower.indexOf(p) === 0 ? rel.slice(prefix.length) : rel;
+  }
+  function destForPreset(preset, rel, dlcName){
+    rel = normPath(rel);
+    var base = baseName(rel);
+    var dlc = safeFileName(dlcName || "apexpack", "apexpack").replace(/\s+/g, "");
+    switch (preset){
+      case "root": return rel;
+      case "mods": return "mods/" + stripPrefix(rel, "mods/");
+      case "plugins": return "plugins/" + stripPrefix(rel, "plugins/");
+      case "plugins-lspdfr":
+        return "plugins/LSPDFR/" + stripPrefix(stripPrefix(rel, "plugins/LSPDFR/"), "plugins/");
+      case "scripts": return "scripts/" + stripPrefix(rel, "scripts/");
+      case "els": return "ELS/pack_default/" + base;
+      case "update-data": return "mods/update/update.rpf/common/data/" + base;
+      case "update-ai": return "mods/update/update.rpf/common/data/ai/" + base;
+      case "levels": return "mods/update/update.rpf/common/data/levels/gta5/" + base;
+      case "addon-dlc":
+      case "existing-dlc": {
+        var inner = rel;
+        inner = stripPrefix(inner, "mods/update/x64/dlcpacks/" + dlc + "/dlc.rpf/");
+        inner = stripPrefix(inner, dlc + "/dlc.rpf/");
+        inner = stripPrefix(inner, "dlc.rpf/");
+        return "mods/update/x64/dlcpacks/" + dlc + "/dlc.rpf/" + inner;
+      }
+      default: return rel;
+    }
+  }
+  function suggestPreset(name, rel){
+    var base = baseName(rel || name), lower = base.toLowerCase();
+    var ext = extOf(base), pathLower = normPath(rel || name).toLowerCase();
+    if (KNOWN_AI[lower]) return { preset:"update-ai", why:"Known AI/dispatch data file → update.rpf/common/data/ai." };
+    if (KNOWN_DATA[lower]) return { preset:"update-data", why:"Known GTA V data file → update.rpf/common/data." };
+    if (pathLower.indexOf("dlcpacks/") > -1 || lower === "dlc.rpf")
+      return { preset:"addon-dlc", why:"Looks like add-on dlcpack content → dlc.rpf + dlclist entry." };
+    if (ext === "asi") return { preset:"root", why:".asi loaders live in the game root (next to GTA5.exe)." };
+    if (ext === "dll"){
+      if (/callout|tactic|apex|lspdfr|plugin/i.test(base))
+        return { preset:"plugins-lspdfr", why:"Looks like an LSPDFR plugin → plugins/LSPDFR." };
+      return { preset:"plugins", why:"Plugin .dll → plugins (move to plugins/LSPDFR if it’s an LSPDFR callout/plugin)." };
+    }
+    if (ext === "xml" && /els|pack_default/i.test(pathLower))
+      return { preset:"els", why:"ELS vehicle XML → ELS/pack_default. Double-check: a non-ELS .xml does not belong there." };
+    if (ext === "xml") return { preset:"update-data", why:".xml data file — often update.rpf/common/data. If this is an ELS file, switch to ELS/pack_default." };
+    if (ext === "meta" || ext === "ymt" || ext === "dat")
+      return { preset:"update-data", why:"Game data file → update.rpf/common/data (use common/data/ai for AI/dispatch files)." };
+    if (ext === "ytd" || ext === "yft" || ext === "ydd" || ext === "ybn" || ext === "ydr")
+      return { preset:"addon-dlc", why:"Model/texture file → usually inside an add-on dlc.rpf." };
+    if (ext === "lua" || ext === "cs" || ext === "vb" || ext === "js")
+      return { preset:"scripts", why:"Script file → scripts folder." };
+    if (ext === "ini" || ext === "cfg")
+      return { preset:"plugins-lspdfr", why:"Config .ini → next to its plugin (plugins/LSPDFR). Move it if its .asi/.dll lives elsewhere." };
+    if (ext === "rpf") return { preset:"mods", why:".rpf archive → mods folder (check the exact path)." };
+    if (ext === "log") return { preset:"root", why:"⚠ Log file — you probably don’t want to ship this in a package." };
+    if (ext === "exe" || ext === "bat" || ext === "ps1")
+      return { preset:"root", why:"⚠ Executable/script — members and antivirus will flag this. Ship only if essential." };
+    return { preset:"root", why:"No strong match — defaulted to game root. Pick the real target." };
+  }
+
+  var oivFiles = [], oivIcon = null, oivSeq = 0, oivShowCount = 50;
+  var oivBuilt = [];
+  function oivPresetOptions(selected){
+    return OIV_PRESETS.map(function(p){
+      return '<option value="' + p[0] + '"' +
+        (p[0] === selected ? " selected" : "") + ">" + esc(p[1]) + "</option>";
+    }).join("");
+  }
+  $("oivBulkPreset").innerHTML = oivPresetOptions("update-data");
+  function oivDlcName(){ return $("oivDlcName").value.trim(); }
+  function addOivFiles(items){
+    // items: [{file, relPath}]
+    var added = 0;
+    items.forEach(function(item){
+      if (!item.file) return;
+      var rel = normPath(item.relPath || item.file.webkitRelativePath || item.file.name)
+        .replace(/^([a-z]:)?\//i, "");
+      // A picked folder's own name is the wrapper, not install structure —
+      // but only strip it when deeper structure remains meaningful is
+      // unknowable, so keep paths; presets strip known prefixes.
+      var suggestion = suggestPreset(item.file.name, rel);
+      oivFiles.push({
+        id: ++oivSeq, file: item.file, name: item.file.name, relPath: rel,
+        size: item.file.size, preset: suggestion.preset, why: suggestion.why,
+        dest: destForPreset(suggestion.preset, rel, oivDlcName()),
+        module: "Main"
+      });
+      added++;
+    });
+    if (added){
+      $("oivStatus").textContent = "Added " + added + " file(s) — " +
+        oivFiles.length + " in the package (" +
+        fmtBytes(oivFiles.reduce(function(s, f){ return s + f.size; }, 0)) +
+        "). Check each install target below.";
+      renderOivFiles(); scheduleOivRefresh();
+    }
+    return added;
+  }
+  function duplicateDests(){
+    var seen = {}, dups = {};
+    oivFiles.forEach(function(f){
+      var key = normPath(f.dest).toLowerCase();
+      if (seen[key]) dups[key] = true; else seen[key] = true;
+    });
+    return dups;
+  }
+  function renderOivFiles(){
+    var list = $("oivFileList");
+    if (!oivFiles.length){
+      list.innerHTML = '<div class="finding info"><span class="f-ico">i</span><div>' +
+        '<div class="f-title">No files yet</div>' +
+        '<div class="f-detail">Add files or a folder above — or load the sample pack to see how it works.</div></div></div>';
+      $("oivMoreRow").hidden = true;
+      return;
+    }
+    var dups = duplicateDests();
+    var shown = oivFiles.slice(0, oivShowCount);
+    var html = '<h3 class="step-title" style="margin-top:20px"><span class="step-badge">' +
+      oivFiles.length + ' file' + (oivFiles.length === 1 ? "" : "s") +
+      '</span> Install targets</h3>';
+    shown.forEach(function(f){
+      var isDup = dups[normPath(f.dest).toLowerCase()];
+      html += '<div class="oiv-file' + (isDup ? " dup" : "") + '" data-id="' + f.id + '">' +
+        '<div class="oiv-file-top"><span class="oiv-file-name">' + esc(f.relPath) + '</span>' +
+        '<span class="oiv-file-meta">' + fmtBytes(f.size) + '</span>' +
+        (isDup ? '<span class="tag">⚠ duplicate target</span>' : "") + '</div>' +
+        '<div class="oiv-suggest">Suggested: ' + esc(f.why) + '</div>' +
+        '<div class="oiv-file-grid">' +
+          '<div><label>Install target</label><select class="oiv-preset" aria-label="Install target for ' + esc(f.name) + '">' +
+            oivPresetOptions(f.preset) + '</select></div>' +
+          '<div><label>Module (for split packs)</label><input class="oiv-module" type="text" value="' +
+            esc(f.module) + '" aria-label="Module for ' + esc(f.name) + '"></div>' +
+          '<div style="grid-column:1/-1"><label>Exact install path (editable)</label>' +
+            '<input class="oiv-dest" type="text" value="' + esc(f.dest) +
+            '" spellcheck="false" aria-label="Exact install path for ' + esc(f.name) + '"></div>' +
+        '</div>' +
+        '<div class="actions" style="margin-top:10px"><button class="tool-btn oiv-remove" type="button">Remove file</button></div>' +
+        '</div>';
+    });
+    if (oivFiles.length > shown.length)
+      html += '<p class="hint">Showing ' + shown.length + ' of ' + oivFiles.length +
+        ' files so the page stays fast — bulk apply above still affects every file.</p>';
+    list.innerHTML = html;
+    $("oivMoreRow").hidden = oivFiles.length <= shown.length;
+  }
+  $("oivMoreBtn").addEventListener("click", function(){
+    oivShowCount += 50; renderOivFiles();
+  });
+  $("oivFileList").addEventListener("change", function(ev){
+    var row = ev.target.closest ? ev.target.closest(".oiv-file") : null;
+    if (!row) return;
+    var f = oivFiles.filter(function(x){ return x.id === +row.getAttribute("data-id"); })[0];
+    if (!f) return;
+    if (ev.target.classList.contains("oiv-preset")){
+      f.preset = ev.target.value === "auto"
+        ? suggestPreset(f.name, f.relPath).preset : ev.target.value;
+      if (f.preset !== "custom")
+        f.dest = destForPreset(f.preset, f.relPath, oivDlcName());
+      renderOivFiles();
+    } else if (ev.target.classList.contains("oiv-dest")){
+      f.dest = normPath(ev.target.value.trim());
+      f.preset = "custom";
+      renderOivFiles();
+    } else if (ev.target.classList.contains("oiv-module")){
+      f.module = ev.target.value.trim() || "Main";
+    }
+    scheduleOivRefresh();
+  });
+  $("oivFileList").addEventListener("click", function(ev){
+    if (!ev.target.classList.contains("oiv-remove")) return;
+    var row = ev.target.closest(".oiv-file");
+    var id = +row.getAttribute("data-id");
+    oivFiles = oivFiles.filter(function(f){ return f.id !== id; });
+    renderOivFiles(); scheduleOivRefresh();
+  });
+  $("oivFilesInput").addEventListener("change", function(ev){
+    addOivFiles(Array.prototype.map.call(ev.target.files, function(file){
+      return { file: file, relPath: file.name };
+    }));
+    ev.target.value = "";
+  });
+  $("oivFolderInput").addEventListener("change", function(ev){
+    addOivFiles(Array.prototype.map.call(ev.target.files, function(file){
+      return { file: file, relPath: file.webkitRelativePath || file.name };
+    }));
+    ev.target.value = "";
+  });
+  $("oivIconInput").addEventListener("change", function(ev){
+    var file = ev.target.files[0];
+    oivIcon = file || null;
+    $("oivIconTag").textContent = file
+      ? "icon: " + file.name + " (" + fmtBytes(file.size) + ")" : "no icon";
+    ev.target.value = "";
+    scheduleOivRefresh();
+  });
+  $("oivClearBtn").addEventListener("click", function(){
+    oivFiles = []; oivShowCount = 50; oivBuilt = [];
+    $("oivDownloads").innerHTML = "";
+    $("oivStatus").textContent = "Cleared. Add files to start a new package.";
+    renderOivFiles(); scheduleOivRefresh();
+  });
+  $("oivBulkApply").addEventListener("click", function(){
+    var preset = $("oivBulkPreset").value;
+    oivFiles.forEach(function(f){
+      f.preset = preset === "auto" ? suggestPreset(f.name, f.relPath).preset : preset;
+      if (f.preset !== "custom")
+        f.dest = destForPreset(f.preset, f.relPath, oivDlcName());
+    });
+    renderOivFiles(); scheduleOivRefresh();
+    $("oivStatus").textContent = "Applied target to all " + oivFiles.length + " file(s).";
+  });
+  $("oivBulkModuleApply").addEventListener("click", function(){
+    var mod = $("oivBulkModule").value.trim();
+    if (!mod){ $("oivStatus").textContent = "Type a module name first (e.g. Core-AI)."; return; }
+    oivFiles.forEach(function(f){ f.module = mod; });
+    renderOivFiles(); scheduleOivRefresh();
+    $("oivStatus").textContent = "All files are now in module “" + mod + "”.";
+  });
+  $("oivSampleBtn").addEventListener("click", function(){
+    if (!$("oivName").value.trim()) $("oivName").value = "Apex Sample Pack";
+    if (!$("oivDesc").value.trim())
+      $("oivDesc").value = "Sample package from the Apex Tools Hub — replace these files with your own.";
+    var sampleIni = "; Apex sample config\n[General]\nEnabled=true\n";
+    addOivFiles([
+      { file: new File([SAMPLE_META], "sample-vehicles.meta", { type: "text/plain" }),
+        relPath: "sample-vehicles.meta" },
+      { file: new File([sampleIni], "ApexSample.ini", { type: "text/plain" }),
+        relPath: "ApexSample.ini" },
+      { file: new File(["Apex Sample Pack\nInstall with OpenIV: Tools > Package Installer.\n"],
+          "readme.txt", { type: "text/plain" }), relPath: "readme.txt" }
+    ]);
+    $("oivStatus").textContent = "Sample pack loaded — check the targets, then Build & download .oiv, and run it through the OIV Checker below.";
+  });
+
+  function oivSourcePaths(subset){
+    var used = {}, map = {};
+    subset.forEach(function(f){
+      var rel = normPath(f.relPath).replace(/^(\.\.\/)+/, "");
+      var candidate = "content/" + rel, n = 2;
+      while (used[candidate.toLowerCase()]){
+        var dot = rel.lastIndexOf(".");
+        var renamed = dot > 0 ? rel.slice(0, dot) + "-" + n + rel.slice(dot)
+                              : rel + "-" + n;
+        candidate = "content/" + renamed; n++;
+      }
+      used[candidate.toLowerCase()] = true;
+      map[f.id] = candidate;
+    });
+    return map;
+  }
+  function newArchiveNode(){ return { adds: [], deletes: [], archives: {}, xmlEdits: [] }; }
+  function insertIntoTree(node, segments, item){
+    var rpfIndex = -1;
+    for (var i = 0; i < segments.length - 1; i++){
+      if (/\.rpf$/i.test(segments[i])){ rpfIndex = i; break; }
+    }
+    if (rpfIndex === -1){
+      if (item.kind === "add") node.adds.push({ source: item.source, target: segments.join("/") });
+      else node.deletes.push(segments.join("/"));
+      return;
+    }
+    var archivePath = segments.slice(0, rpfIndex + 1).join("/");
+    if (!node.archives[archivePath]) node.archives[archivePath] = newArchiveNode();
+    insertIntoTree(node.archives[archivePath], segments.slice(rpfIndex + 1), item);
+  }
+  function renderArchiveNode(node, indent){
+    var pad = new Array(indent + 1).join("  "), out = [];
+    node.xmlEdits.forEach(function(edit){
+      out.push(pad + '<xml path="' + xmlEsc(edit.path.replace(/\//g, "\\")) +
+        '" createIfNotExist="True">');
+      out.push(pad + '  <add xpath="' + xmlEsc(edit.xpath) + '" append="Last">' +
+        edit.item + "</add>");
+      out.push(pad + "</xml>");
+    });
+    node.adds.forEach(function(add){
+      out.push(pad + '<add source="' + xmlEsc(add.source.replace(/\//g, "\\")) + '">' +
+        xmlEsc(add.target.replace(/\//g, "\\")) + "</add>");
+    });
+    node.deletes.forEach(function(del){
+      out.push(pad + "<delete>" + xmlEsc(del.replace(/\//g, "\\")) + "</delete>");
+    });
+    Object.keys(node.archives).sort().forEach(function(path){
+      out.push(pad + '<archive path="' + xmlEsc(path.replace(/\//g, "\\")) +
+        '" createIfNotExist="True" type="RPF7">');
+      out = out.concat(renderArchiveNode(node.archives[path], indent + 1));
+      out.push(pad + "</archive>");
+    });
+    return out;
+  }
+  function buildAssemblyXml(subset, nameOverride){
+    var name = nameOverride || $("oivName").value.trim() || "Apex Package";
+    var author = $("oivAuthor").value.trim() || "PHEREM SICARIO";
+    var versionRaw = $("oivVersion").value.trim() || "1.0";
+    var vm = versionRaw.match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?\s*(.*)$/);
+    var major = vm ? vm[1] : "1", minor = vm && vm[2] ? vm[2] : "0";
+    var tag = vm && vm[4] ? vm[4] : "Release";
+    var desc = $("oivDesc").value.trim();
+    var guid = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID().toUpperCase()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+          var r = Math.random() * 16 | 0;
+          return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+        }).toUpperCase();
+    var sources = oivSourcePaths(subset);
+    var root = newArchiveNode();
+    subset.forEach(function(f){
+      insertIntoTree(root, normPath(f.dest).split("/").filter(Boolean),
+        { kind: "add", source: sources[f.id] });
+    });
+    $("oivDeletes").value.split(/\r?\n/).map(function(s){ return s.trim(); })
+      .filter(Boolean).forEach(function(del){
+        insertIntoTree(root, normPath(del).split("/").filter(Boolean), { kind: "delete" });
+      });
+    var dlc = oivDlcName();
+    var hasAddon = subset.some(function(f){ return f.preset === "addon-dlc"; }) ||
+      (dlc && subset.some(function(f){
+        return normPath(f.dest).toLowerCase().indexOf(
+          "dlcpacks/" + dlc.toLowerCase() + "/dlc.rpf/") > -1;
+      }));
+    if (hasAddon && dlc && $("oivDlclistOpt").checked){
+      var updatePath = "mods/update/update.rpf";
+      if (!root.archives[updatePath]) root.archives[updatePath] = newArchiveNode();
+      root.archives[updatePath].xmlEdits.push({
+        path: "common/data/dlclist.xml",
+        xpath: "/SMandatoryPacksData/Paths",
+        item: "<Item>dlcpacks:/" + xmlEsc(dlc) + "/</Item>"
+      });
+    }
+    var lines = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<package version="2.1" id="{' + guid + '}" target="Five">',
+      "  <metadata>",
+      "    <name>" + xmlEsc(name) + "</name>",
+      "    <version>",
+      "      <major>" + major + "</major>",
+      "      <minor>" + minor + "</minor>",
+      "      <tag>" + xmlEsc(tag) + "</tag>",
+      "    </version>",
+      "    <author>",
+      "      <displayName>" + xmlEsc(author) + "</displayName>",
+      "      <web>https://www.patreon.com/pherem</web>",
+      "    </author>",
+      "    <description><![CDATA[" + desc.replace(/\]\]>/g, "] ]>") + "]]></description>",
+      "  </metadata>",
+      "  <colors>",
+      '    <headerBackground useBlackTextColor="False">$FF0B0E13</headerBackground>',
+      "    <headerText>$FFF2F4F7</headerText>",
+      "    <iconBackground>$FFC8102E</iconBackground>",
+      "  </colors>",
+      "  <content>"
+    ].concat(renderArchiveNode(root, 2)).concat([
+      "  </content>",
+      "</package>",
+      ""
+    ]);
+    return lines.join("\n");
+  }
+  async function validateOivPackage(){
+    var findings = [];
+    function add(sev, title, detail){ findings.push({ sev: sev, title: title, detail: detail }); }
+    if (!$("oivName").value.trim())
+      add("bad", "Package name is empty", "OpenIV shows the name in the installer — give it one in Step 1.");
+    if (!$("oivAuthor").value.trim())
+      add("warn", "Author is empty", "Members should know whose pack this is.");
+    if (!/^\d+(\.\d+){0,2}/.test($("oivVersion").value.trim()))
+      add("warn", "Version doesn’t look like a number", "Use something like 1.0 or 4.1.1 so testers can tell builds apart.");
+    if (!oivFiles.length)
+      add("bad", "No files in the package", "Add files or a folder in Step 2.");
+    var dups = duplicateDests();
+    Object.keys(dups).forEach(function(dest){
+      add("bad", "Duplicate install target: " + dest,
+        "Two files install to the same path — the last one wins and the other is lost. Change or remove one.");
+    });
+    var hasAddon = oivFiles.some(function(f){ return f.preset === "addon-dlc"; });
+    if (hasAddon && !oivDlcName())
+      add("bad", "Add-on dlcpack name is empty",
+        "Files target an add-on dlc.rpf but no dlcpack name is set in Step 1, so dlclist can’t register it.");
+    if (hasAddon && oivDlcName() && !$("oivDlclistOpt").checked)
+      add("warn", "dlclist entry is off for an add-on pack",
+        "Without a dlclist.xml entry the game won’t load the new dlcpack unless members add it by hand.");
+    if (oivIcon && !/\.(png|jpe?g)$/i.test(oivIcon.name))
+      add("warn", "Icon isn’t a .png/.jpg", "OpenIV package icons should be PNG (256×256 works well).");
+    if (!oivIcon)
+      add("info", "No package icon", "Optional, but an icon makes the installer look finished.");
+    var total = 0, checkedText = 0;
+    for (var i = 0; i < oivFiles.length; i++){
+      var f = oivFiles[i];
+      total += f.size;
+      var dest = normPath(f.dest), lower = dest.toLowerCase();
+      if (!dest) add("bad", f.name + " has no install path", "Pick a target or type an exact path.");
+      if (/^[a-z]:\//i.test(dest) || /desktop|users\//i.test(lower))
+        add("bad", f.name + " target contains a PC path: " + dest,
+          "Targets must be relative to the GTA V folder — never C:\\Users\\…\\Desktop paths.");
+      if (lower.indexOf("scripts/update/") === 0 || lower.indexOf("plugins/update/") === 0)
+        add("bad", f.name + " target is in the wrong folder: " + dest,
+          "update.rpf content doesn’t live under scripts/plugins. Pick the update.rpf preset.");
+      if (lower.indexOf("mods/mods/") === 0)
+        add("warn", f.name + " target has a doubled mods folder: " + dest, "Remove one mods/ level.");
+      if (f.size === 0)
+        add("warn", f.name + " is empty (0 bytes)", "An empty file usually means a bad export — check it before shipping.");
+      var ext = extOf(f.name);
+      if (ext === "exe" || ext === "bat" || ext === "cmd" || ext === "ps1" || ext === "scr")
+        add("warn", f.name + " is an executable/script",
+          "Members’ antivirus will flag it and OpenIV packs rarely need one. Ship only if essential.");
+      if (ext === "log")
+        add("warn", f.name + " is a log file", "Logs don’t belong in a release package.");
+      if (ext === "xml" && f.preset === "els" && !/els/i.test(f.relPath))
+        add("warn", f.name + " is set to ELS/pack_default",
+          "Only ELS vehicle XMLs belong there — if this isn’t one, change its target.");
+      if ((ext === "meta" || ext === "xml") && f.size > 0 &&
+          f.size < 2 * 1024 * 1024 && checkedText < 40){
+        checkedText++;
+        try {
+          var text = await f.file.text();
+          var body = text.replace(/^\uFEFF/, "");
+          var declAt = body.indexOf("<?xml");
+          if (declAt > 0)
+            add("bad", f.name + ": XML declaration is not first",
+              "Something (usually a comment header) sits before <?xml …?> — GTA V/OpenIV reject that. The build fixes the order when the header option is on; fix the source too.");
+          var err = xmlError(fixXmlDeclaration(text));
+          if (err)
+            add("bad", f.name + " is invalid XML" + (err.line ? " (line " + err.line + ")" : ""),
+              err.message + " — open it in the Meta/XML Editor above to fix it.");
+        } catch(e){ /* unreadable here; build will surface it */ }
+        if (checkedText % 6 === 0) await yieldUI();
+      }
+    }
+    if (total > 500 * 1024 * 1024)
+      add("warn", "Package is very large (" + fmtBytes(total) + ")",
+        "Building in a phone browser may run out of memory — consider splitting into modules.");
+    else if (oivFiles.length)
+      add("good", oivFiles.length + " file(s), " + fmtBytes(total) + " total",
+        "Targets and structure look sane. Still test-install before sharing.");
+    return findings;
+  }
+  var oivRefreshTimer = null;
+  function scheduleOivRefresh(){
+    clearTimeout(oivRefreshTimer);
+    oivRefreshTimer = setTimeout(refreshOivPreview, 350);
+  }
+  async function refreshOivPreview(){
+    var xml = buildAssemblyXml(oivFiles);
+    $("oivPreview").textContent = xml.length > 20000
+      ? xml.slice(0, 20000) + "\n… preview capped — the full script is inside the built .oiv."
+      : xml;
+    var findings = await validateOivPackage();
+    var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
+    renderFindings($("oivValidation"), findings,
+      '<h3 class="step-title" style="margin-top:22px"><span class="step-badge">Check</span> ' +
+      (bad ? bad + " must-fix" : warn ? warn + " to check" : "Ready to build") + "</h3>");
+    return findings;
+  }
+  ["oivName","oivAuthor","oivVersion","oivDlcName","oivDesc","oivDeletes"]
+    .forEach(function(id){
+      $(id).addEventListener("input", scheduleOivRefresh);
+    });
+  ["oivHeaderOpt","oivDlclistOpt","oivSplitOpt"].forEach(function(id){
+    $(id).addEventListener("change", scheduleOivRefresh);
+  });
+  $("oivDlcName").addEventListener("change", function(){
+    oivFiles.forEach(function(f){
+      if (f.preset === "addon-dlc" || f.preset === "existing-dlc")
+        f.dest = destForPreset(f.preset, f.relPath, oivDlcName());
+    });
+    renderOivFiles();
+  });
+  $("oivValidateBtn").addEventListener("click", refreshOivPreview);
+  $("oivCopyXmlBtn").addEventListener("click", function(){
+    copyText(buildAssemblyXml(oivFiles), $("oivToast"),
+      "assembly.xml copied — paste it wherever you need it.");
+  });
+  async function oivFileBytes(f){
+    var ext = extOf(f.name);
+    var textExt = { meta:1, xml:1, ini:1, cfg:1, txt:1, dat:1, ymt:1 };
+    if ($("oivHeaderOpt").checked && textExt[ext] && f.size < 4 * 1024 * 1024){
+      var text = await f.file.text();
+      if (text.indexOf("\0") === -1)
+        return new TextEncoder().encode(insertModifiedHeader(text, ext));
+    }
+    return f.file;
+  }
+  async function buildOivBlob(subset, nameOverride, statusLabel){
+    var sources = oivSourcePaths(subset);
+    var entries = [{
+      name: "assembly.xml",
+      data: new TextEncoder().encode(buildAssemblyXml(subset, nameOverride))
+    }];
+    if (oivIcon) entries.push({ name: "icon.png", data: oivIcon });
+    for (var i = 0; i < subset.length; i++){
+      entries.push({ name: sources[subset[i].id], data: await oivFileBytes(subset[i]) });
+      if (i % 6 === 5) await yieldUI();
+    }
+    return zipBuild(entries, function(done, total, name){
+      $("oivStatus").textContent = (statusLabel || "Building .oiv") + " — " +
+        done + "/" + total + " (" + name + ")…";
+    });
+  }
+  function oivBaseName(){
+    return safeFileName($("oivName").value.trim() || "Apex Package", "Apex Package") +
+      " v" + safeFileName($("oivVersion").value.trim() || "1.0", "1.0");
+  }
+  $("oivBuildBtn").addEventListener("click", async function(){
+    var btn = $("oivBuildBtn");
+    var findings = await refreshOivPreview();
+    if (findings.some(function(f){ return f.sev === "bad"; })){
+      $("oivStatus").textContent = "Fix the must-fix items above first — building now would ship a broken package.";
+      $("oivValidation").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    btn.disabled = true;
+    try {
+      if ($("oivSplitOpt").checked){
+        var modules = {};
+        oivFiles.forEach(function(f){
+          var mod = f.module || "Main";
+          if (!modules[mod]) modules[mod] = [];
+          modules[mod].push(f);
+        });
+        var names = Object.keys(modules).sort();
+        oivBuilt = [];
+        for (var i = 0; i < names.length; i++){
+          var modName = names[i];
+          var blob = await buildOivBlob(modules[modName],
+            ($("oivName").value.trim() || "Apex Package") + " — " + modName,
+            "Building module " + modName);
+          oivBuilt.push({ name: oivBaseName() + " - " + safeFileName(modName, "Module") + ".oiv", blob: blob });
+          await yieldUI();
+        }
+        var allBlob = await buildOivBlob(oivFiles,
+          ($("oivName").value.trim() || "Apex Package") + " — All-in-One",
+          "Building All-in-One");
+        oivBuilt.push({ name: oivBaseName() + " - All-in-One.oiv", blob: allBlob });
+        $("oivDownloads").innerHTML =
+          '<h3 class="step-title" style="margin-top:20px"><span class="step-badge">Built</span> Module packages</h3>' +
+          '<div class="actions">' + oivBuilt.map(function(b, idx){
+            return '<button class="btn btn-ghost oiv-dl" type="button" data-idx="' + idx + '">' +
+              esc(b.name) + " (" + fmtBytes(b.blob.size) + ")</button>";
+          }).join("") +
+          '<button class="btn btn-red" id="oivZipAllBtn" type="button">Download all modules (.zip)</button></div>';
+        $("oivStatus").textContent = "Built " + oivBuilt.length +
+          " packages (" + names.length + " module(s) + All-in-One). Download below, then test-install.";
+      } else {
+        var single = await buildOivBlob(oivFiles, null, "Building .oiv");
+        downloadBlob(single, oivBaseName() + ".oiv");
+        $("oivStatus").textContent = "✓ Downloaded " + oivBaseName() + ".oiv (" +
+          fmtBytes(single.size) + "). Test-install with OpenIV before sharing — and run it through the OIV Checker below.";
+      }
+    } catch(e){
+      $("oivStatus").textContent = "Build failed: " + e.message;
+    }
+    btn.disabled = false;
+  });
+  $("oivDownloads").addEventListener("click", async function(ev){
+    if (ev.target.id === "oivZipAllBtn"){
+      ev.target.disabled = true;
+      try {
+        var zip = await zipBuild(oivBuilt.map(function(b){
+          return { name: b.name, data: b.blob };
+        }), function(done, total){
+          $("oivStatus").textContent = "Zipping modules — " + done + "/" + total + "…";
+        });
+        downloadBlob(zip, oivBaseName() + " - Modules.zip");
+        $("oivStatus").textContent = "✓ Downloaded all module packages in one zip.";
+      } catch(e){ $("oivStatus").textContent = "Zip failed: " + e.message; }
+      ev.target.disabled = false;
+      return;
+    }
+    if (ev.target.classList.contains("oiv-dl")){
+      var built = oivBuilt[+ev.target.getAttribute("data-idx")];
+      if (built) downloadBlob(built.blob, built.name);
+    }
+  });
+  $("oivManualBtn").addEventListener("click", async function(){
+    var btn = $("oivManualBtn");
+    var findings = await refreshOivPreview();
+    if (findings.some(function(f){ return f.sev === "bad"; })){
+      $("oivStatus").textContent = "Fix the must-fix items above first.";
+      return;
+    }
+    btn.disabled = true;
+    try {
+      var pkgName = $("oivName").value.trim() || "Apex Package";
+      var readme = [
+        pkgName + " v" + ($("oivVersion").value.trim() || "1.0"),
+        "by " + ($("oivAuthor").value.trim() || "PHEREM SICARIO"),
+        "",
+        $("oivDesc").value.trim(),
+        "",
+        "MANUAL INSTALL",
+        "--------------",
+        "Copy each file/folder in this zip into your GTA V folder, keeping",
+        "the folder structure exactly as-is. Paths containing .rpf mean:",
+        "open that archive in OpenIV (edit mode) and place the file at the",
+        "path after the .rpf name. Back up anything you replace first.",
+        "",
+        "Files in this package:"
+      ].concat(oivFiles.map(function(f){ return "  " + normPath(f.dest); }))
+        .concat(["", "Copyright © 2026 PHEREM SICARIO. All rights reserved.", ""])
+        .join("\n");
+      var entries = [{ name: "README - Manual Install.txt",
+        data: new TextEncoder().encode(readme) }];
+      var used = {};
+      for (var i = 0; i < oivFiles.length; i++){
+        var dest = normPath(oivFiles[i].dest), candidate = dest, n = 2;
+        while (used[candidate.toLowerCase()]){
+          var dot = dest.lastIndexOf(".");
+          candidate = dot > 0 ? dest.slice(0, dot) + "-" + n + dest.slice(dot)
+                              : dest + "-" + n;
+          n++;
+        }
+        used[candidate.toLowerCase()] = true;
+        entries.push({ name: candidate, data: await oivFileBytes(oivFiles[i]) });
+        if (i % 6 === 5) await yieldUI();
+      }
+      var zip = await zipBuild(entries, function(done, total, name){
+        $("oivStatus").textContent = "Building manual-install zip — " +
+          done + "/" + total + " (" + name + ")…";
+      });
+      downloadBlob(zip, oivBaseName() + " - Manual Install.zip");
+      $("oivStatus").textContent = "✓ Downloaded manual-install zip (" +
+        fmtBytes(zip.size) + ") mirroring the exact install paths, with a README.";
+    } catch(e){
+      $("oivStatus").textContent = "Manual zip failed: " + e.message;
+    }
+    btn.disabled = false;
+  });
+  renderOivFiles();
+  scheduleOivRefresh();
+
+  /* ================================================================
+     6) OIV CHECKER
+     Opens .oiv/.zip packages on-device: install script, promised
+     files, target paths, XML validity, duplicates, dlclist, icon.
+     One-click fixes: XML declaration order, baked-in PC paths,
+     duplicate targets — then download the fixed .oiv.
+     ================================================================ */
+  var checkedPkgs = [], pkgSeq = 0;
+  function cleanBakedPath(p){
+    var s = normPath(p);
+    var desktop = s.toLowerCase().indexOf("/desktop/");
+    if (desktop > -1) return s.slice(desktop + 9);
+    s = s.replace(/^[a-z]:\//i, "").replace(/^users\/[^/]+\//i, "")
+      .replace(/^home\/[^/]+\//i, "");
+    // Drop leading wrapper folders until a known GTA V anchor appears.
+    var anchors = ["mods/", "plugins/", "scripts/", "els/", "update/", "x64/"];
+    var lower = s.toLowerCase();
+    for (var i = 0; i < anchors.length; i++){
+      var at = lower.indexOf("/" + anchors[i]);
+      if (at > -1) return s.slice(at + 1);
+      if (lower.indexOf(anchors[i]) === 0) return s;
+    }
+    return s;
+  }
+  function collectAssemblyAdds(node, archiveChain, out){
+    Array.prototype.forEach.call(node.children, function(child){
+      var tag = child.tagName.toLowerCase();
+      if (tag === "archive"){
+        collectAssemblyAdds(child,
+          archiveChain.concat([child.getAttribute("path") || ""]), out);
+      } else if (tag === "add" && child.hasAttribute("source")){
+        out.adds.push({
+          source: child.getAttribute("source") || "",
+          target: archiveChain.concat([(child.textContent || "").trim()])
+            .filter(Boolean).join("/"),
+          node: child
+        });
+      } else if (tag === "delete"){
+        out.deletes.push(archiveChain.concat([(child.textContent || "").trim()])
+          .filter(Boolean).join("/"));
+      } else if (tag === "xml"){
+        out.xmlEdits.push({
+          archive: archiveChain.join("/"),
+          path: child.getAttribute("path") || "",
+          text: child.textContent || ""
+        });
+      } else if (child.children && child.children.length){
+        collectAssemblyAdds(child, archiveChain, out);
+      }
+    });
+  }
+  async function analyzePackage(label, blob){
+    var result = {
+      id: ++pkgSeq, label: label, blob: blob, findings: [], map: [],
+      meta: {}, stats: {}, verdict: "FAIL", score: 0,
+      textEntries: [], fixable: { decl: [], bakedPaths: false, dupTargets: false },
+      parsed: null, assemblyEntry: null, assemblyText: "", mapShown: 50
+    };
+    function add(sev, title, detail){ result.findings.push({ sev: sev, title: title, detail: detail }); }
+    var parsed;
+    try {
+      parsed = await zipParse(blob);
+    } catch(e){
+      add("bad", "Not a valid .oiv package", e.message);
+      return finishPackageResult(result);
+    }
+    result.parsed = parsed;
+    var entries = parsed.entries.filter(function(e){ return !/\/$/.test(e.name); });
+    var totalSize = entries.reduce(function(s, e){ return s + e.size; }, 0);
+    result.stats = { count: entries.length, totalSize: totalSize, zipSize: blob.size };
+    add("info", entries.length + " file(s) in package, " + fmtBytes(totalSize) +
+      " uncompressed (" + fmtBytes(blob.size) + " package)",
+      "Checked on your device — nothing was uploaded.");
+    if (blob.size > 0 && totalSize / blob.size > 120 && totalSize > 50 * 1024 * 1024)
+      add("warn", "Extreme compression ratio (" + Math.round(totalSize / blob.size) + ":1)",
+        "Unusual for a mod package — make sure you trust the source before installing.");
+    var byLower = {}, dupEntries = {};
+    entries.forEach(function(e){
+      var key = normPath(e.name).toLowerCase();
+      if (byLower[key]) dupEntries[key] = e.name; else byLower[key] = e;
+    });
+    Object.keys(dupEntries).forEach(function(key){
+      add("warn", "Duplicate entry inside package: " + dupEntries[key],
+        "The same path appears twice in the zip — extractors/OpenIV may use either copy.");
+    });
+    entries.forEach(function(e){
+      var ext = extOf(e.name);
+      if (e.size === 0)
+        add("warn", "Empty file in package: " + e.name, "0 bytes — usually a bad export.");
+      if (ext === "exe" || ext === "bat" || ext === "cmd" || ext === "ps1" ||
+          ext === "scr" || ext === "vbs")
+        add("bad", "Executable/script inside package: " + e.name,
+          "OpenIV packages should not need executables. Only install if you fully trust the source.");
+      else if (ext === "dll" || ext === "asi")
+        add("info", "Plugin binary: " + e.name,
+          "Normal for LSPDFR/ASI mods — it will run code in your game, so trust the source.");
+    });
+    var assembly = byLower["assembly.xml"];
+    if (!assembly){
+      var nested = entries.filter(function(e){
+        return baseName(e.name).toLowerCase() === "assembly.xml";
+      })[0];
+      if (nested){
+        add("bad", "assembly.xml is in a subfolder (" + nested.name + ")",
+          "OpenIV expects assembly.xml at the package root — this package won’t install as-is. Re-zip with the contents at the top level.");
+        assembly = nested;
+      } else {
+        add("bad", "No assembly.xml in package",
+          "Without the OpenIV install script this isn’t an installable .oiv — it may be a manual-install zip instead.");
+        return finishPackageResult(result);
+      }
+    }
+    result.assemblyEntry = assembly;
+    var assemblyText;
+    try {
+      assemblyText = new TextDecoder("utf-8")
+        .decode(await zipExtract(parsed, assembly));
+    } catch(e){
+      add("bad", "assembly.xml could not be read", e.message);
+      return finishPackageResult(result);
+    }
+    result.assemblyText = assemblyText;
+    var declAt = assemblyText.replace(/^\uFEFF/, "").indexOf("<?xml");
+    if (declAt > 0){
+      add("bad", "assembly.xml: XML declaration is not first",
+        "Something sits before <?xml …?> — OpenIV may reject the package. One-click fix available below.");
+      result.fixable.decl.push(assembly.name);
+    }
+    var doc = new DOMParser().parseFromString(
+      fixXmlDeclaration(assemblyText), "text/xml");
+    if (doc.querySelector("parsererror")){
+      var aerr = xmlError(fixXmlDeclaration(assemblyText));
+      add("bad", "assembly.xml is invalid XML" + (aerr && aerr.line ? " (line " + aerr.line + ")" : ""),
+        (aerr ? aerr.message : "Parse error") + " — OpenIV cannot read the install script.");
+      return finishPackageResult(result);
+    }
+    var pkg = doc.documentElement;
+    result.meta = {
+      name: (doc.querySelector("metadata > name") || {}).textContent || "",
+      author: (doc.querySelector("author > displayName") || {}).textContent || "",
+      version: ["major","minor"].map(function(t){
+        var el = doc.querySelector("version > " + t);
+        return el ? el.textContent.trim() : "";
+      }).filter(Boolean).join("."),
+      spec: pkg.getAttribute("version") || "",
+      target: pkg.getAttribute("target") || ""
+    };
+    if (pkg.tagName.toLowerCase() !== "package")
+      add("bad", "assembly.xml root is <" + pkg.tagName + ">, not <package>",
+        "This doesn’t follow the OpenIV package format.");
+    if (!result.meta.name) add("warn", "Package has no name in metadata", "OpenIV will show a blank/unknown name.");
+    if (!result.meta.author) add("warn", "Package has no author in metadata", "Members can’t tell whose pack this is.");
+    if (!result.meta.version) add("warn", "Package has no version in metadata", "Testers can’t tell builds apart.");
+    if (result.meta.spec && result.meta.spec !== "2.1" && result.meta.spec !== "2.0")
+      add("info", "Package spec version is " + result.meta.spec, "Current OpenIV packages use version 2.1.");
+    var content = doc.querySelector("content") || pkg;
+    var collected = { adds: [], deletes: [], xmlEdits: [] };
+    collectAssemblyAdds(content, [], collected);
+    result.map = collected.adds.map(function(a){
+      return { source: normPath(a.source), target: normPath(a.target) };
+    });
+    if (!collected.adds.length)
+      add("bad", "Install script adds no files", "The <content> section has no <add> commands — installing would do nothing.");
+    var referenced = {};
+    var seenTargets = {};
+    collected.adds.forEach(function(a){
+      var source = normPath(a.source), target = normPath(a.target);
+      referenced[source.toLowerCase()] = true;
+      if (!byLower[source.toLowerCase()])
+        add("bad", "Missing source file: " + source,
+          "The install script promises this file (→ " + target + ") but it isn’t in the package. Install will fail or skip it.");
+      var tKey = target.toLowerCase();
+      if (seenTargets[tKey]){
+        add("warn", "Duplicate install target: " + target,
+          "Two package files install to the same path — the last one wins. One-click fix keeps the first.");
+        result.fixable.dupTargets = true;
+      } else seenTargets[tKey] = true;
+      if (/^[a-z]:\//i.test(target) || /\/desktop\//i.test("/" + target) ||
+          /^users\//i.test(target) || /\/users\/[^/]+\//i.test("/" + target)){
+        add("bad", "Baked-in PC path as target: " + target,
+          "This points at the packer’s own computer, not the GTA V folder. One-click fix strips it to a relative path.");
+        result.fixable.bakedPaths = true;
+      }
+      var lower = target.toLowerCase();
+      if (lower.indexOf("scripts/update/") === 0 || lower.indexOf("plugins/update/") === 0 ||
+          lower.indexOf("scripts/mods/") === 0)
+        add("bad", "Wrong-folder target: " + target,
+          "update.rpf/mods content doesn’t live under scripts or plugins — the game will never load it from there.");
+      if (lower.indexOf("mods/mods/") > -1)
+        add("warn", "Doubled mods folder in target: " + target, "One mods/ level too many.");
+      if (lower.indexOf("common/data/") > -1 && lower.indexOf(".rpf/") === -1)
+        add("warn", "common/data target outside any .rpf: " + target,
+          "Game data files load from inside update.rpf (or a dlc.rpf), not loose in the game folder.");
+      var tExt = extOf(target);
+      if (tExt === "asi" && target.indexOf("/") > -1)
+        add("warn", ".asi not in game root: " + target, "ASI loaders only load from the GTA V root folder.");
+      if (tExt === "xml" && lower.indexOf("els/") === -1 && /els/i.test(baseName(target)))
+        add("warn", "Possible ELS XML outside ELS folder: " + target,
+          "ELS vehicle files belong in ELS/pack_default.");
+      if (lower.indexOf("dlcpacks/") > -1 && lower.indexOf("/dlc.rpf") === -1)
+        add("warn", "dlcpacks target without dlc.rpf: " + target,
+          "Add-on content belongs inside dlcpacks/<name>/dlc.rpf/…");
+    });
+    collected.deletes.forEach(function(del){
+      add("info", "Install deletes: " + normPath(del), "Make sure that deletion is intended.");
+    });
+    // Add-on dlcpacks need a dlclist entry.
+    var dlcNames = {};
+    result.map.forEach(function(m){
+      var match = m.target.toLowerCase().match(/dlcpacks\/([^/]+)\/dlc\.rpf\//);
+      if (match) dlcNames[match[1]] = true;
+    });
+    Object.keys(dlcNames).forEach(function(dlc){
+      var hasEntry = collected.xmlEdits.some(function(edit){
+        return /dlclist\.xml/i.test(edit.path) &&
+          edit.text.toLowerCase().indexOf("dlcpacks:/" + dlc + "/") > -1;
+      });
+      if (hasEntry)
+        add("good", "dlclist.xml entry present for add-on pack “" + dlc + "”",
+          "The game will be told to load this dlcpack.");
+      else
+        add("warn", "No dlclist.xml entry for add-on pack “" + dlc + "”",
+          "Files install into dlcpacks/" + dlc + "/dlc.rpf but nothing registers it in dlclist.xml — the game won’t load it unless members add the entry by hand.");
+    });
+    var orphans = entries.filter(function(e){
+      var key = normPath(e.name).toLowerCase();
+      return key !== "assembly.xml" && !/^icon\.(png|jpe?g)$/.test(key) &&
+        !referenced[key];
+    });
+    orphans.slice(0, 12).forEach(function(e){
+      add("warn", "Orphan file in package: " + e.name,
+        "Nothing in the install script references it, so it never gets installed. Remove it or add an <add> command.");
+    });
+    if (orphans.length > 12)
+      add("warn", "…and " + (orphans.length - 12) + " more orphan files",
+        "See the install map below for what actually installs.");
+    if (byLower["icon.png"] || byLower["icon.jpg"] || byLower["icon.jpeg"])
+      add("good", "Package icon present", "OpenIV will show it in the installer.");
+    else
+      add("info", "No package icon (icon.png)", "Optional, but finished packs usually include one.");
+    // Text-file XML checks (capped, yielded — never freeze on big packs).
+    var textExt = { meta:1, xml:1, ymt:1, dat:1, ini:1, cfg:1, txt:1 };
+    var candidates = entries.filter(function(e){
+      return textExt[extOf(e.name)] && e.size > 0 && e.size < 2 * 1024 * 1024 &&
+        normPath(e.name).toLowerCase() !== "assembly.xml";
+    });
+    result.textEntries = entries.filter(function(e){
+      return textExt[extOf(e.name)] && e.size < 12 * 1024 * 1024;
+    }).map(function(e){ return e.name; });
+    var checked = 0;
+    for (var i = 0; i < candidates.length && checked < 60; i++){
+      var entry = candidates[i];
+      var ext = extOf(entry.name);
+      try {
+        var bytes = await zipExtract(parsed, entry);
+        if (bytes.indexOf(0) > -1 && ext !== "ymt") continue; // binary, skip
+        var text = new TextDecoder("utf-8").decode(bytes);
+        if (text.indexOf("\0") > -1) continue;
+        checked++;
+        var body = text.replace(/^\uFEFF/, "");
+        var at = body.indexOf("<?xml");
+        if (at > 0){
+          add("bad", entry.name + ": XML declaration is not first",
+            "A comment/header sits before <?xml …?> — GTA V rejects the file. One-click fix moves the declaration to the top.");
+          result.fixable.decl.push(entry.name);
+        }
+        if ((ext === "meta" || ext === "xml" || (ext === "ymt" && /^\s*</.test(body))) &&
+            /</.test(body)){
+          var err = xmlError(fixXmlDeclaration(text));
+          if (err)
+            add("bad", entry.name + " is invalid XML" + (err.line ? " (line " + err.line + ")" : ""),
+              err.message + " — open it in the Meta/XML Editor from this package (below) to fix it.");
+        }
+      } catch(e){
+        add("warn", "Couldn’t read " + entry.name, e.message);
+      }
+      if (checked % 6 === 0) await yieldUI();
+    }
+    if (candidates.length > checked && checked >= 60)
+      add("info", "Text check capped at 60 files",
+        candidates.length + " text files in package; the first 60 were XML-checked to keep the page fast.");
+    return finishPackageResult(result);
+  }
+  function finishPackageResult(result){
+    var bad = result.findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = result.findings.filter(function(f){ return f.sev === "warn"; }).length;
+    var info = result.findings.filter(function(f){ return f.sev === "info"; }).length;
+    result.score = Math.max(0, 100 - bad * 25 - warn * 7 - info * 1);
+    result.verdict = bad ? "FAIL" : warn ? "WARN" : "PASS";
+    result.counts = { bad: bad, warn: warn, info: info };
+    return result;
+  }
+  function packageReport(r){
+    var header = [];
+    if (r.meta.name) header.push("Package: " + r.meta.name +
+      (r.meta.version ? " v" + r.meta.version : "") +
+      (r.meta.author ? " by " + r.meta.author : ""));
+    header.push("Verdict: " + r.verdict + " (" + r.score + "/100) — " +
+      r.counts.bad + " must-fix, " + r.counts.warn + " to check");
+    if (r.stats.count) header.push("Files: " + r.stats.count + ", " +
+      fmtBytes(r.stats.totalSize) + " uncompressed");
+    var text = findingsReport("OIV Check — " + r.label, r.findings, header);
+    if (r.map.length){
+      text += "\n\n**Install map**";
+      r.map.slice(0, 30).forEach(function(m){
+        text += "\n• `" + m.source + "` → `" + m.target + "`";
+      });
+      if (r.map.length > 30) text += "\n• …and " + (r.map.length - 30) + " more";
+    }
+    return text;
+  }
+  function renderCheckedPkgs(){
+    var wrap = $("oivCheckResults");
+    if (!checkedPkgs.length){ wrap.innerHTML = ""; return; }
+    var pass = checkedPkgs.filter(function(r){ return r.verdict === "PASS"; }).length;
+    var warn = checkedPkgs.filter(function(r){ return r.verdict === "WARN"; }).length;
+    var fail = checkedPkgs.filter(function(r){ return r.verdict === "FAIL"; }).length;
+    var html = "";
+    if (checkedPkgs.length > 1)
+      html += '<div class="verdict ' + (fail ? "bad" : warn ? "warn" : "good") + '">' +
+        "<h3>Batch summary: " + checkedPkgs.length + " packages</h3><p>" +
+        pass + " PASS · " + warn + " WARN · " + fail + " FAIL</p></div>";
+    checkedPkgs.forEach(function(r){
+      var order = { bad:0, warn:1, info:2, good:3 };
+      var findings = r.findings.slice().sort(function(a, b){
+        return order[a.sev] - order[b.sev];
+      });
+      var shownFindings = findings.slice(0, 60);
+      var fixable = r.fixable.decl.length || r.fixable.bakedPaths || r.fixable.dupTargets;
+      html += '<div class="pkg-card" data-pkg="' + r.id + '">' +
+        '<div class="ls-top"><h3>' + esc(r.label) + '</h3>' +
+        '<span class="verdict-badge ' + r.verdict.toLowerCase() + '">' + r.verdict +
+        " · " + r.score + "/100</span></div>" +
+        '<div class="pkg-meta">' +
+        (r.meta.name ? esc(r.meta.name) + (r.meta.version ? " v" + esc(r.meta.version) : "") +
+          (r.meta.author ? " by " + esc(r.meta.author) : "") + " · " : "") +
+        r.counts.bad + " must-fix · " + r.counts.warn + " to check" +
+        (r.stats.count ? " · " + r.stats.count + " files · " + fmtBytes(r.stats.totalSize) : "") +
+        "</div>";
+      shownFindings.forEach(function(f){
+        html += '<div class="finding ' + f.sev + '"><span class="f-ico">' + SEV[f.sev].icon +
+          '</span><div><div class="f-title">' + esc(f.title) + "</div>" +
+          (f.detail ? '<div class="f-detail">' + esc(f.detail) + "</div>" : "") +
+          "</div></div>";
+      });
+      if (findings.length > shownFindings.length)
+        html += '<p class="hint">Showing worst ' + shownFindings.length + " of " +
+          findings.length + " findings — the Discord report includes the summary.</p>";
+      if (r.map.length){
+        html += '<h3 class="step-title" style="margin-top:20px"><span class="step-badge">Map</span> Install map (' +
+          r.map.length + ")</h3>";
+        r.map.slice(0, r.mapShown).forEach(function(m){
+          html += '<div class="map-row"><span>' + esc(m.source) +
+            '</span><span class="map-arrow">→</span><span>' + esc(m.target) + "</span></div>";
+        });
+        if (r.map.length > r.mapShown)
+          html += '<div class="actions"><button class="btn btn-ghost pkg-more-map" type="button">Show more of the install map (' +
+            r.mapShown + " of " + r.map.length + ")</button></div>";
+      }
+      if (r.textEntries.length){
+        html += '<div class="oiv-grid" style="margin-top:14px"><div class="field">' +
+          "<label>Open a text file from this package in the editor</label>" +
+          '<select class="pkg-text-select">' + r.textEntries.slice(0, 200).map(function(name){
+            return '<option value="' + esc(name) + '">' + esc(name) + "</option>";
+          }).join("") + "</select></div></div>";
+      }
+      html += '<div class="actions">' +
+        (r.textEntries.length ? '<button class="btn btn-ghost pkg-open-editor" type="button">Open in Meta/XML Editor</button>' : "") +
+        (fixable ? '<button class="btn btn-red pkg-fix" type="button">Fix &amp; download corrected .oiv</button>' : "") +
+        '<button class="btn btn-discord pkg-send" type="button">Send report to Discord</button>' +
+        '<button class="btn btn-ghost pkg-copy" type="button">Copy Discord report</button>' +
+        "</div></div>";
+    });
+    wrap.innerHTML = html;
+  }
+  async function checkOivFiles(files){
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    for (var i = 0; i < list.length; i++){
+      var file = list[i];
+      $("oivCheckStatus").textContent = "Checking " + file.name + " (" +
+        (i + 1) + "/" + list.length + ") on your device…";
+      await yieldUI();
+      try {
+        if (extOf(file.name) === "zip"){
+          var parsed = await zipParse(file);
+          var inner = parsed.entries.filter(function(e){
+            return extOf(e.name) === "oiv";
+          });
+          if (inner.length){
+            for (var j = 0; j < inner.length; j++){
+              $("oivCheckStatus").textContent = "Checking " + inner[j].name +
+                " inside " + file.name + "…";
+              await yieldUI();
+              var bytes = await zipExtract(parsed, inner[j]);
+              var innerBlob = new Blob([bytes], { type: "application/zip" });
+              checkedPkgs.push(await analyzePackage(
+                file.name + " › " + baseName(inner[j].name), innerBlob));
+              renderCheckedPkgs();
+            }
+            continue;
+          }
+        }
+        checkedPkgs.push(await analyzePackage(file.name, file));
+      } catch(e){
+        var failed = { id: ++pkgSeq, label: file.name, blob: file,
+          findings: [{ sev: "bad", title: "Check failed", detail: e.message }],
+          map: [], meta: {}, stats: {}, textEntries: [],
+          fixable: { decl: [], bakedPaths: false, dupTargets: false }, mapShown: 50 };
+        checkedPkgs.push(finishPackageResult(failed));
+      }
+      renderCheckedPkgs();
+      await yieldUI();
+    }
+    var last = checkedPkgs[checkedPkgs.length - 1];
+    $("oivCheckStatus").textContent = "Check complete — " +
+      checkedPkgs.length + " package(s) checked" +
+      (last ? ", latest verdict " + last.verdict + " (" + last.score + "/100)" : "") +
+      ". Nothing was uploaded.";
+  }
+  $("oivCheckInput").addEventListener("change", function(ev){
+    checkOivFiles(ev.target.files);
+    ev.target.value = "";
+  });
+  $("oivCheckClear").addEventListener("click", function(){
+    checkedPkgs = [];
+    renderCheckedPkgs();
+    $("oivCheckStatus").textContent = "Cleared. Pick or drop .oiv files to check.";
+  });
+  $("oivCheckSample").addEventListener("click", async function(){
+    $("oivCheckStatus").textContent = "Building a deliberately broken sample package…";
+    var brokenMeta = "<!-- Modified by PHEREM SICARIO -->\n" +
+      '<?xml version="1.0" encoding="UTF-8"?>\n<root><Item /></root>\n';
+    var assembly = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<package version="2.1" id="{11111111-2222-4333-8444-555555555555}" target="Five">',
+      "  <metadata><name>Broken Sample</name>",
+      "    <version><major>0</major><minor>1</minor><tag>Test</tag></version>",
+      "    <author><displayName>PHEREM SICARIO</displayName></author>",
+      "    <description>Deliberately broken sample</description></metadata>",
+      "  <content>",
+      '    <archive path="mods\\update\\update.rpf" createIfNotExist="True" type="RPF7">',
+      '      <add source="content\\stealth_kills.meta">common\\data\\ai\\stealth_kills.meta</add>',
+      '      <add source="content\\stealth_kills.meta">common\\data\\ai\\stealth_kills.meta</add>',
+      '      <add source="content\\missing.meta">common\\data\\missing.meta</add>',
+      "    </archive>",
+      '    <add source="content\\readme.txt">C:\\Users\\Mike\\Desktop\\SamplePack\\readme.txt</add>',
+      "  </content></package>"
+    ].join("\n");
+    var blob = await zipBuild([
+      { name: "assembly.xml", data: new TextEncoder().encode(assembly) },
+      { name: "content/stealth_kills.meta", data: new TextEncoder().encode(brokenMeta) },
+      { name: "content/readme.txt", data: new TextEncoder().encode("Sample\n") },
+      { name: "content/orphan.ini", data: new TextEncoder().encode("[x]\ny=1\n") }
+    ]);
+    await checkOivFiles([new File([blob], "broken-sample.oiv",
+      { type: "application/zip" })]);
+    $("oiv-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  async function fixPackage(r, btn){
+    if (!r.parsed) return;
+    btn.disabled = true;
+    try {
+      // Fix assembly.xml: strip baked paths, drop duplicate targets.
+      var doc = new DOMParser().parseFromString(
+        fixXmlDeclaration(r.assemblyText), "text/xml");
+      var collected = { adds: [], deletes: [], xmlEdits: [] };
+      collectAssemblyAdds(doc.querySelector("content") || doc.documentElement, [], collected);
+      var seen = {};
+      collected.adds.forEach(function(a){
+        var target = normPath(a.target);
+        if (/^[a-z]:\//i.test(target) || /desktop|users\//i.test(target)){
+          var cleaned = cleanBakedPath(target);
+          a.node.textContent = cleaned.replace(/\//g, "\\");
+          target = cleaned;
+        }
+        var key = target.toLowerCase();
+        if (seen[key] && a.node.parentNode) a.node.parentNode.removeChild(a.node);
+        else seen[key] = true;
+      });
+      Array.prototype.forEach.call(doc.querySelectorAll("archive"), function(arch){
+        var path = arch.getAttribute("path") || "";
+        if (/^[a-z]:\\/i.test(path) || /desktop|users\\/i.test(path))
+          arch.setAttribute("path", cleanBakedPath(path).replace(/\//g, "\\"));
+      });
+      var fixedAssembly = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        new XMLSerializer().serializeToString(doc.documentElement) + "\n";
+      var declFix = {};
+      r.fixable.decl.forEach(function(name){ declFix[normPath(name).toLowerCase()] = true; });
+      var entries = [];
+      var files = r.parsed.entries.filter(function(e){ return !/\/$/.test(e.name); });
+      for (var i = 0; i < files.length; i++){
+        var entry = files[i];
+        $("oivCheckStatus").textContent = "Fixing " + r.label + " — " +
+          (i + 1) + "/" + files.length + " (" + entry.name + ")…";
+        var data;
+        if (normPath(entry.name).toLowerCase() === "assembly.xml" ||
+            entry === r.assemblyEntry){
+          data = new TextEncoder().encode(fixedAssembly);
+          entries.push({ name: "assembly.xml", data: data });
+        } else {
+          data = await zipExtract(r.parsed, entry);
+          if (declFix[normPath(entry.name).toLowerCase()]){
+            var text = new TextDecoder("utf-8").decode(data);
+            data = new TextEncoder().encode(fixXmlDeclaration(text));
+          }
+          entries.push({ name: entry.name, data: data });
+        }
+        if (i % 4 === 3) await yieldUI();
+      }
+      var fixed = await zipBuild(entries, function(done, total){
+        $("oivCheckStatus").textContent = "Rebuilding fixed package — " +
+          done + "/" + total + "…";
+      });
+      var fixedName = safeFileName(r.label.replace(/\.oiv$/i, ""), "package") + " - fixed.oiv";
+      downloadBlob(fixed, fixedName);
+      $("oivCheckStatus").textContent = "✓ Downloaded " + fixedName +
+        " — re-checking it below so you can see the new verdict.";
+      checkedPkgs.push(await analyzePackage(fixedName, fixed));
+      renderCheckedPkgs();
+    } catch(e){
+      $("oivCheckStatus").textContent = "Fix failed: " + e.message;
+    }
+    btn.disabled = false;
+  }
+  $("oivCheckResults").addEventListener("click", async function(ev){
+    var card = ev.target.closest ? ev.target.closest(".pkg-card") : null;
+    if (!card) return;
+    var r = checkedPkgs.filter(function(x){
+      return x.id === +card.getAttribute("data-pkg");
+    })[0];
+    if (!r) return;
+    if (ev.target.classList.contains("pkg-copy")){
+      copyText(packageReport(r), $("oivCheckToast"),
+        "Report copied — paste it in the Discord help channel.");
+    } else if (ev.target.classList.contains("pkg-send")){
+      var text = packageReport(r);
+      sendToDiscord({
+        btn: ev.target, toast: $("oivCheckToast"), box: $("oivWebhookBox"),
+        message: "**APEX HQ — OIV Check:** `" + r.label + "` — **" + r.verdict +
+          "** (" + r.score + "/100). Full report attached.",
+        filename: "apex-oiv-check-report.txt",
+        blob: new Blob([text], { type: "text/plain;charset=utf-8" }),
+        copyFallback: text,
+        copyMsg: "No webhook set, so the report was copied instead — paste it in Discord, or add a webhook below to send automatically."
+      });
+    } else if (ev.target.classList.contains("pkg-fix")){
+      fixPackage(r, ev.target);
+    } else if (ev.target.classList.contains("pkg-more-map")){
+      r.mapShown += 100;
+      renderCheckedPkgs();
+    } else if (ev.target.classList.contains("pkg-open-editor")){
+      var select = card.querySelector(".pkg-text-select");
+      if (!select || !r.parsed) return;
+      var entry = r.parsed.entries.filter(function(e){
+        return e.name === select.value;
+      })[0];
+      if (!entry) return;
+      ev.target.disabled = true;
+      try {
+        var bytes = await zipExtract(r.parsed, entry);
+        var file = new File([bytes], baseName(entry.name),
+          { type: "text/plain" });
+        await openEditorFiles([file]);
+        $("file-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch(e){
+        $("oivCheckToast").textContent = "Couldn’t open that file: " + e.message;
+      }
+      ev.target.disabled = false;
+    }
+  });
+
+  /* ================================================================
+     7) DRAG & DROP EVERYWHERE
      Drop a GTA V folder -> install scan. Drop .log -> log check.
      Drop .meta/.xml/.ini/.txt -> editor (a .txt dropped on the
      scanner is read as a file list). Also works with pasted files.
@@ -2950,6 +4559,26 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   function routeDrop(collected, zone){
     var raw = collected.raw;
     if (!raw.length) return;
+    // OIV Maker zone: everything dropped becomes package content,
+    // folder structure preserved.
+    if (zone === "oiv-maker"){
+      addOivFiles(raw.filter(function(r){ return r.ref; }).map(function(r){
+        return { file: r.ref, relPath: r.path };
+      }));
+      $("oiv-maker").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    // .oiv packages (and zips) go to the OIV Checker from anywhere.
+    var packages = raw.filter(function(r){
+      return r.ref && (extOf(r.path) === "oiv" ||
+        (zone === "oiv-checker" && extOf(r.path) === "zip"));
+    });
+    if (packages.length && (zone === "oiv-checker" ||
+        packages.length === raw.filter(function(r){ return r.ref; }).length)){
+      checkOivFiles(packages.map(function(r){ return r.ref; }));
+      $("oiv-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var installExt = { dll: 1, asi: 1, rpf: 1, exe: 1 };
     var looksInstall = collected.hasDir || raw.length > 25 ||
       raw.some(function(r){ return installExt[extOf(r.path)]; });
