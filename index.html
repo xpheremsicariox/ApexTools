@@ -806,6 +806,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       <div class="actions" style="margin-top:0">
         <label class="btn btn-red file-label" tabindex="0" role="button" for="oivCheckInput">Pick .oiv file(s) to check</label>
         <button class="btn btn-ghost" id="oivCheckSample" type="button">Try a broken sample</button>
+        <button class="btn btn-ghost" id="oivCheckSelfTest" type="button">Run checker self-test</button>
         <button class="btn btn-ghost" id="oivCheckClear" type="button">Clear results</button>
       </div>
       <input type="file" id="oivCheckInput" class="file-input" multiple tabindex="-1" aria-label="Pick OIV packages to check">
@@ -3028,8 +3029,42 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     return (n / 1073741824).toFixed(2) + " GB";
   }
   function normPath(p){
-    return String(p || "").replace(/\\/g, "/").replace(/^\.\//, "")
-      .replace(/\/{2,}/g, "/").replace(/^\//, "");
+    return String(p || "").replace(/\\/g, "/")
+      .replace(/\/{2,}/g, "/").replace(/^(\.\/|\/)+/, "");
+  }
+  // Package-internal paths: trim, unify slashes, drop leading ./ or /.
+  function cleanPackagePath(p){
+    return normPath(String(p || "").trim()).replace(/\/$/, "");
+  }
+  function packageEntryIndex(entries){
+    var byLower = {};
+    (entries || []).forEach(function(e){
+      var key = cleanPackagePath(e.name).toLowerCase();
+      if (key && !byLower[key]) byLower[key] = e;
+    });
+    return byLower;
+  }
+  /* OpenIV spec: <add source="file.meta"> is relative to the package's
+     content/ folder — the path is written WITHOUT "content". Some
+     packers write source="content\file.meta" instead. Resolve both
+     (plus ./content/, backslashes, any case) against the real zip
+     entries so present files are never reported missing/orphaned. */
+  function resolvePackageSource(source, byLower){
+    var s = cleanPackagePath(source);
+    if (!s || !byLower) return null;
+    var candidates = /^content\//i.test(s)
+      ? [s, s.slice("content/".length)]
+      : ["content/" + s, s];
+    for (var i = 0; i < candidates.length; i++){
+      var hit = byLower[candidates[i].toLowerCase()];
+      if (hit) return hit;
+    }
+    return null;
+  }
+  // Canonical OpenIV source for a resolved entry (relative to content/).
+  function canonicalPackageSource(entry){
+    var p = cleanPackagePath(entry && entry.name);
+    return /^content\//i.test(p) ? p.slice("content/".length) : p;
   }
   function baseName(p){
     var parts = normPath(p).split("/").filter(Boolean);
@@ -3568,8 +3603,11 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var sources = oivSourcePaths(subset);
     var root = newArchiveNode();
     subset.forEach(function(f){
+      // Zip entries live under content/, but OpenIV source paths are
+      // relative to content/ — write them without the prefix.
       insertIntoTree(root, normPath(f.dest).split("/").filter(Boolean),
-        { kind: "add", source: sources[f.id] });
+        { kind: "add",
+          source: sources[f.id].replace(/^content\//i, "") });
     });
     $("oivDeletes").value.split(/\r?\n/).map(function(s){ return s.trim(); })
       .filter(Boolean).forEach(function(del){
@@ -3947,7 +3985,8 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var result = {
       id: ++pkgSeq, label: label, blob: blob, findings: [], map: [],
       meta: {}, stats: {}, verdict: "FAIL", score: 0,
-      textEntries: [], fixable: { decl: [], bakedPaths: false, dupTargets: false },
+      textEntries: [],
+      fixable: { decl: [], bakedPaths: false, dupTargets: false, sourcePrefix: false },
       parsed: null, assemblyEntry: null, assemblyText: "", mapShown: 50
     };
     function add(sev, title, detail){ result.findings.push({ sev: sev, title: title, detail: detail }); }
@@ -3968,10 +4007,11 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     if (blob.size > 0 && totalSize / blob.size > 120 && totalSize > 50 * 1024 * 1024)
       add("warn", "Extreme compression ratio (" + Math.round(totalSize / blob.size) + ":1)",
         "Unusual for a mod package — make sure you trust the source before installing.");
-    var byLower = {}, dupEntries = {};
+    var byLower = packageEntryIndex(entries), dupEntries = {}, seenEntryKeys = {};
     entries.forEach(function(e){
-      var key = normPath(e.name).toLowerCase();
-      if (byLower[key]) dupEntries[key] = e.name; else byLower[key] = e;
+      var key = cleanPackagePath(e.name).toLowerCase();
+      if (seenEntryKeys[key]) dupEntries[key] = e.name;
+      else seenEntryKeys[key] = true;
     });
     Object.keys(dupEntries).forEach(function(key){
       add("warn", "Duplicate entry inside package: " + dupEntries[key],
@@ -4050,19 +4090,37 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var content = doc.querySelector("content") || pkg;
     var collected = { adds: [], deletes: [], xmlEdits: [] };
     collectAssemblyAdds(content, [], collected);
+    // Resolve every source against the real entries first: bare
+    // source="file.meta" means content/file.meta in the zip.
+    collected.adds.forEach(function(a){
+      a.resolvedEntry = resolvePackageSource(a.source, byLower);
+    });
     result.map = collected.adds.map(function(a){
-      return { source: normPath(a.source), target: normPath(a.target) };
+      return {
+        source: a.resolvedEntry
+          ? cleanPackagePath(a.resolvedEntry.name)
+          : cleanPackagePath(a.source),
+        rawSource: cleanPackagePath(a.source),
+        target: normPath(a.target)
+      };
     });
     if (!collected.adds.length)
       add("bad", "Install script adds no files", "The <content> section has no <add> commands — installing would do nothing.");
     var referenced = {};
     var seenTargets = {};
+    var prefixedSources = 0;
     collected.adds.forEach(function(a){
-      var source = normPath(a.source), target = normPath(a.target);
-      referenced[source.toLowerCase()] = true;
-      if (!byLower[source.toLowerCase()])
+      var source = cleanPackagePath(a.source), target = normPath(a.target);
+      if (a.resolvedEntry)
+        referenced[cleanPackagePath(a.resolvedEntry.name).toLowerCase()] = true;
+      else
         add("bad", "Missing source file: " + source,
-          "The install script promises this file (→ " + target + ") but it isn’t in the package. Install will fail or skip it.");
+          "The install script promises this file (→ " + target + ") but neither " +
+          source + " nor content/" + source.replace(/^content\//i, "") +
+          " is in the package. Install will fail or skip it.");
+      if (/^content\//i.test(source) && a.resolvedEntry &&
+          /^content\//i.test(cleanPackagePath(a.resolvedEntry.name)))
+        prefixedSources++;
       var tKey = target.toLowerCase();
       if (seenTargets[tKey]){
         add("warn", "Duplicate install target: " + target,
@@ -4095,6 +4153,11 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         add("warn", "dlcpacks target without dlc.rpf: " + target,
           "Add-on content belongs inside dlcpacks/<name>/dlc.rpf/…");
     });
+    if (prefixedSources){
+      result.fixable.sourcePrefix = true;
+      add("info", prefixedSources + " source path(s) include the content/ prefix",
+        "The files are present and were matched inside content/, so nothing is missing. OpenIV expects source paths without the content/ prefix — the one-click fix below strips it.");
+    }
     collected.deletes.forEach(function(del){
       add("info", "Install deletes: " + normPath(del), "Make sure that deletion is intended.");
     });
@@ -4117,9 +4180,9 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
           "Files install into dlcpacks/" + dlc + "/dlc.rpf but nothing registers it in dlclist.xml — the game won’t load it unless members add the entry by hand.");
     });
     var orphans = entries.filter(function(e){
-      var key = normPath(e.name).toLowerCase();
-      return key !== "assembly.xml" && !/^icon\.(png|jpe?g)$/.test(key) &&
-        !referenced[key];
+      var key = cleanPackagePath(e.name).toLowerCase();
+      return e !== assembly && key !== "assembly.xml" &&
+        !/^icon\.(png|jpe?g)$/.test(key) && !referenced[key];
     });
     orphans.slice(0, 12).forEach(function(e){
       add("warn", "Orphan file in package: " + e.name,
@@ -4136,7 +4199,8 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var textExt = { meta:1, xml:1, ymt:1, dat:1, ini:1, cfg:1, txt:1 };
     var candidates = entries.filter(function(e){
       return textExt[extOf(e.name)] && e.size > 0 && e.size < 2 * 1024 * 1024 &&
-        normPath(e.name).toLowerCase() !== "assembly.xml";
+        e !== assembly &&
+        cleanPackagePath(e.name).toLowerCase() !== "assembly.xml";
     });
     result.textEntries = entries.filter(function(e){
       return textExt[extOf(e.name)] && e.size < 12 * 1024 * 1024;
@@ -4220,7 +4284,8 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         return order[a.sev] - order[b.sev];
       });
       var shownFindings = findings.slice(0, 60);
-      var fixable = r.fixable.decl.length || r.fixable.bakedPaths || r.fixable.dupTargets;
+      var fixable = r.fixable.decl.length || r.fixable.bakedPaths ||
+        r.fixable.dupTargets || r.fixable.sourcePrefix;
       html += '<div class="pkg-card" data-pkg="' + r.id + '">' +
         '<div class="ls-top"><h3>' + esc(r.label) + '</h3>' +
         '<span class="verdict-badge ' + r.verdict.toLowerCase() + '">' + r.verdict +
@@ -4300,7 +4365,8 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         var failed = { id: ++pkgSeq, label: file.name, blob: file,
           findings: [{ sev: "bad", title: "Check failed", detail: e.message }],
           map: [], meta: {}, stats: {}, textEntries: [],
-          fixable: { decl: [], bakedPaths: false, dupTargets: false }, mapShown: 50 };
+          fixable: { decl: [], bakedPaths: false, dupTargets: false, sourcePrefix: false },
+          mapShown: 50 };
         checkedPkgs.push(finishPackageResult(failed));
       }
       renderCheckedPkgs();
@@ -4351,6 +4417,76 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       { type: "application/zip" })]);
     $("oiv-checker").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  // Regression self-test: files live under content/ in the zip while
+  // assembly.xml uses (a) bare sources — the OpenIV spec form, e.g.
+  // source="combatbehaviour.meta" — and (b) content/-prefixed,
+  // ./content/, backslash and mixed-case sources. Both must resolve
+  // with zero missing and zero orphans.
+  $("oivCheckSelfTest").addEventListener("click", async function(){
+    var btn = $("oivCheckSelfTest");
+    btn.disabled = true;
+    try {
+      $("oivCheckStatus").textContent = "Running checker self-test…";
+      var goodMeta = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        "<root><Item /></root>\n";
+      function selfTestAssembly(name, sources){
+        return [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<package version="2.1" id="{22222222-3333-4444-8555-666666666666}" target="Five">',
+          "  <metadata><name>" + name + "</name>",
+          "    <version><major>1</major><minor>0</minor><tag>Test</tag></version>",
+          "    <author><displayName>PHEREM SICARIO</displayName></author>",
+          "    <description>Checker self-test</description></metadata>",
+          "  <content>",
+          '    <archive path="mods\\update\\update.rpf" createIfNotExist="True" type="RPF7">',
+          '      <add source="' + sources[0] + '">common\\data\\ai\\combatbehaviour.meta</add>',
+          '      <add source="' + sources[1] + '">common\\data\\ai\\pedaccuracy.meta</add>',
+          "    </archive>",
+          "  </content></package>"
+        ].join("\n");
+      }
+      function selfTestEntries(assembly){
+        return [
+          { name: "assembly.xml", data: new TextEncoder().encode(assembly) },
+          { name: "content/combatbehaviour.meta",
+            data: new TextEncoder().encode(goodMeta) },
+          { name: "content/pedaccuracy.meta",
+            data: new TextEncoder().encode(goodMeta) }
+        ];
+      }
+      var bareBlob = await zipBuild(selfTestEntries(selfTestAssembly(
+        "Self-Test Bare Sources",
+        ["combatbehaviour.meta", "pedaccuracy.meta"])));
+      var prefixedBlob = await zipBuild(selfTestEntries(selfTestAssembly(
+        "Self-Test Content-Prefixed Sources",
+        ["content\\combatbehaviour.meta", "./CONTENT\\PedAccuracy.META"])));
+      var before = checkedPkgs.length;
+      await checkOivFiles([
+        new File([bareBlob], "self-test-bare-sources.oiv",
+          { type: "application/zip" }),
+        new File([prefixedBlob], "self-test-content-prefixed.oiv",
+          { type: "application/zip" })
+      ]);
+      var tested = checkedPkgs.slice(before);
+      var missing = 0, orphans = 0;
+      tested.forEach(function(r){
+        r.findings.forEach(function(f){
+          if (/^Missing source file:/.test(f.title)) missing++;
+          if (/^Orphan file/.test(f.title)) orphans++;
+        });
+      });
+      var ok = tested.length === 2 && !missing && !orphans &&
+        tested.every(function(r){ return r.verdict === "PASS"; });
+      $("oivCheckStatus").textContent = ok
+        ? "✓ Self-test PASS — bare sources and content/-prefixed sources both resolved inside content/: 0 missing, 0 orphans."
+        : "✕ Self-test FAIL — " + missing + " missing, " + orphans +
+          " orphan(s) across " + tested.length + " package(s). See results below.";
+      $("oiv-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch(e){
+      $("oivCheckStatus").textContent = "Self-test failed to run: " + e.message;
+    }
+    btn.disabled = false;
+  });
   async function fixPackage(r, btn){
     if (!r.parsed) return;
     btn.disabled = true;
@@ -4361,7 +4497,15 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       var collected = { adds: [], deletes: [], xmlEdits: [] };
       collectAssemblyAdds(doc.querySelector("content") || doc.documentElement, [], collected);
       var seen = {};
+      var fixByLower = packageEntryIndex(
+        r.parsed.entries.filter(function(e){ return !/\/$/.test(e.name); }));
       collected.adds.forEach(function(a){
+        // Normalize source to the OpenIV form (relative to content/):
+        // content\file.meta -> file.meta, ./content\file.meta -> file.meta.
+        var resolved = resolvePackageSource(a.source, fixByLower);
+        if (resolved && a.node.setAttribute)
+          a.node.setAttribute("source",
+            canonicalPackageSource(resolved).replace(/\//g, "\\"));
         var target = normPath(a.target);
         if (/^[a-z]:\//i.test(target) || /desktop|users\//i.test(target)){
           var cleaned = cleanBakedPath(target);
@@ -4380,7 +4524,9 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       var fixedAssembly = '<?xml version="1.0" encoding="UTF-8"?>\n' +
         new XMLSerializer().serializeToString(doc.documentElement) + "\n";
       var declFix = {};
-      r.fixable.decl.forEach(function(name){ declFix[normPath(name).toLowerCase()] = true; });
+      r.fixable.decl.forEach(function(name){
+        declFix[cleanPackagePath(name).toLowerCase()] = true;
+      });
       var entries = [];
       var files = r.parsed.entries.filter(function(e){ return !/\/$/.test(e.name); });
       for (var i = 0; i < files.length; i++){
@@ -4388,13 +4534,13 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         $("oivCheckStatus").textContent = "Fixing " + r.label + " — " +
           (i + 1) + "/" + files.length + " (" + entry.name + ")…";
         var data;
-        if (normPath(entry.name).toLowerCase() === "assembly.xml" ||
+        if (cleanPackagePath(entry.name).toLowerCase() === "assembly.xml" ||
             entry === r.assemblyEntry){
           data = new TextEncoder().encode(fixedAssembly);
           entries.push({ name: "assembly.xml", data: data });
         } else {
           data = await zipExtract(r.parsed, entry);
-          if (declFix[normPath(entry.name).toLowerCase()]){
+          if (declFix[cleanPackagePath(entry.name).toLowerCase()]){
             var text = new TextDecoder("utf-8").decode(data);
             data = new TextEncoder().encode(fixXmlDeclaration(text));
           }
@@ -4446,10 +4592,13 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     } else if (ev.target.classList.contains("pkg-open-editor")){
       var select = card.querySelector(".pkg-text-select");
       if (!select || !r.parsed) return;
-      var entry = r.parsed.entries.filter(function(e){
-        return e.name === select.value;
-      })[0];
-      if (!entry) return;
+      var entry = resolvePackageSource(select.value,
+        packageEntryIndex(r.parsed.entries));
+      if (!entry){
+        $("oivCheckToast").textContent =
+          "Couldn’t find " + select.value + " inside this package.";
+        return;
+      }
       ev.target.disabled = true;
       try {
         var bytes = await zipExtract(r.parsed, entry);
