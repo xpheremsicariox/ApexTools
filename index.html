@@ -274,6 +274,106 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 }
 .f-title{font-weight:700;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .f-detail{color:var(--muted);font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
+/* Drag & drop */
+.drop-hint{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:14px;
+  text-align:center;color:var(--muted);font-weight:600;background:var(--panel2)}
+.drop-hint strong{color:var(--ink)}
+section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
+.drop-overlay{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;
+  place-items:center;background:rgba(11,14,19,.72);padding:20px}
+.drop-overlay.show{display:grid}
+.drop-overlay .do-box{border:3px dashed #ff3b52;border-radius:20px;padding:34px 30px;
+  text-align:center;color:#f2f4f7;background:rgba(11,14,19,.85);max-width:520px}
+.drop-overlay .do-title{font-family:"Barlow Condensed",sans-serif;font-size:38px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.drop-overlay p{color:#c8d0da;margin:8px 0 0}
+
+/* Discord webhook */
+.webhook-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.webhook-box summary{font-weight:700;cursor:pointer;min-height:32px}
+.webhook-box p,.webhook-box li{font-size:14.5px;color:var(--muted)}
+.webhook-box ol{margin:8px 0;padding-left:20px}
+.webhook-row{display:flex;gap:8px;margin-top:10px}
+.webhook-row input{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  font-family:"JetBrains Mono",monospace;font-size:13px}
+.webhook-row input:focus{outline:2px solid var(--red);outline-offset:1px}
+.btn-discord{background:#5865f2;color:#fff}
+.btn-discord:hover{background:#4752c4}
+
+/* Meta / XML editor */
+.ed-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:thin}
+.ed-tab{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;border:1.5px solid var(--line);
+  border-bottom:none;border-radius:10px 10px 0 0;background:var(--panel2);padding:2px 4px 2px 12px}
+.ed-tab.active{background:var(--code-bg);border-color:var(--code-bg)}
+.ed-tab .tab-name{background:none;border:none;color:var(--ink);font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;min-height:38px;padding:4px 2px;max-width:180px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-tab.active .tab-name{color:#f2f4f7}
+.ed-tab .tab-x{background:none;border:none;color:var(--muted);min-height:38px;width:32px;
+  font-size:16px;line-height:1;border-radius:8px}
+.ed-tab.active .tab-x{color:#c8d0da}
+.ed-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tool-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;
+  border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+  font-weight:700;font-size:14.5px;cursor:pointer}
+.tool-btn:active{transform:scale(.98)}
+.tool-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.tool-btn svg{width:16px;height:16px;flex:0 0 auto}
+.ed-name-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 10px}
+.ed-name-row label{font-weight:700;font-size:14.5px}
+.ed-name-row input{flex:1 1 200px;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  font-family:"JetBrains Mono",monospace;font-size:14px}
+.ed-name-row input:focus{outline:2px solid var(--red);outline-offset:1px}
+.editor-shell{--ed-font:13.5px;--ed-lh:21px;display:flex;height:min(560px,72vh);min-height:360px;
+  background:var(--code-bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.ed-gutter{flex:0 0 auto;width:56px;overflow:hidden;padding:14px 10px 14px 0;text-align:right;
+  color:#6b7684;font-family:"JetBrains Mono",monospace;font-size:calc(var(--ed-font) - 1.5px);
+  line-height:var(--ed-lh);border-right:1px solid #28313f;background:rgba(255,255,255,.03);
+  user-select:none;-webkit-user-select:none}
+.ed-gutter div{height:var(--ed-lh)}
+.ed-code{position:relative;flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.ed-code pre,.ed-code textarea{position:absolute;top:0;left:0;margin:0;padding:14px;
+  font-family:"JetBrains Mono",monospace;font-size:var(--ed-font);line-height:var(--ed-lh);
+  tab-size:4;white-space:pre;word-break:normal;overflow-wrap:normal}
+.ed-code pre{color:var(--code-ink);pointer-events:none;min-width:100%;min-height:100%}
+.ed-code textarea{background:transparent;color:transparent;caret-color:#fff;border:none;
+  outline:none;resize:none;overflow:hidden;min-width:100%;min-height:100%;width:100%}
+.ed-code textarea::selection{background:rgba(200,16,46,.5);color:transparent}
+.ed-code textarea::placeholder{color:#8b949e}
+.editor-shell.wrap .ed-code pre,.editor-shell.wrap .ed-code textarea{
+  white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
+.tok-tag{color:#ff7b8a;font-weight:600}
+.tok-attr{color:#e3b341}
+.tok-str{color:#7ee2a8}
+.tok-num{color:#79c0ff}
+.tok-com{color:#8b949e;font-style:italic}
+.tok-punct{color:#9aa6b4}
+.tok-key{color:#79c0ff}
+.tok-sec{color:#ff7b8a;font-weight:700}
+.tok-err{color:#ff5a6e;font-weight:700}
+.tok-warn{color:#fbbf24;font-weight:700}
+.ed-empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;
+  color:#c8d0da;background:var(--code-bg);z-index:2}
+.ed-empty .ee-title{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;color:#f2f4f7;line-height:1.1}
+.ed-empty p{margin:8px auto 16px;max-width:30em}
+.ed-empty .actions{justify-content:center;margin-top:0}
+.ed-search{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.ed-search .sr-row{display:flex;gap:8px;min-width:0}
+.ed-search input[type="text"]{flex:1;min-width:0;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px}
+.ed-search input:focus{outline:2px solid var(--red);outline-offset:1px}
+.ed-match{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);
+  align-self:center;white-space:nowrap}
+@media(max-width:560px){.ed-search{grid-template-columns:1fr}.ed-gutter{width:46px}}
+.ed-status{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--muted)}
+.ed-status .st-msg{font-weight:700;color:var(--ink)}
+.ed-status .st-msg.good{color:var(--green)}
+.ed-status .st-msg.bad{color:var(--miss)}
+.ed-status .st-msg.warn{color:var(--amber)}
+.ed-meta{font-family:"JetBrains Mono",monospace;font-size:12.5px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -295,10 +395,11 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
       </div>
     </div>
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
-    <p class="lede">Check a crash log, or pick your GTA&nbsp;V folder and scan it for conflicts, missing and outdated files — with a built-in log check. Runs on your device, nothing uploaded.</p>
+    <p class="lede">Check a crash log, scan your GTA&nbsp;V folder for conflicts, or read and edit .meta / .xml / .ini files like Notepad++ on your phone. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
     <nav class="quick" aria-label="Tools">
       <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
       <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Install Scanner</a>
+      <a href="#file-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Meta / XML Editor</a>
       <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>Discord &amp; Patreon</a>
     </nav>
   </div>
@@ -419,6 +520,7 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
       </div>
       <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
       <input type="file" id="logFileInput" accept=".log,.txt,text/plain" multiple hidden>
+      <div class="drop-hint"><strong>Drag &amp; drop works here too</strong> — drop your GTA V folder to scan it, drop .log files to check them, or drop a .txt file list. On a phone, use the buttons above.</div>
       <div class="scan-status" id="scanStatus" aria-live="polite"></div>
 
       <details class="paste-fallback">
@@ -440,16 +542,128 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 
       <div id="conflictResults" aria-live="polite"></div>
       <div id="loggerResults" aria-live="polite"></div>
-      <div class="actions" id="conflictReportRow" hidden>
-        <button class="btn btn-red" id="copyConflictReport" type="button">Copy Discord report</button>
+      <div id="conflictReportRow" hidden>
+        <div class="actions">
+          <button class="btn btn-discord" id="sendConflictReport" type="button">Send report to Discord</button>
+          <button class="btn btn-ghost" id="copyConflictReport" type="button">Copy Discord report</button>
+        </div>
+        <details class="webhook-box" id="scanWebhookBox">
+          <summary>Send straight to Discord — optional webhook setup</summary>
+          <p>A web page can’t post into a Discord server on its own — Discord requires a <strong>webhook</strong> (or a bot) for that. Add your channel’s webhook URL below once and “Send report to Discord” uploads the report file to that channel automatically. No webhook? The send button just copies the report so you can paste it yourself.</p>
+          <ol>
+            <li>In Discord, open your server → <strong>Server Settings → Integrations → Webhooks</strong> (server admins only).</li>
+            <li><strong>New Webhook</strong> → pick the channel (e.g. your help or test-reports channel) → <strong>Copy Webhook URL</strong>.</li>
+            <li>Paste it here. Treat it like a password — anyone with it can post to that channel, so never share it publicly.</li>
+          </ol>
+          <div class="webhook-row">
+            <input type="password" class="webhook-input" autocomplete="off" spellcheck="false"
+              placeholder="https://discord.com/api/webhooks/…" aria-label="Discord webhook URL">
+            <button class="btn btn-ghost webhook-toggle" type="button">Show</button>
+          </div>
+          <p>Kept only in this tab’s memory — never stored, never shared, gone when you refresh. It is sent only to Discord, only when you tap a send button.</p>
+        </details>
       </div>
       <div class="toast" id="conflictToast" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- 3. LINKS -->
+  <!-- 3. META / XML EDITOR -->
+  <section id="file-editor">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Meta / XML Editor</h2></div>
+    <p class="sec-sub">A Notepad++-style reader and editor that works on your phone. Open or drag &amp; drop .meta, .xml, .ymt, .dat, .ini and .txt files — syntax highlighting, line numbers, search &amp; replace, XML formatting and validation, then download your edited file or send it to Discord. Files are read on your device.</p>
+    <div class="card">
+      <div class="ed-tabs" id="edTabs" role="tablist" aria-label="Open files"></div>
+
+      <div class="ed-toolbar" role="toolbar" aria-label="Editor tools">
+        <button class="tool-btn" id="edOpenBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Open file(s)</button>
+        <button class="tool-btn" id="edNewBtn" type="button">New</button>
+        <button class="tool-btn" id="edSampleBtn" type="button">Load sample</button>
+        <button class="tool-btn" id="edFormatBtn" type="button">Format</button>
+        <button class="tool-btn" id="edValidateBtn" type="button">Validate</button>
+        <button class="tool-btn" id="edHeaderBtn" type="button">Insert modified-by header</button>
+        <button class="tool-btn" id="edUndoBtn" type="button">Undo</button>
+        <button class="tool-btn" id="edRedoBtn" type="button">Redo</button>
+        <button class="tool-btn" id="edWrapBtn" type="button" aria-pressed="false">Wrap lines</button>
+        <button class="tool-btn" id="edFontDown" type="button" aria-label="Smaller text">A−</button>
+        <button class="tool-btn" id="edFontUp" type="button" aria-label="Bigger text">A+</button>
+      </div>
+      <input type="file" id="edFileInput" multiple hidden
+        accept=".meta,.xml,.ymt,.dat,.ini,.cfg,.txt,.log,.json,.csv,text/plain">
+
+      <div class="ed-name-row">
+        <label for="edFileName">File name</label>
+        <input type="text" id="edFileName" spellcheck="false" placeholder="handling.meta" disabled>
+        <span class="tag" id="edTypeTag">no file open</span>
+      </div>
+
+      <div class="editor-shell" id="edShell">
+        <div class="ed-gutter" id="edGutter" aria-hidden="true"></div>
+        <div class="ed-code" id="edCode">
+          <pre id="edHighlight" aria-hidden="true"><code id="edHighlightCode"></code></pre>
+          <textarea id="edInput" spellcheck="false" autocapitalize="off" autocomplete="off"
+            aria-label="File editor" placeholder="Open or drop a file to start editing…" disabled></textarea>
+        </div>
+        <div class="ed-empty" id="edEmpty">
+          <div>
+            <div class="ee-title">Drop a file here</div>
+            <p>.meta, .xml, .ymt, .dat, .ini, .txt — drop one or many, or tap Open. Binary .ymt/.dat files open as a read-only hex view so nothing gets corrupted.</p>
+            <div class="actions">
+              <button class="btn btn-red" id="edEmptyOpen" type="button">Open file(s)</button>
+              <button class="btn btn-ghost" id="edEmptySample" type="button">Try a sample .meta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-search">
+        <div class="sr-row">
+          <input type="text" id="edFind" placeholder="Find…" aria-label="Find text" spellcheck="false">
+          <button class="tool-btn" id="edFindPrev" type="button">↑ Prev</button>
+          <button class="tool-btn" id="edFindNext" type="button">↓ Next</button>
+          <span class="ed-match" id="edMatchCount"></span>
+        </div>
+        <div class="sr-row">
+          <input type="text" id="edReplace" placeholder="Replace with…" aria-label="Replace with" spellcheck="false">
+          <button class="tool-btn" id="edReplaceOne" type="button">Replace</button>
+          <button class="tool-btn" id="edReplaceAll" type="button">Replace all</button>
+          <button class="tool-btn" id="edCaseBtn" type="button" aria-pressed="false" title="Match case">Aa</button>
+        </div>
+      </div>
+
+      <div class="ed-status" aria-live="polite">
+        <span class="st-msg" id="edStatus">No file open yet.</span>
+        <span class="ed-meta" id="edMeta"></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-red" id="edDownloadBtn" type="button" disabled>Download edited file</button>
+        <button class="btn btn-discord" id="edSendBtn" type="button" disabled>Send file to Discord</button>
+        <button class="btn btn-ghost" id="edCopyBtn" type="button" disabled>Copy all</button>
+      </div>
+      <details class="webhook-box" id="edWebhookBox">
+        <summary>Send straight to Discord — optional webhook setup</summary>
+        <p>A web page can’t post into a Discord server on its own — Discord requires a <strong>webhook</strong> (or a bot) for that. Add your channel’s webhook URL below once and “Send file to Discord” uploads the edited file to that channel automatically. No webhook? The send button just copies the file’s text so you can paste it yourself.</p>
+        <ol>
+          <li>In Discord, open your server → <strong>Server Settings → Integrations → Webhooks</strong> (server admins only).</li>
+          <li><strong>New Webhook</strong> → pick the channel → <strong>Copy Webhook URL</strong>.</li>
+          <li>Paste it here. Treat it like a password — anyone with it can post to that channel, so never share it publicly.</li>
+        </ol>
+        <div class="webhook-row">
+          <input type="password" class="webhook-input" autocomplete="off" spellcheck="false"
+            placeholder="https://discord.com/api/webhooks/…" aria-label="Discord webhook URL">
+          <button class="btn btn-ghost webhook-toggle" type="button">Show</button>
+        </div>
+        <p>Kept only in this tab’s memory — never stored, never shared, gone when you refresh. The same webhook is used by the scanner’s report button above.</p>
+      </details>
+      <div class="toast" id="edToast" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 4. LINKS -->
   <section id="links">
-    <div class="sec-head"><span class="sec-num">03</span><h2>APEX HQ</h2></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2>APEX HQ</h2></div>
     <p class="sec-sub">Help, tester builds, and every Apex release live in these two places.</p>
     <div class="link-grid">
       <a class="link-card" href="https://discord.gg/JPfVURdYNN" target="_blank" rel="noopener">
@@ -477,9 +691,16 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 
   <footer>
     <div class="f-brand">APEX HQ · PHEREM SICARIO</div>
-    <p>GTA V / LSPDFR tools for the community. Every tool on this page runs on your device.</p>
+    <p>GTA V / LSPDFR tools for the community. Every tool on this page runs on your device — the only upload is a report or file you choose to send to your own Discord webhook.</p>
   </footer>
 </main>
+
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div class="do-box">
+    <div class="do-title">Drop to open</div>
+    <p>GTA V folder → install scan &nbsp;•&nbsp; .log → log check &nbsp;•&nbsp; .meta / .xml / .ini → editor</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -664,6 +885,9 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
     }
     guide.innerHTML = "<strong>Folder to pick:</strong> " + esc(where) +
       "<br>Usually: <code>" + esc(path) + "</code> — pick that folder itself, not Plugins or mods inside it." + extra;
+    if (setupComplete(s) && typeof pendingDrop !== "undefined" && pendingDrop){
+      runPendingDrop();
+    }
   }
   ["setupPlatform","setupEdition","setupMods"].forEach(function(name){
     document.querySelectorAll('input[name="' + name + '"]').forEach(function(el){
@@ -778,10 +1002,14 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
           }
         }
       }
-      if (!prefix && source === "webkit" && raw.length){
-        // webkitdirectory paths start with the picked folder's own name.
+      if (!prefix && (source === "webkit" || source === "drop") && raw.length){
+        // webkitdirectory and drag-&-drop paths start with the picked /
+        // dropped folder's own name — strip it so paths start at the root.
         var first = raw[0].path.split("/")[0];
-        var allSame = raw.every(function(r){ return r.path.split("/")[0] === first; });
+        var allSame = raw.every(function(r){
+          var p = r.path.split("/");
+          return p.length > 1 && p[0] === first;
+        });
         prefix = allSame ? [first] : [];
       }
       if (!prefix) prefix = [];
@@ -1588,8 +1816,8 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
     });
     ev.target.value = "";
   });
-  $("copyConflictReport").addEventListener("click", function(){
-    if (!lastConflict) return;
+  function buildConflictReport(){
+    if (!lastConflict) return "";
     var header = [];
     if (lastConflict.setup && setupComplete(lastConflict.setup))
       header.push(setupLabel(lastConflict.setup));
@@ -1610,9 +1838,1074 @@ textarea:focus{outline:2px solid var(--red);outline-offset:1px}
         });
       });
     }
+    return text;
+  }
+  $("copyConflictReport").addEventListener("click", function(){
+    var text = buildConflictReport();
+    if (!text) return;
     copyText(text, $("conflictToast"), "Report copied — paste it in the Discord help channel.");
   });
+  $("sendConflictReport").addEventListener("click", function(){
+    var text = buildConflictReport();
+    if (!text) return;
+    var bad = lastConflict.findings.filter(function(f){ return f.sev === "bad"; }).length;
+    var warn = lastConflict.findings.filter(function(f){ return f.sev === "warn"; }).length;
+    sendToDiscord({
+      btn: $("sendConflictReport"), toast: $("conflictToast"),
+      box: $("scanWebhookBox"),
+      message: "**APEX HQ — Install & Conflict Scan** (" + bad + " must-fix, " +
+        warn + " to check). Full report attached.",
+      filename: "apex-scan-report.txt",
+      blob: new Blob([text], { type: "text/plain;charset=utf-8" }),
+      copyFallback: text,
+      copyMsg: "No webhook set, so the report was copied instead — paste it in Discord, or add a webhook below to send automatically."
+    });
+  });
 
+  /* ================================================================
+     2) DISCORD WEBHOOK SEND (optional, in-memory only)
+     A static page cannot post to a Discord server by itself — it
+     needs the channel's webhook URL, entered by the user here.
+     The URL is kept only in this tab's memory: never stored,
+     never shared, and sent only to Discord on a send tap.
+     Without a webhook, send buttons fall back to copying.
+     ================================================================ */
+  var webhookUrl = "";
+  var webhookInputs = Array.prototype.slice.call(
+    document.querySelectorAll(".webhook-input"));
+  webhookInputs.forEach(function(input){
+    input.addEventListener("input", function(){
+      webhookUrl = input.value.trim();
+      webhookInputs.forEach(function(other){
+        if (other !== input) other.value = webhookUrl;
+      });
+    });
+  });
+  document.querySelectorAll(".webhook-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var show = webhookInputs[0] && webhookInputs[0].type === "password";
+      webhookInputs.forEach(function(input){
+        input.type = show ? "text" : "password";
+      });
+      document.querySelectorAll(".webhook-toggle").forEach(function(b){
+        b.textContent = show ? "Hide" : "Show";
+      });
+    });
+  });
+  function validWebhook(url){
+    return /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(url);
+  }
+  function sendToDiscord(opts){
+    // opts: {btn, toast, box, message, filename, blob, copyFallback, copyMsg}
+    if (!webhookUrl){
+      if (opts.box){
+        opts.box.open = true;
+        var input = opts.box.querySelector(".webhook-input");
+        if (input) setTimeout(function(){ input.focus(); }, 60);
+      }
+      if (opts.copyFallback != null){
+        copyText(opts.copyFallback, opts.toast, opts.copyMsg ||
+          "No webhook set, so it was copied instead — paste it in Discord, or add a webhook to send automatically.");
+      } else {
+        opts.toast.textContent = "Add a Discord webhook below to send this automatically — a web page can’t post to a server without one. Or use Download and attach it yourself.";
+      }
+      return;
+    }
+    if (!validWebhook(webhookUrl)){
+      if (opts.box) opts.box.open = true;
+      opts.toast.textContent = "That doesn’t look like a Discord webhook URL — it should start with https://discord.com/api/webhooks/ . Check it and try again.";
+      return;
+    }
+    if (opts.blob && opts.blob.size > 24 * 1024 * 1024){
+      opts.toast.textContent = "That file is over Discord’s 25 MB upload limit — download it and attach it yourself, or split it first.";
+      return;
+    }
+    var btn = opts.btn, oldLabel = btn ? btn.textContent : "";
+    if (btn){ btn.disabled = true; btn.textContent = "Sending to Discord…"; }
+    var form = new FormData();
+    form.append("payload_json", JSON.stringify({
+      content: String(opts.message || "").slice(0, 1900),
+      username: "APEX HQ Tools",
+      allowed_mentions: { parse: [] }
+    }));
+    if (opts.blob) form.append("files[0]", opts.blob, opts.filename || "apex-file.txt");
+    fetch(webhookUrl, { method: "POST", body: form })
+      .then(function(res){
+        if (!res.ok) throw new Error("Discord answered " + res.status);
+        opts.toast.textContent = "Sent to Discord ✓ — check the webhook’s channel.";
+      })
+      .catch(function(err){
+        if (opts.copyFallback != null){
+          copyText(opts.copyFallback, opts.toast,
+            "Couldn’t send to Discord (" + err.message + ") — copied instead, paste it in the channel. Check the webhook URL is still valid.");
+        } else {
+          opts.toast.textContent = "Couldn’t send to Discord (" + err.message +
+            "). Check the webhook URL, or download the file and attach it yourself.";
+        }
+      })
+      .then(function(){
+        if (btn){ btn.disabled = false; btn.textContent = oldLabel; }
+      });
+  }
+
+  /* ================================================================
+     3) META / XML EDITOR (Notepad++-style, phone friendly)
+     Tabs, syntax highlighting, line numbers, search/replace,
+     format, validate, download, send to Discord. Binary files
+     open read-only as hex so they can't be corrupted.
+     ================================================================ */
+  var edTabs = [], edActive = -1, edFont = 13.5, edWrap = false, edCase = false;
+  var edInput = $("edInput"), edCode = $("edCode"), edGutter = $("edGutter"),
+      edHighlight = $("edHighlight"), edHighlightCode = $("edHighlightCode"),
+      edShell = $("edShell");
+  var ED_MAX_BYTES = 12 * 1024 * 1024;
+
+  function edTab(){ return edActive >= 0 ? edTabs[edActive] : null; }
+  function extOf(name){
+    var m = String(name || "").toLowerCase().match(/\.([a-z0-9]+)$/);
+    return m ? m[1] : "";
+  }
+  function modeOf(tab){
+    if (!tab) return "plain";
+    var ext = extOf(tab.name);
+    if (ext === "ini" || ext === "cfg") return "ini";
+    if (ext === "meta" || ext === "xml" || ext === "ymt" || ext === "dat" ||
+        /^\s*</.test(tab.text)) return "xml";
+    return "plain";
+  }
+  function setEdStatus(msg, cls){
+    var el = $("edStatus");
+    el.textContent = msg;
+    el.className = "st-msg" + (cls ? " " + cls : "");
+  }
+  function caretLineCol(){
+    var pos = edInput.selectionStart || 0;
+    var before = edInput.value.slice(0, pos);
+    var lines = before.split("\n");
+    return { line: lines.length, col: lines[lines.length - 1].length + 1 };
+  }
+  function updateEdMeta(){
+    var tab = edTab();
+    if (!tab){ $("edMeta").textContent = ""; return; }
+    var text = tab.text;
+    var lines = text ? text.split("\n").length : 0;
+    var lc = caretLineCol();
+    $("edMeta").textContent =
+      lines.toLocaleString() + " lines • " + text.length.toLocaleString() +
+      " chars • Ln " + lc.line + ", Col " + lc.col +
+      (tab.binary ? " • binary (read-only hex view)" : "") +
+      (tab.dirty ? " • unsaved changes" : "");
+  }
+  function renderEdTabs(){
+    var html = "";
+    edTabs.forEach(function(tab, i){
+      html += '<span class="ed-tab' + (i === edActive ? " active" : "") + '">' +
+        '<button type="button" class="tab-name" data-tab="' + i + '" role="tab" ' +
+        'aria-selected="' + (i === edActive) + '" title="' + esc(tab.name) + '">' +
+        esc(tab.name) + (tab.dirty ? " •" : "") + "</button>" +
+        '<button type="button" class="tab-x" data-close="' + i +
+        '" aria-label="Close ' + esc(tab.name) + '">×</button></span>';
+    });
+    $("edTabs").innerHTML = html;
+    Array.prototype.forEach.call($("edTabs").querySelectorAll("[data-tab]"), function(b){
+      b.addEventListener("click", function(){ activateTab(+b.getAttribute("data-tab")); });
+    });
+    Array.prototype.forEach.call($("edTabs").querySelectorAll("[data-close]"), function(b){
+      b.addEventListener("click", function(){ closeTab(+b.getAttribute("data-close")); });
+    });
+  }
+  function activateTab(i){
+    var cur = edTab();
+    if (cur && !cur.binary) cur.text = edInput.value;
+    edActive = i;
+    var tab = edTab();
+    $("edEmpty").hidden = !!tab;
+    edInput.disabled = !tab;
+    edInput.readOnly = !!(tab && tab.binary);
+    $("edFileName").disabled = !tab;
+    $("edFileName").value = tab ? tab.name : "";
+    $("edTypeTag").textContent = tab
+      ? (tab.binary ? "binary ." + (extOf(tab.name) || "?") :
+         modeOf(tab) === "xml" ? "XML / meta" :
+         modeOf(tab) === "ini" ? "INI / config" : "text")
+      : "no file open";
+    ["edDownloadBtn", "edSendBtn", "edCopyBtn"].forEach(function(id){
+      $(id).disabled = !tab;
+    });
+    edInput.value = tab ? tab.text : "";
+    edCode.scrollTop = 0; edCode.scrollLeft = 0; edGutter.scrollTop = 0;
+    renderEdTabs();
+    renderCode();
+    updateEdMeta();
+    updateMatchCount();
+    if (tab) setEdStatus(tab.binary
+      ? tab.name + " looks like a binary file — showing a read-only hex view so it can’t be corrupted. Download or send keeps the original bytes."
+      : "Opened " + tab.name + " — edit away, then download or send it.", tab.binary ? "warn" : "");
+  }
+  function closeTab(i){
+    edTabs.splice(i, 1);
+    if (!edTabs.length){ edActive = -1; activateTab(-1); setEdStatus("No file open yet."); return; }
+    activateTab(Math.min(i, edTabs.length - 1));
+  }
+  function addTab(name, text, opts){
+    opts = opts || {};
+    var existing = -1;
+    edTabs.forEach(function(t, i){ if (t.name === name && !t.dirty) existing = i; });
+    if (existing >= 0 && !opts.forceNew){
+      edTabs[existing].text = text;
+      edTabs[existing].binary = !!opts.binary;
+      edTabs[existing].blob = opts.blob || null;
+      edTabs[existing].dirty = false;
+      activateTab(existing);
+      return;
+    }
+    edTabs.push({ name: name, text: text, binary: !!opts.binary,
+                  blob: opts.blob || null, dirty: !!opts.dirty });
+    activateTab(edTabs.length - 1);
+  }
+
+  /* ----- syntax highlighting ----- */
+  function highlightXml(text){
+    var re = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/?[A-Za-z_][\w:.-]*|\/?>|[A-Za-z_][\w:.-]*(?=\s*=)|"[^"\n]*"|'[^'\n]*'|&(?:[A-Za-z]+|#\d+|#x[0-9a-fA-F]+);|\b\d+(?:\.\d+)?\b/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(text)) !== null){
+      out += esc(text.slice(last, m.index));
+      var tok = m[0], tag = tok.match(/^(<\/?)([A-Za-z_][\w:.-]*)$/);
+      if (tag){
+        out += '<span class="tok-punct">' + esc(tag[1]) + '</span>' +
+               '<span class="tok-tag">' + esc(tag[2]) + "</span>";
+      } else if (tok === ">" || tok === "/>"){
+        out += '<span class="tok-punct">' + esc(tok) + "</span>";
+      } else if (tok.indexOf("<!--") === 0 || tok.indexOf("<![CDATA[") === 0 ||
+                 tok.indexOf("<?") === 0 || tok.indexOf("<!") === 0){
+        out += '<span class="tok-com">' + esc(tok) + "</span>";
+      } else if (tok.charAt(0) === '"' || tok.charAt(0) === "'"){
+        out += '<span class="tok-str">' + esc(tok) + "</span>";
+      } else if (/^\d/.test(tok)){
+        out += '<span class="tok-num">' + esc(tok) + "</span>";
+      } else if (tok.charAt(0) === "&"){
+        out += '<span class="tok-num">' + esc(tok) + "</span>";
+      } else {
+        out += '<span class="tok-attr">' + esc(tok) + "</span>";
+      }
+      last = m.index + tok.length;
+    }
+    return out + esc(text.slice(last));
+  }
+  function highlightIni(text){
+    return text.split("\n").map(function(line){
+      if (/^\s*[;#]/.test(line))
+        return '<span class="tok-com">' + esc(line) + "</span>";
+      if (/^\s*\[.*\]\s*$/.test(line))
+        return '<span class="tok-sec">' + esc(line) + "</span>";
+      var m = line.match(/^(\s*)([^=;#\[][^=]*?)(\s*=\s*)(.*)$/);
+      if (m){
+        var val = m[4];
+        var valHtml = /^-?\d+(?:\.\d+)?$/.test(val.trim())
+          ? '<span class="tok-num">' + esc(val) + "</span>" : esc(val);
+        return esc(m[1]) + '<span class="tok-key">' + esc(m[2]) + "</span>" +
+          '<span class="tok-punct">' + esc(m[3]) + "</span>" + valHtml;
+      }
+      return esc(line);
+    }).join("\n");
+  }
+  function highlightPlain(text){
+    var re = /"(?:[^"\\\n]|\\.)*"|\b(?:ERROR|FATAL|EXCEPTION|CRASH(?:ED)?)\b|\bWARN(?:ING)?\b|\b\d+(?:\.\d+)?\b/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(text)) !== null){
+      out += esc(text.slice(last, m.index));
+      var tok = m[0];
+      var cls = tok.charAt(0) === '"' ? "tok-str" :
+        /^(ERROR|FATAL|EXCEPTION|CRASH)/.test(tok) ? "tok-err" :
+        /^WARN/.test(tok) ? "tok-warn" : "tok-num";
+      out += '<span class="' + cls + '">' + esc(tok) + "</span>";
+      last = m.index + tok.length;
+    }
+    return out + esc(text.slice(last));
+  }
+  function highlightCode(text, mode){
+    if (text.length > 600000) return esc(text); // keep huge files responsive
+    if (mode === "xml") return highlightXml(text);
+    if (mode === "ini") return highlightIni(text);
+    return highlightPlain(text);
+  }
+
+  /* ----- rendering: highlight layer, gutter, sizing ----- */
+  var measureCanvas = document.createElement("canvas");
+  function charWidth(){
+    var ctx = measureCanvas.getContext("2d");
+    ctx.font = edFont + 'px "JetBrains Mono", monospace';
+    return ctx.measureText("MMMMMMMMMM").width / 10 || edFont * 0.6;
+  }
+  function lineHeightPx(){ return Math.round(edFont * 1.55); }
+  function renderCode(){
+    var tab = edTab();
+    var text = edInput.value;
+    var mode = modeOf(tab);
+    edHighlightCode.innerHTML = highlightCode(text, mode) + "\n";
+    var lines = text.split("\n");
+    var lh = lineHeightPx(), cw = charWidth();
+    var gutterHtml = "";
+    if (edWrap){
+      var charsPerRow = Math.max(8, Math.floor((edCode.clientWidth - 30) / cw));
+      lines.forEach(function(line, i){
+        var shown = line.replace(/\t/g, "    ").length;
+        var rows = Math.max(1, Math.ceil(shown / charsPerRow));
+        gutterHtml += '<div style="height:' + (rows * lh) + 'px">' + (i + 1) + "</div>";
+      });
+      var w = edCode.clientWidth + "px";
+      edInput.style.width = w; edHighlight.style.width = w;
+      edInput.style.height = "auto"; edHighlight.style.height = "auto";
+      var h = Math.max(edCode.clientHeight, edHighlight.scrollHeight) + "px";
+      edInput.style.height = h; edHighlight.style.height = h;
+    } else {
+      lines.forEach(function(_, i){ gutterHtml += "<div>" + (i + 1) + "</div>"; });
+      var longest = 0;
+      lines.forEach(function(line){
+        var len = line.replace(/\t/g, "    ").length;
+        if (len > longest) longest = len;
+      });
+      var width = Math.max(edCode.clientWidth, longest * cw + 44) + "px";
+      var height = Math.max(edCode.clientHeight, lines.length * lh + 30) + "px";
+      edInput.style.width = width; edHighlight.style.width = width;
+      edInput.style.height = height; edHighlight.style.height = height;
+    }
+    edGutter.innerHTML = gutterHtml;
+    edGutter.scrollTop = edCode.scrollTop;
+  }
+  var renderTimer = null;
+  function scheduleRender(){
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderCode, 110);
+  }
+  edCode.addEventListener("scroll", function(){
+    edGutter.scrollTop = edCode.scrollTop;
+  });
+  edInput.addEventListener("input", function(){
+    var tab = edTab();
+    if (!tab) return;
+    tab.text = edInput.value;
+    if (!tab.dirty){ tab.dirty = true; renderEdTabs(); }
+    updateEdMeta();
+    updateMatchCount();
+    scheduleRender();
+  });
+  ["keyup", "click"].forEach(function(ev){
+    edInput.addEventListener(ev, updateEdMeta);
+  });
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCode, 160);
+  });
+
+  /* ----- opening files ----- */
+  function hexDump(bytes, cap){
+    var out = [], shown = Math.min(bytes.length, cap);
+    for (var off = 0; off < shown; off += 16){
+      var hex = "", ascii = "";
+      for (var i = 0; i < 16; i++){
+        if (off + i < shown){
+          var b = bytes[off + i];
+          hex += (b < 16 ? "0" : "") + b.toString(16) + " ";
+          ascii += (b >= 32 && b < 127) ? String.fromCharCode(b) : ".";
+        } else { hex += "   "; }
+        if (i === 7) hex += " ";
+      }
+      var addr = ("00000000" + off.toString(16)).slice(-8);
+      out.push(addr + "  " + hex + " |" + ascii + "|");
+    }
+    if (bytes.length > shown)
+      out.push("… hex view truncated at " + shown.toLocaleString() +
+        " of " + bytes.length.toLocaleString() +
+        " bytes. Download / send still uses the complete original file.");
+    return out.join("\n");
+  }
+  function decodeFile(file){
+    return file.arrayBuffer().then(function(buf){
+      var bytes = new Uint8Array(buf);
+      if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE)
+        return { text: new TextDecoder("utf-16le").decode(buf), binary: false };
+      if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF)
+        return { text: new TextDecoder("utf-16be").decode(buf), binary: false };
+      // UTF-16 without a BOM: nulls on every other byte.
+      var sample = Math.min(bytes.length, 4000), oddNulls = 0, evenNulls = 0, ctrl = 0;
+      for (var i = 0; i < sample; i++){
+        var b = bytes[i];
+        if (b === 0){ if (i % 2) oddNulls++; else evenNulls++; }
+        else if (b < 9 || (b > 13 && b < 32)) ctrl++;
+      }
+      if (sample > 100 && oddNulls > sample / 4 && evenNulls < sample / 20)
+        return { text: new TextDecoder("utf-16le").decode(buf), binary: false };
+      if (oddNulls + evenNulls > 0 || ctrl > sample * 0.05)
+        return { text: hexDump(bytes, 131072), binary: true };
+      return { text: new TextDecoder("utf-8").decode(buf), binary: false };
+    });
+  }
+  function openEditorFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return Promise.resolve(0);
+    var opened = 0, skipped = [];
+    var chain = Promise.resolve();
+    files.forEach(function(file){
+      chain = chain.then(function(){
+        if (file.size > ED_MAX_BYTES){
+          skipped.push(file.name + " (over 12 MB)");
+          return null;
+        }
+        return decodeFile(file).then(function(decoded){
+          addTab(file.name, decoded.text,
+            { binary: decoded.binary, blob: file, forceNew: files.length > 1 });
+          opened++;
+        }).catch(function(){ skipped.push(file.name); });
+      });
+    });
+    return chain.then(function(){
+      if (skipped.length)
+        setEdStatus("Opened " + opened + " file(s). Skipped: " + skipped.join(", ") +
+          " — too big for the editor, or unreadable.", "warn");
+      else if (opened > 1)
+        setEdStatus("Opened " + opened + " files — tap a tab above to switch between them.", "good");
+      return opened;
+    });
+  }
+  $("edOpenBtn").addEventListener("click", function(){ $("edFileInput").click(); });
+  $("edEmptyOpen").addEventListener("click", function(){ $("edFileInput").click(); });
+  $("edFileInput").addEventListener("change", function(ev){
+    openEditorFiles(ev.target.files);
+    ev.target.value = "";
+  });
+  var untitledCount = 0;
+  $("edNewBtn").addEventListener("click", function(){
+    untitledCount++;
+    addTab("untitled" + (untitledCount > 1 ? "-" + untitledCount : "") + ".meta",
+      '<?xml version="1.0" encoding="UTF-8"?>\n<root>\n  \n</root>\n',
+      { forceNew: true });
+    edInput.focus();
+    edInput.setSelectionRange(45, 45);
+  });
+  var SAMPLE_META = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    "<!-- Sample file — replace with your own .meta to edit the real thing -->",
+    "<CVehicleModelInfo__InitDataList>",
+    "  <residentTxd>vehshare</residentTxd>",
+    "  <residentAnims />",
+    "  <InitDatas>",
+    "    <Item>",
+    "      <modelName>apexpatrol</modelName>",
+    "      <txdName>apexpatrol</txdName>",
+    "      <handlingId>APEXPATROL</handlingId>",
+    "      <gameName>APEXPTRL</gameName>",
+    "      <vehicleMakeName>APEX</vehicleMakeName>",
+    "      <audioNameHash>POLICE</audioNameHash>",
+    "      <layout>LAYOUT_STANDARD</layout>",
+    "      <type>VEHICLE_TYPE_CAR</type>",
+    "      <wheelScale value=\"0.270000\" />",
+    "      <wheelScaleRear value=\"0.270000\" />",
+    "      <dirtLevelMin value=\"0.000000\" />",
+    "      <dirtLevelMax value=\"0.450000\" />",
+    "      <lodDistances content=\"float_array\">",
+    "        15.000000 30.000000 60.000000 120.000000 500.000000 500.000000",
+    "      </lodDistances>",
+    "      <flags>FLAG_LAW_ENFORCEMENT FLAG_EMERGENCY_SERVICE</flags>",
+    "    </Item>",
+    "  </InitDatas>",
+    "</CVehicleModelInfo__InitDataList>",
+    ""
+  ].join("\n");
+  function loadSample(){ addTab("sample-vehicles.meta", SAMPLE_META, { forceNew: true }); }
+  $("edSampleBtn").addEventListener("click", loadSample);
+  $("edEmptySample").addEventListener("click", loadSample);
+
+  /* ----- format & validate ----- */
+  function xmlError(text){
+    var doc = new DOMParser().parseFromString(text, "text/xml");
+    var err = doc.querySelector("parsererror");
+    if (!err) return null;
+    var msg = (err.textContent || "XML parse error").replace(/\s+/g, " ").trim();
+    var lineMatch = msg.match(/line[:\s]+(\d+)/i);
+    return { message: msg.slice(0, 240),
+             line: lineMatch ? +lineMatch[1] : null };
+  }
+  function formatXml(text){
+    var tokens = text.match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/[^>]+>|<[^>]+\/>|<[^>]+>|[^<]+/g) || [];
+    var out = [], indent = 0;
+    function pad(){ return new Array(indent + 1).join("  "); }
+    for (var i = 0; i < tokens.length; i++){
+      var tok = tokens[i];
+      if (/^<\?/.test(tok) || /^<!--/.test(tok) || /^<!\[CDATA\[/.test(tok) || /^<!/.test(tok)){
+        out.push(pad() + tok.trim());
+      } else if (/^<\//.test(tok)){
+        indent = Math.max(0, indent - 1);
+        out.push(pad() + tok.trim());
+      } else if (/\/>$/.test(tok)){
+        out.push(pad() + tok.trim());
+      } else if (/^</.test(tok)){
+        var nextText = tokens[i + 1], nextTag = tokens[i + 2];
+        if (nextText && !/^</.test(nextText) && nextText.trim() &&
+            nextTag && /^<\//.test(nextTag)){
+          out.push(pad() + tok.trim() + nextText.trim() + nextTag.trim());
+          i += 2;
+        } else {
+          out.push(pad() + tok.trim());
+          indent++;
+        }
+      } else if (tok.trim()){
+        out.push(pad() + tok.trim());
+      }
+    }
+    return out.join("\n") + "\n";
+  }
+  function formatIni(text){
+    var out = [];
+    text.split(/\r?\n/).forEach(function(line){
+      var trimmed = line.trim();
+      if (/^\[.*\]$/.test(trimmed)){
+        if (out.length && out[out.length - 1] !== "") out.push("");
+        out.push(trimmed);
+      } else {
+        var m = trimmed.match(/^([^=;#\[][^=]*?)\s*=\s*(.*)$/);
+        out.push(m ? m[1].trim() + " = " + m[2] : line.replace(/\s+$/, ""));
+      }
+    });
+    return out.join("\n").replace(/\n{3,}/g, "\n\n");
+  }
+  function replaceEditorText(newText){
+    var tab = edTab();
+    if (!tab) return;
+    edInput.focus();
+    edInput.setSelectionRange(0, edInput.value.length);
+    var ok = false;
+    try { ok = document.execCommand("insertText", false, newText); } catch (e) { ok = false; }
+    if (!ok) edInput.value = newText;
+    tab.text = edInput.value;
+    tab.dirty = true;
+    renderEdTabs();
+    renderCode();
+    updateEdMeta();
+    updateMatchCount();
+  }
+  function jumpToLine(lineNo){
+    var lines = edInput.value.split("\n");
+    var idx = Math.max(0, Math.min(lineNo - 1, lines.length - 1));
+    var pos = 0;
+    for (var i = 0; i < idx; i++) pos += lines[i].length + 1;
+    edInput.focus();
+    edInput.setSelectionRange(pos, pos + lines[idx].length);
+    edCode.scrollTop = Math.max(0, idx * lineHeightPx() - 90);
+    edCode.scrollLeft = 0;
+    updateEdMeta();
+  }
+  function validateCurrent(silent){
+    var tab = edTab();
+    if (!tab){ if (!silent) setEdStatus("Open a file first, then validate it.", "warn"); return false; }
+    if (tab.binary){
+      if (!silent) setEdStatus("Binary file — XML/INI validation doesn’t apply to the hex view.", "warn");
+      return false;
+    }
+    var mode = modeOf(tab), text = edInput.value;
+    if (mode === "xml"){
+      var err = xmlError(text);
+      if (err){
+        setEdStatus("✕ XML error" + (err.line ? " on line " + err.line : "") +
+          ": " + err.message, "bad");
+        if (err.line) jumpToLine(err.line);
+        return false;
+      }
+      if (!silent) setEdStatus("✓ Valid XML — tags are balanced and the file parses cleanly. GTA should read this structure.", "good");
+      return true;
+    }
+    if (mode === "ini"){
+      var problems = [], seen = {}, section = "(top)";
+      text.split(/\r?\n/).forEach(function(line, i){
+        var t = line.trim();
+        if (!t || /^[;#]/.test(t)) return;
+        var sec = t.match(/^\[(.+)\]$/);
+        if (sec){ section = sec[1].trim(); return; }
+        if (/^\[/.test(t)){ problems.push("line " + (i + 1) + ": section header missing closing ]"); return; }
+        var kv = t.match(/^([^=]+)=(.*)$/);
+        if (!kv){ problems.push("line " + (i + 1) + ": no “=” — not a key/value line"); return; }
+        var key = section + "/" + kv[1].trim().toLowerCase();
+        if (seen[key]) problems.push("line " + (i + 1) + ": duplicate key “" + kv[1].trim() + "” in [" + section + "] (later value usually wins)");
+        seen[key] = true;
+      });
+      if (problems.length){
+        setEdStatus("⚠ INI check found " + problems.length + " issue(s): " +
+          problems.slice(0, 3).join(" • ") +
+          (problems.length > 3 ? " • …" : ""), "warn");
+        var firstLine = problems[0].match(/line (\d+)/);
+        if (firstLine) jumpToLine(+firstLine[1]);
+        return false;
+      }
+      if (!silent) setEdStatus("✓ INI looks clean — every line is a section, comment, or key = value, with no duplicate keys.", "good");
+      return true;
+    }
+    if (!silent) setEdStatus("✓ Plain text — " + text.split("\n").length.toLocaleString() +
+      " lines, nothing structural to validate.", "good");
+    return true;
+  }
+  $("edValidateBtn").addEventListener("click", function(){ validateCurrent(false); });
+  $("edFormatBtn").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab){ setEdStatus("Open a file first, then format it.", "warn"); return; }
+    if (tab.binary){ setEdStatus("Binary file — nothing to format in the hex view.", "warn"); return; }
+    var mode = modeOf(tab);
+    if (mode === "xml"){
+      if (!validateCurrent(true)){
+        setEdStatus("Not formatted — fix the XML error first so formatting can’t mangle the file. " +
+          $("edStatus").textContent, "bad");
+        return;
+      }
+      replaceEditorText(formatXml(edInput.value));
+      setEdStatus("✓ Formatted — indented by nesting level. Undo brings the original layout back.", "good");
+    } else if (mode === "ini"){
+      replaceEditorText(formatIni(edInput.value));
+      setEdStatus("✓ Formatted — key = value spacing tidied, blank line before each section.", "good");
+    } else {
+      setEdStatus("Formatting applies to XML/.meta and INI files — this is plain text.", "warn");
+    }
+  });
+  $("edHeaderBtn").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab || tab.binary){ setEdStatus("Open a text file first.", "warn"); return; }
+    var now = new Date();
+    var date = now.getFullYear() + "-" +
+      ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
+      ("0" + now.getDate()).slice(-2);
+    var mode = modeOf(tab);
+    var header = mode === "xml"
+      ? "<!-- Modified by Pherem Sicario — " + date + " -->\n"
+      : mode === "ini"
+        ? "; Modified by Pherem Sicario — " + date + "\n"
+        : "# Modified by Pherem Sicario — " + date + "\n";
+    var text = edInput.value;
+    var insertAt = 0;
+    if (mode === "xml"){
+      var decl = text.match(/^\s*<\?xml[\s\S]*?\?>\s*\n?/);
+      if (decl) insertAt = decl[0].length;
+    }
+    edInput.focus();
+    edInput.setSelectionRange(insertAt, insertAt);
+    var ok = false;
+    try { ok = document.execCommand("insertText", false, header); } catch (e) { ok = false; }
+    if (!ok) edInput.value = text.slice(0, insertAt) + header + text.slice(insertAt);
+    tab.text = edInput.value; tab.dirty = true;
+    renderEdTabs(); renderCode(); updateEdMeta();
+    setEdStatus("Header inserted at the top — Modified by Pherem Sicario, " + date + ".", "good");
+  });
+  $("edUndoBtn").addEventListener("click", function(){
+    edInput.focus(); document.execCommand("undo");
+  });
+  $("edRedoBtn").addEventListener("click", function(){
+    edInput.focus(); document.execCommand("redo");
+  });
+  $("edWrapBtn").addEventListener("click", function(){
+    edWrap = !edWrap;
+    edShell.classList.toggle("wrap", edWrap);
+    this.setAttribute("aria-pressed", String(edWrap));
+    renderCode();
+  });
+  function setEdFont(px){
+    edFont = Math.max(11, Math.min(19, px));
+    edShell.style.setProperty("--ed-font", edFont + "px");
+    edShell.style.setProperty("--ed-lh", lineHeightPx() + "px");
+    renderCode();
+  }
+  $("edFontDown").addEventListener("click", function(){ setEdFont(edFont - 1); });
+  $("edFontUp").addEventListener("click", function(){ setEdFont(edFont + 1); });
+  $("edFileName").addEventListener("change", function(){
+    var tab = edTab();
+    if (!tab) return;
+    var name = this.value.trim().replace(/[\\/:*?"<>|]/g, "-") || tab.name;
+    tab.name = name;
+    this.value = name;
+    renderEdTabs();
+    activateTab(edActive);
+  });
+
+  /* ----- search & replace ----- */
+  function findMatches(){
+    var q = $("edFind").value;
+    if (!q || !edTab()) return [];
+    var hay = edCase ? edInput.value : edInput.value.toLowerCase();
+    var needle = edCase ? q : q.toLowerCase();
+    var out = [], i = hay.indexOf(needle);
+    while (i !== -1){
+      out.push(i);
+      i = hay.indexOf(needle, i + Math.max(1, needle.length));
+    }
+    return out;
+  }
+  function updateMatchCount(){
+    var q = $("edFind").value;
+    if (!q || !edTab()){ $("edMatchCount").textContent = ""; return; }
+    var n = findMatches().length;
+    $("edMatchCount").textContent = n ? n + " match" + (n === 1 ? "" : "es") : "no matches";
+  }
+  function selectMatch(pos, len){
+    edInput.focus();
+    edInput.setSelectionRange(pos, pos + len);
+    var before = edInput.value.slice(0, pos);
+    var line = before.split("\n").length - 1;
+    var col = pos - (before.lastIndexOf("\n") + 1);
+    edCode.scrollTop = Math.max(0, line * lineHeightPx() - 110);
+    if (!edWrap)
+      edCode.scrollLeft = Math.max(0, col * charWidth() - 60);
+    updateEdMeta();
+  }
+  function stepMatch(dir){
+    var matches = findMatches();
+    if (!matches.length){
+      setEdStatus($("edFind").value ? "No matches for “" + $("edFind").value + "”." :
+        "Type something to find first.", "warn");
+      return;
+    }
+    var caret = dir > 0 ? (edInput.selectionEnd || 0) : (edInput.selectionStart || 0);
+    var target = null;
+    if (dir > 0){
+      target = matches.filter(function(p){ return p >= caret; })[0];
+      if (target == null) target = matches[0];
+    } else {
+      var before = matches.filter(function(p){ return p < caret; });
+      target = before.length ? before[before.length - 1] : matches[matches.length - 1];
+    }
+    selectMatch(target, $("edFind").value.length);
+    setEdStatus("Match " + (matches.indexOf(target) + 1) + " of " + matches.length + ".", "");
+  }
+  $("edFind").addEventListener("input", updateMatchCount);
+  $("edFind").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){ ev.preventDefault(); stepMatch(ev.shiftKey ? -1 : 1); }
+  });
+  $("edFindNext").addEventListener("click", function(){ stepMatch(1); });
+  $("edFindPrev").addEventListener("click", function(){ stepMatch(-1); });
+  $("edCaseBtn").addEventListener("click", function(){
+    edCase = !edCase;
+    this.setAttribute("aria-pressed", String(edCase));
+    updateMatchCount();
+  });
+  $("edReplaceOne").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab || tab.binary){ setEdStatus("Open a text file first.", "warn"); return; }
+    var q = $("edFind").value;
+    if (!q){ setEdStatus("Type something to find first.", "warn"); return; }
+    var sel = edInput.value.slice(edInput.selectionStart, edInput.selectionEnd);
+    var matchesSel = edCase ? sel === q : sel.toLowerCase() === q.toLowerCase();
+    if (!matchesSel){ stepMatch(1); return; }
+    edInput.focus();
+    var ok = false;
+    try { ok = document.execCommand("insertText", false, $("edReplace").value); }
+    catch (e) { ok = false; }
+    if (!ok){
+      var s = edInput.selectionStart, e2 = edInput.selectionEnd;
+      edInput.value = edInput.value.slice(0, s) + $("edReplace").value +
+        edInput.value.slice(e2);
+    }
+    tab.text = edInput.value; tab.dirty = true;
+    renderEdTabs(); renderCode(); updateEdMeta(); updateMatchCount();
+    stepMatch(1);
+  });
+  $("edReplaceAll").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab || tab.binary){ setEdStatus("Open a text file first.", "warn"); return; }
+    var q = $("edFind").value;
+    if (!q){ setEdStatus("Type something to find first.", "warn"); return; }
+    var matches = findMatches();
+    if (!matches.length){ setEdStatus("No matches for “" + q + "” — nothing replaced.", "warn"); return; }
+    var replacement = $("edReplace").value;
+    var text = edInput.value, out = "", last = 0;
+    matches.forEach(function(pos){
+      out += text.slice(last, pos) + replacement;
+      last = pos + q.length;
+    });
+    out += text.slice(last);
+    replaceEditorText(out);
+    setEdStatus("✓ Replaced " + matches.length + " occurrence(s) of “" + q + "”.", "good");
+  });
+
+  /* ----- editor keyboard helpers ----- */
+  edInput.addEventListener("keydown", function(ev){
+    var tab = edTab();
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s"){
+      ev.preventDefault(); downloadCurrent(); return;
+    }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "f"){
+      ev.preventDefault(); $("edFind").focus(); $("edFind").select(); return;
+    }
+    if (!tab || tab.binary) return;
+    if (ev.key === "Tab"){
+      ev.preventDefault();
+      document.execCommand("insertText", false, "  ");
+    } else if (ev.key === "Enter"){
+      var pos = edInput.selectionStart;
+      var lineStart = edInput.value.lastIndexOf("\n", pos - 1) + 1;
+      var indent = (edInput.value.slice(lineStart, pos).match(/^[ \t]*/) || [""])[0];
+      if (indent){
+        ev.preventDefault();
+        document.execCommand("insertText", false, "\n" + indent);
+      }
+    }
+  });
+
+  /* ----- download / copy / send ----- */
+  function currentBlob(){
+    var tab = edTab();
+    if (!tab) return null;
+    if (tab.binary && tab.blob) return tab.blob;
+    return new Blob([edInput.value], { type: "text/plain;charset=utf-8" });
+  }
+  function downloadCurrent(){
+    var tab = edTab();
+    if (!tab){ setEdStatus("Open a file first, then download it.", "warn"); return; }
+    var blob = currentBlob();
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = tab.name || "apex-file.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    tab.dirty = false;
+    renderEdTabs(); updateEdMeta();
+    setEdStatus("✓ Downloaded " + tab.name + " — put it back where the original came from (keep a backup of the original).", "good");
+  }
+  $("edDownloadBtn").addEventListener("click", downloadCurrent);
+  $("edCopyBtn").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab) return;
+    if (tab.binary){
+      $("edToast").textContent = "Binary file — the hex view isn’t the file. Use Download or Send to Discord to keep the original bytes.";
+      return;
+    }
+    copyText(edInput.value, $("edToast"),
+      "Copied all of " + tab.name + " — paste it wherever you need it.");
+  });
+  $("edSendBtn").addEventListener("click", function(){
+    var tab = edTab();
+    if (!tab) return;
+    sendToDiscord({
+      btn: $("edSendBtn"), toast: $("edToast"), box: $("edWebhookBox"),
+      message: "**APEX HQ — file from the Meta / XML Editor:** `" + tab.name + "`",
+      filename: tab.name || "apex-file.txt",
+      blob: currentBlob(),
+      copyFallback: tab.binary ? null : edInput.value,
+      copyMsg: "No webhook set, so the file’s text was copied instead — paste it in Discord, or add a webhook below to upload the file automatically."
+    });
+  });
+  activateTab(-1);
+  // Phones read wrapped lines far easier than sideways-scrolling code.
+  if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches){
+    edWrap = true;
+    edShell.classList.add("wrap");
+    $("edWrapBtn").setAttribute("aria-pressed", "true");
+    renderCode();
+  }
+
+  /* ================================================================
+     4) DRAG & DROP EVERYWHERE
+     Drop a GTA V folder -> install scan. Drop .log -> log check.
+     Drop .meta/.xml/.ini/.txt -> editor (a .txt dropped on the
+     scanner is read as a file list). Also works with pasted files.
+     ================================================================ */
+  var pendingDrop = null;
+  function startFolderScan(raw, pickedName, setup){
+    var norm = normalizeScan(raw, pickedName, "drop");
+    $("scanStatus").textContent = "Scanning dropped folder " + pickedName +
+      " — " + norm.files.length.toLocaleString() + " files…";
+    finishScan(norm.files, { setup: setup, source: "scan",
+      pickedName: pickedName, excluded: norm.excluded });
+    $("conflict-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function runPendingDrop(){
+    if (!pendingDrop) return;
+    var setup = getSetup();
+    if (!setupComplete(setup)) return;
+    var pending = pendingDrop;
+    pendingDrop = null;
+    startFolderScan(pending.raw, pending.pickedName, setup);
+  }
+  function checkDroppedLogs(files){
+    var list = files.slice(0, 6);
+    $("scanStatus").textContent = "Reading dropped log file(s) on your device…";
+    Promise.all(list.map(function(file){
+      return readLogFile(file, file.name);
+    })).then(function(summaries){
+      renderLogger(summaries, "");
+      $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
+      $("conflictReportRow").hidden = false;
+      if (lastConflict){
+        lastConflict.logSummaries = summaries;
+      } else {
+        lastConflict = { findings: [], count: 0, setup: getSetup(),
+                         scopeLabel: "log only", logSummaries: summaries };
+      }
+    });
+  }
+  function collectEntry(entry, raw, state){
+    return new Promise(function(resolve){
+      if (!entry){ resolve(); return; }
+      if (entry.isFile){
+        entry.file(function(file){
+          raw.push({ path: entry.fullPath.replace(/^\//, ""),
+                     ref: file, size: file.size, lastModified: file.lastModified });
+          resolve();
+        }, function(){ resolve(); });
+      } else if (entry.isDirectory){
+        state.hasDir = true;
+        if (!state.pickedName) state.pickedName = entry.name;
+        var reader = entry.createReader();
+        var readBatch = function(){
+          reader.readEntries(function(entries){
+            if (!entries.length){ resolve(); return; }
+            Promise.all(Array.prototype.map.call(entries, function(child){
+              return collectEntry(child, raw, state);
+            })).then(readBatch, readBatch);
+          }, function(){ resolve(); });
+        };
+        readBatch();
+      } else { resolve(); }
+    });
+  }
+  function collectDrop(dt){
+    var raw = [], state = { hasDir: false, pickedName: "" };
+    var items = dt && dt.items ? Array.prototype.slice.call(dt.items) : [];
+    var entries = items
+      .filter(function(item){ return item.kind === "file"; })
+      .map(function(item){
+        return item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+      })
+      .filter(Boolean);
+    if (entries.length){
+      return Promise.all(entries.map(function(entry){
+        return collectEntry(entry, raw, state);
+      })).then(function(){
+        return { raw: raw, hasDir: state.hasDir, pickedName: state.pickedName };
+      });
+    }
+    var files = dt && dt.files ? Array.prototype.slice.call(dt.files) : [];
+    files.forEach(function(file){
+      raw.push({ path: file.webkitRelativePath || file.name, ref: file,
+                 size: file.size, lastModified: file.lastModified });
+      if (file.webkitRelativePath) state.hasDir = true;
+    });
+    if (state.hasDir && raw.length)
+      state.pickedName = raw[0].path.split("/")[0];
+    return Promise.resolve({ raw: raw, hasDir: state.hasDir,
+                             pickedName: state.pickedName });
+  }
+  function routeDrop(collected, zone){
+    var raw = collected.raw;
+    if (!raw.length) return;
+    var installExt = { dll: 1, asi: 1, rpf: 1, exe: 1 };
+    var looksInstall = collected.hasDir || raw.length > 25 ||
+      raw.some(function(r){ return installExt[extOf(r.path)]; });
+    if (looksInstall && zone !== "file-editor"){
+      var pickedName = collected.pickedName ||
+        (raw[0].path.indexOf("/") > -1 ? raw[0].path.split("/")[0] : "dropped files");
+      var setup = getSetup();
+      if (setupComplete(setup)){
+        startFolderScan(raw, pickedName, setup);
+      } else {
+        pendingDrop = { raw: raw, pickedName: pickedName };
+        $("scanStatus").textContent = "Folder dropped (" + pickedName + ", " +
+          raw.length.toLocaleString() + " files). Pick your Step 1 answers above " +
+          "and the scan starts automatically.";
+        $("conflict-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+        var first = document.querySelector('input[name="setupPlatform"]');
+        if (first) setTimeout(function(){ first.focus(); }, 450);
+      }
+      return;
+    }
+    var logs = [], editorFiles = [], listFile = null;
+    raw.forEach(function(r){
+      if (!r.ref) return;
+      var ext = extOf(r.path);
+      if (zone === "file-editor"){ editorFiles.push(r.ref); }
+      else if (ext === "log"){ logs.push(r.ref); }
+      else if (ext === "txt" && zone === "conflict-checker" && !listFile){
+        listFile = r.ref;
+      } else if (ext === "txt" && zone === "log-checker"){ logs.push(r.ref); }
+      else { editorFiles.push(r.ref); }
+    });
+    if (listFile){
+      listFile.text().then(function(t){
+        $("conflictInput").value = t;
+        var details = document.querySelector(".paste-fallback");
+        if (details) details.open = true;
+        analyzePasted();
+        $("conflict-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (logs.length) checkDroppedLogs(logs);
+    if (editorFiles.length){
+      openEditorFiles(editorFiles).then(function(){
+        if (logs.length)
+          setEdStatus("Opened dropped file(s) here — your log check is in the scanner above.", "good");
+      });
+      $("file-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (logs.length && !listFile){
+      $("conflict-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function(){
+        $("loggerResults").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 500);
+    }
+  }
+  var dragDepth = 0;
+  function dragHasFiles(ev){
+    var types = ev.dataTransfer && ev.dataTransfer.types;
+    return types && Array.prototype.indexOf.call(types, "Files") > -1;
+  }
+  function clearDropHighlight(){
+    document.querySelectorAll("section.drop-active").forEach(function(s){
+      s.classList.remove("drop-active");
+    });
+  }
+  document.addEventListener("dragenter", function(ev){
+    if (!dragHasFiles(ev)) return;
+    ev.preventDefault();
+    dragDepth++;
+    $("dropOverlay").classList.add("show");
+  });
+  document.addEventListener("dragover", function(ev){
+    if (!dragHasFiles(ev)) return;
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = "copy";
+    clearDropHighlight();
+    var section = ev.target && ev.target.closest
+      ? ev.target.closest("section") : null;
+    if (section) section.classList.add("drop-active");
+  });
+  document.addEventListener("dragleave", function(ev){
+    if (!dragHasFiles(ev)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth){
+      $("dropOverlay").classList.remove("show");
+      clearDropHighlight();
+    }
+  });
+  document.addEventListener("drop", function(ev){
+    if (!dragHasFiles(ev)) return;
+    ev.preventDefault();
+    dragDepth = 0;
+    $("dropOverlay").classList.remove("show");
+    clearDropHighlight();
+    var section = ev.target && ev.target.closest
+      ? ev.target.closest("section") : null;
+    var zone = section ? section.id : "";
+    collectDrop(ev.dataTransfer).then(function(collected){
+      routeDrop(collected, zone);
+    });
+  });
+  document.addEventListener("paste", function(ev){
+    var files = ev.clipboardData && ev.clipboardData.files;
+    if (!files || !files.length) return;
+    var tag = ev.target && ev.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    ev.preventDefault();
+    collectDrop(ev.clipboardData).then(function(collected){
+      routeDrop(collected, "");
+    });
+  });
 })();
 </script>
 </body>
