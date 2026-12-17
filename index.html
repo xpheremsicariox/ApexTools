@@ -425,6 +425,35 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
 .map-row .map-arrow{color:var(--red);font-weight:700}
 @media(max-width:560px){.map-row{grid-template-columns:1fr}.map-row .map-arrow{transform:rotate(90deg);justify-self:start}}
 pre.preview.oiv-preview{max-height:420px;overflow:auto}
+/* OIV Checker results: errors first, overall verdict pinned on top */
+.pkg-summary{position:sticky;top:8px;z-index:30;box-shadow:var(--shadow)}
+.pkg-summary .sum-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pkg-summary h3{margin:0;font-size:22px}
+.pkg-summary .sum-counts{font-weight:700;color:var(--ink)}
+.pkg-summary .sum-note{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.mustfix-list{max-height:32vh;overflow-y:auto;margin-top:10px;display:grid;gap:6px;padding-right:2px}
+.mustfix-item{display:block;width:100%;text-align:left;min-height:44px;padding:9px 12px;
+  border-radius:10px;border:1px solid var(--miss);background:var(--panel);color:var(--ink);
+  font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.mustfix-item strong{color:var(--miss)}
+.mustfix-item:active{transform:scale(.99)}
+.pkg-card{scroll-margin-top:46vh}
+.pkg-card .finding{scroll-margin-top:48vh}
+.finding.flash{outline:3px solid var(--red);outline-offset:2px}
+details.pkg-card>summary{cursor:pointer;min-height:44px}
+details.pkg-card>summary .ls-top{display:inline-flex;vertical-align:middle}
+.pkg-details{border:1px solid var(--line);border-radius:12px;padding:6px 14px 14px;margin-top:14px;background:var(--panel)}
+.pkg-details>summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
+.pkg-details .step-title{margin-top:14px}
+.pkg-summary{padding:12px 14px}
+.pkg-summary h3{font-size:20px}
+.pkg-summary .mustfix-list{max-height:24vh}
+.pkg-summary .mustfix-item{padding:7px 10px;font-size:13.5px}
+.pkg-summary .actions .btn{flex:1 1 40%;padding:9px 10px;font-size:14.5px;min-height:44px}
+details.pkg-card>summary h3{font-size:18px}
+details.pkg-card>summary .pkg-meta{font-size:13px}
+@media(max-width:560px){.pkg-summary .sum-note{font-size:13px}
+.pkg-card{scroll-margin-top:64vh}.pkg-card .finding{scroll-margin-top:66vh}}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -2526,9 +2555,9 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     return file.arrayBuffer().then(function(buf){
       var bytes = new Uint8Array(buf);
       if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE)
-        return { text: new TextDecoder("utf-16le").decode(buf), binary: false };
+        return { text: decodeTextBytes(bytes), binary: false };
       if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF)
-        return { text: new TextDecoder("utf-16be").decode(buf), binary: false };
+        return { text: decodeTextBytes(bytes), binary: false };
       // UTF-16 without a BOM: nulls on every other byte.
       var sample = Math.min(bytes.length, 4000), oddNulls = 0, evenNulls = 0, ctrl = 0;
       for (var i = 0; i < sample; i++){
@@ -2537,10 +2566,10 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         else if (b < 9 || (b > 13 && b < 32)) ctrl++;
       }
       if (sample > 100 && oddNulls > sample / 4 && evenNulls < sample / 20)
-        return { text: new TextDecoder("utf-16le").decode(buf), binary: false };
+        return { text: stripBom(new TextDecoder("utf-16le").decode(buf)), binary: false };
       if (oddNulls + evenNulls > 0 || ctrl > sample * 0.05)
         return { text: hexDump(bytes, 131072), binary: true };
-      return { text: new TextDecoder("utf-8").decode(buf), binary: false };
+      return { text: decodeTextBytes(bytes), binary: false };
     });
   }
   function openEditorFiles(fileList){
@@ -2623,17 +2652,54 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
   $("edEmptySample").addEventListener("click", loadSample);
 
   /* ----- format & validate ----- */
+  // A UTF-8 BOM (EF BB BF, very common in original GTA .meta files) is
+  // valid at byte 0, but once decoded to a JS string the leading
+  // \uFEFF (or its double-encoded form \u00EF\u00BB\u00BF) makes
+  // DOMParser choke and report it at the root element's line. Strip
+  // it before every XML parse / declaration-order check.
+  function stripBom(text){
+    return String(text == null ? "" : text)
+      .replace(/^(\uFEFF|\u00EF\u00BB\u00BF)+/, "");
+  }
+  function hasBom(text){
+    return /^(\uFEFF|\u00EF\u00BB\u00BF)/.test(String(text || ""));
+  }
+  function normalizeXmlForParse(text){
+    var s = stripBom(text);
+    // Stray BOM between the declaration / header comment and the root.
+    return s.replace(/((?:<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE[^>]*>)\s*)(?:\uFEFF|\u00EF\u00BB\u00BF)+/g, "$1");
+  }
+  function parseXml(text){
+    return new DOMParser().parseFromString(normalizeXmlForParse(text), "text/xml");
+  }
+  function decodeTextBytes(bytes, keepBom){
+    var bom = false, text;
+    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE){
+      bom = true; text = new TextDecoder("utf-16le").decode(bytes);
+    } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF){
+      bom = true; text = new TextDecoder("utf-16be").decode(bytes);
+    } else if (bytes.length >= 3 && bytes[0] === 0xEF &&
+               bytes[1] === 0xBB && bytes[2] === 0xBF){
+      bom = true; text = new TextDecoder("utf-8").decode(bytes.subarray(3));
+    } else {
+      text = new TextDecoder("utf-8").decode(bytes);
+    }
+    text = stripBom(text);
+    return (keepBom && bom ? "\uFEFF" : "") + text;
+  }
   function xmlError(text){
-    var doc = new DOMParser().parseFromString(text, "text/xml");
+    var doc = parseXml(text);
     var err = doc.querySelector("parsererror");
     if (!err) return null;
-    var msg = (err.textContent || "XML parse error").replace(/\s+/g, " ").trim();
+    var msg = (err.textContent || "XML parse error").replace(/\s+/g, " ")
+      .replace(/\uFEFF|\u00EF\u00BB\u00BF/g, "").trim();
     var lineMatch = msg.match(/line[:\s]+(\d+)/i);
     return { message: msg.slice(0, 240),
              line: lineMatch ? +lineMatch[1] : null };
   }
   function formatXml(text){
-    var tokens = text.match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/[^>]+>|<[^>]+\/>|<[^>]+>|[^<]+/g) || [];
+    var bom = hasBom(text) ? "\uFEFF" : "";
+    var tokens = stripBom(text).match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/[^>]+>|<[^>]+\/>|<[^>]+>|[^<]+/g) || [];
     var out = [], indent = 0;
     function pad(){ return new Array(indent + 1).join("  "); }
     for (var i = 0; i < tokens.length; i++){
@@ -2659,7 +2725,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         out.push(pad() + tok.trim());
       }
     }
-    return out.join("\n") + "\n";
+    return bom + out.join("\n") + "\n";
   }
   function formatIni(text){
     var out = [];
@@ -2788,7 +2854,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var text = edInput.value;
     var insertAt = 0;
     if (mode === "xml"){
-      var decl = text.match(/^\s*<\?xml[\s\S]*?\?>\s*\n?/);
+      var decl = text.match(/^(?:\uFEFF|\u00EF\u00BB\u00BF)?\s*<\?xml[\s\S]*?\?>\s*\n?/);
       if (decl) insertAt = decl[0].length;
     }
     edInput.focus();
@@ -3233,13 +3299,14 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   }
   function fixXmlDeclaration(text){
-    // Move <?xml ...?> to the very front (after an optional BOM),
-    // keeping any header comment that was wrongly placed before it.
-    var bom = text.charCodeAt(0) === 0xFEFF ? "\uFEFF" : "";
-    var body = bom ? text.slice(1) : text;
+    // Move <?xml ...?> to the very front (after an optional BOM, kept
+    // as a single \uFEFF), keeping any header comment that was
+    // wrongly placed before it. A double-encoded BOM is normalized.
+    var bom = hasBom(text) ? "\uFEFF" : "";
+    var body = stripBom(text);
     var m = body.match(/<\?xml[\s\S]*?\?>/);
-    if (!m) return text;
-    if (m.index === 0) return text;
+    if (!m) return bom + body;
+    if (m.index === 0) return bom + body;
     var decl = m[0];
     var rest = (body.slice(0, m.index) + body.slice(m.index + decl.length))
       .replace(/^\s+/, "");
@@ -3252,16 +3319,18 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       d.getDate() + ", " + d.getFullYear();
   }
   function insertModifiedHeader(text, ext){
-    if (/Modified by PHEREM SICARIO/i.test(text.slice(0, 600))) return text;
+    var bom = hasBom(text) ? "\uFEFF" : "";
+    var body = stripBom(text);
+    if (/Modified by PHEREM SICARIO/i.test(body.slice(0, 600)))
+      return bom + body;
     var header = modifiedByHeader();
     if (ext === "ini" || ext === "cfg" || ext === "txt")
-      return "; " + header + "\n" + text;
-    var fixed = fixXmlDeclaration(text);
-    var m = fixed.match(/^(\uFEFF?<\?xml[\s\S]*?\?>\r?\n?)/);
-    if (m) return m[1] + "<!-- " + header + " -->\n" + fixed.slice(m[1].length);
-    return "<!-- " + header + " -->\n" + fixed;
+      return bom + "; " + header + "\n" + body;
+    var fixed = fixXmlDeclaration(body);
+    var m = fixed.match(/^(<\?xml[\s\S]*?\?>\r?\n?)/);
+    if (m) return bom + m[1] + "<!-- " + header + " -->\n" + fixed.slice(m[1].length);
+    return bom + "<!-- " + header + " -->\n" + fixed;
   }
-
   /* ================================================================
      5) OIV MAKER
      ================================================================ */
@@ -3713,8 +3782,9 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
           f.size < 2 * 1024 * 1024 && checkedText < 40){
         checkedText++;
         try {
-          var text = await f.file.text();
-          var body = text.replace(/^\uFEFF/, "");
+          var text = decodeTextBytes(
+            new Uint8Array(await f.file.arrayBuffer()), true);
+          var body = stripBom(text);
           var declAt = body.indexOf("<?xml");
           if (declAt > 0)
             add("bad", f.name + ": XML declaration is not first",
@@ -3776,7 +3846,8 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     var ext = extOf(f.name);
     var textExt = { meta:1, xml:1, ini:1, cfg:1, txt:1, dat:1, ymt:1 };
     if ($("oivHeaderOpt").checked && textExt[ext] && f.size < 4 * 1024 * 1024){
-      var text = await f.file.text();
+      var text = decodeTextBytes(
+        new Uint8Array(await f.file.arrayBuffer()), true);
       if (text.indexOf("\0") === -1)
         return new TextEncoder().encode(insertModifiedHeader(text, ext));
     }
@@ -4047,21 +4118,19 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     result.assemblyEntry = assembly;
     var assemblyText;
     try {
-      assemblyText = new TextDecoder("utf-8")
-        .decode(await zipExtract(parsed, assembly));
+      assemblyText = decodeTextBytes(await zipExtract(parsed, assembly), true);
     } catch(e){
       add("bad", "assembly.xml could not be read", e.message);
       return finishPackageResult(result);
     }
     result.assemblyText = assemblyText;
-    var declAt = assemblyText.replace(/^\uFEFF/, "").indexOf("<?xml");
+    var declAt = stripBom(assemblyText).indexOf("<?xml");
     if (declAt > 0){
       add("bad", "assembly.xml: XML declaration is not first",
         "Something sits before <?xml …?> — OpenIV may reject the package. One-click fix available below.");
       result.fixable.decl.push(assembly.name);
     }
-    var doc = new DOMParser().parseFromString(
-      fixXmlDeclaration(assemblyText), "text/xml");
+    var doc = parseXml(fixXmlDeclaration(assemblyText));
     if (doc.querySelector("parsererror")){
       var aerr = xmlError(fixXmlDeclaration(assemblyText));
       add("bad", "assembly.xml is invalid XML" + (aerr && aerr.line ? " (line " + aerr.line + ")" : ""),
@@ -4211,11 +4280,15 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       var ext = extOf(entry.name);
       try {
         var bytes = await zipExtract(parsed, entry);
-        if (bytes.indexOf(0) > -1 && ext !== "ymt") continue; // binary, skip
-        var text = new TextDecoder("utf-8").decode(bytes);
+        var isUtf16 = bytes.length >= 2 &&
+          ((bytes[0] === 0xFF && bytes[1] === 0xFE) ||
+           (bytes[0] === 0xFE && bytes[1] === 0xFF));
+        if (!isUtf16 && bytes.indexOf(0) > -1 && ext !== "ymt")
+          continue; // binary, skip
+        var text = decodeTextBytes(bytes, true);
         if (text.indexOf("\0") > -1) continue;
         checked++;
-        var body = text.replace(/^\uFEFF/, "");
+        var body = stripBom(text);
         var at = body.indexOf("<?xml");
         if (at > 0){
           add("bad", entry.name + ": XML declaration is not first",
@@ -4267,27 +4340,97 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     }
     return text;
   }
+  function sortedCheckedPkgs(){
+    var order = { FAIL:0, WARN:1, PASS:2 };
+    return checkedPkgs.slice().sort(function(a, b){
+      return (order[a.verdict] - order[b.verdict]) || (a.id - b.id);
+    });
+  }
+  function batchTotals(){
+    var t = { pass:0, warn:0, fail:0, bad:0, warnCount:0 };
+    checkedPkgs.forEach(function(r){
+      if (r.verdict === "PASS") t.pass++;
+      else if (r.verdict === "WARN") t.warn++;
+      else t.fail++;
+      t.bad += r.counts.bad; t.warnCount += r.counts.warn;
+    });
+    t.verdict = t.fail ? "FAIL" : t.warn ? "WARN" : "PASS";
+    return t;
+  }
+  function batchReport(){
+    var t = batchTotals();
+    var lines = ["**APEX HQ — OIV Check (batch)**",
+      "Overall: **" + t.verdict + "** — " + t.pass + " PASS · " +
+      t.warn + " WARN · " + t.fail + " FAIL · " + t.bad +
+      " must-fix · " + t.warnCount + " to check", ""];
+    if (t.bad){
+      lines.push("**Must-fix first:**");
+      sortedCheckedPkgs().forEach(function(r){
+        r.findings.filter(function(f){ return f.sev === "bad"; })
+          .forEach(function(f){
+            lines.push("❌ `" + r.label + "` — **" + f.title + "**" +
+              (f.detail ? " — " + f.detail : ""));
+          });
+      });
+      lines.push("");
+    }
+    sortedCheckedPkgs().forEach(function(r, i){
+      if (i) lines.push("", "---", "");
+      lines.push(packageReport(r));
+    });
+    return lines.join("\n");
+  }
   function renderCheckedPkgs(){
     var wrap = $("oivCheckResults");
     if (!checkedPkgs.length){ wrap.innerHTML = ""; return; }
-    var pass = checkedPkgs.filter(function(r){ return r.verdict === "PASS"; }).length;
-    var warn = checkedPkgs.filter(function(r){ return r.verdict === "WARN"; }).length;
-    var fail = checkedPkgs.filter(function(r){ return r.verdict === "FAIL"; }).length;
-    var html = "";
-    if (checkedPkgs.length > 1)
-      html += '<div class="verdict ' + (fail ? "bad" : warn ? "warn" : "good") + '">' +
-        "<h3>Batch summary: " + checkedPkgs.length + " packages</h3><p>" +
-        pass + " PASS · " + warn + " WARN · " + fail + " FAIL</p></div>";
-    checkedPkgs.forEach(function(r){
+    var t = batchTotals();
+    var sorted = sortedCheckedPkgs();
+    // Overall verdict + every must-fix, pinned at the top. A PASS at
+    // the bottom of a long scroll must never be the takeaway.
+    var html = '<div class="verdict pkg-summary ' +
+      (t.verdict === "FAIL" ? "bad" : t.verdict === "WARN" ? "warn" : "good") + '">' +
+      '<div class="sum-top"><span class="verdict-badge ' +
+      t.verdict.toLowerCase() + '">' + t.verdict + "</span>" +
+      "<h3>" + (checkedPkgs.length > 1
+        ? "Overall — " + checkedPkgs.length + " packages checked"
+        : "Overall verdict") + "</h3></div>" +
+      '<p class="sum-counts">' + t.pass + " PASS · " + t.warn + " WARN · " +
+      t.fail + " FAIL · " + t.bad + " must-fix · " + t.warnCount + " to check</p>" +
+      '<p class="sum-note">' + (t.bad
+        ? "Fix the must-fix items below first — tap one to jump to it. Packages are sorted FAIL first, PASS last."
+        : t.warnCount
+          ? "Nothing must-fix. Check the warnings below; packages are sorted worst first."
+          : "All clear — no must-fix items and nothing to check.") + "</p>";
+    if (t.bad){
+      html += '<div class="mustfix-list" aria-label="Must-fix items">';
+      sorted.forEach(function(r){
+        r.findings.forEach(function(f, idx){
+          if (f.sev !== "bad") return;
+          html += '<button class="mustfix-item" type="button" data-jump-pkg="' +
+            r.id + '" data-jump-finding="' + idx + '"><strong>✕ ' +
+            esc(r.label) + "</strong> — " + esc(f.title) + "</button>";
+        });
+      });
+      html += "</div>";
+    }
+    html += '<div class="actions" style="margin-top:12px">' +
+      '<button class="btn btn-discord pkg-batch-send" type="button">Send batch report to Discord</button>' +
+      '<button class="btn btn-ghost pkg-batch-copy" type="button">Copy batch report</button>' +
+      "</div></div>";
+    sorted.forEach(function(r){
       var order = { bad:0, warn:1, info:2, good:3 };
       var findings = r.findings.slice().sort(function(a, b){
         return order[a.sev] - order[b.sev];
       });
-      var shownFindings = findings.slice(0, 60);
+      var urgent = findings.filter(function(f){
+        return f.sev === "bad" || f.sev === "warn";
+      });
+      var notes = findings.filter(function(f){
+        return f.sev === "info" || f.sev === "good";
+      });
       var fixable = r.fixable.decl.length || r.fixable.bakedPaths ||
         r.fixable.dupTargets || r.fixable.sourcePrefix;
-      html += '<div class="pkg-card" data-pkg="' + r.id + '">' +
-        '<div class="ls-top"><h3>' + esc(r.label) + '</h3>' +
+      var head = '<div class="ls-top"><h3>' + esc(r.label) + '</h3>' +
         '<span class="verdict-badge ' + r.verdict.toLowerCase() + '">' + r.verdict +
         " · " + r.score + "/100</span></div>" +
         '<div class="pkg-meta">' +
@@ -4296,39 +4439,67 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         r.counts.bad + " must-fix · " + r.counts.warn + " to check" +
         (r.stats.count ? " · " + r.stats.count + " files · " + fmtBytes(r.stats.totalSize) : "") +
         "</div>";
-      shownFindings.forEach(function(f){
-        html += '<div class="finding ' + f.sev + '"><span class="f-ico">' + SEV[f.sev].icon +
+      function findingHtml(f){
+        return '<div class="finding ' + f.sev + '" id="pkg-' + r.id + "-f" +
+          r.findings.indexOf(f) + '"><span class="f-ico">' + SEV[f.sev].icon +
           '</span><div><div class="f-title">' + esc(f.title) + "</div>" +
           (f.detail ? '<div class="f-detail">' + esc(f.detail) + "</div>" : "") +
           "</div></div>";
-      });
-      if (findings.length > shownFindings.length)
-        html += '<p class="hint">Showing worst ' + shownFindings.length + " of " +
-          findings.length + " findings — the Discord report includes the summary.</p>";
-      if (r.map.length){
-        html += '<h3 class="step-title" style="margin-top:20px"><span class="step-badge">Map</span> Install map (' +
-          r.map.length + ")</h3>";
-        r.map.slice(0, r.mapShown).forEach(function(m){
-          html += '<div class="map-row"><span>' + esc(m.source) +
-            '</span><span class="map-arrow">→</span><span>' + esc(m.target) + "</span></div>";
-        });
-        if (r.map.length > r.mapShown)
-          html += '<div class="actions"><button class="btn btn-ghost pkg-more-map" type="button">Show more of the install map (' +
-            r.mapShown + " of " + r.map.length + ")</button></div>";
       }
+      var body = "";
+      // Must-fix, then warnings — before any info or install map.
+      // Every must-fix renders (tap-to-jump targets must exist);
+      // warnings are capped so a huge pack can't freeze the page.
+      var shownUrgent = urgent.filter(function(f, i){
+        return f.sev === "bad" || i < 60;
+      });
+      shownUrgent.forEach(function(f){ body += findingHtml(f); });
+      if (urgent.length > shownUrgent.length)
+        body += '<p class="hint">Showing all ' + r.counts.bad +
+          " must-fix and the first warnings of " + urgent.length +
+          " must-fix/warning findings — the batch report lists every must-fix.</p>";
       if (r.textEntries.length){
-        html += '<div class="oiv-grid" style="margin-top:14px"><div class="field">' +
+        body += '<div class="oiv-grid" style="margin-top:14px"><div class="field">' +
           "<label>Open a text file from this package in the editor</label>" +
           '<select class="pkg-text-select">' + r.textEntries.slice(0, 200).map(function(name){
             return '<option value="' + esc(name) + '">' + esc(name) + "</option>";
           }).join("") + "</select></div></div>";
       }
-      html += '<div class="actions">' +
+      body += '<div class="actions">' +
         (r.textEntries.length ? '<button class="btn btn-ghost pkg-open-editor" type="button">Open in Meta/XML Editor</button>' : "") +
         (fixable ? '<button class="btn btn-red pkg-fix" type="button">Fix &amp; download corrected .oiv</button>' : "") +
         '<button class="btn btn-discord pkg-send" type="button">Send report to Discord</button>' +
         '<button class="btn btn-ghost pkg-copy" type="button">Copy Discord report</button>' +
-        "</div></div>";
+        "</div>";
+      if (notes.length){
+        body += '<details class="pkg-details"' + (r._notesOpen ? " open" : "") +
+          "><summary>Notes &amp; passes (" + notes.length + ")</summary>";
+        notes.slice(0, 60).forEach(function(f){ body += findingHtml(f); });
+        if (notes.length > 60)
+          body += '<p class="hint">Showing 60 of ' + notes.length + " notes.</p>";
+        body += "</details>";
+      }
+      if (r.map.length){
+        body += '<details class="pkg-details"' +
+          ((r._mapOpen || r.mapShown > 50) ? " open" : "") +
+          "><summary>Install map (" + r.map.length + ")</summary>";
+        r.map.slice(0, r.mapShown).forEach(function(m){
+          body += '<div class="map-row"><span>' + esc(m.source) +
+            '</span><span class="map-arrow">→</span><span>' + esc(m.target) + "</span></div>";
+        });
+        if (r.map.length > r.mapShown)
+          body += '<div class="actions"><button class="btn btn-ghost pkg-more-map" type="button">Show more of the install map (' +
+            r.mapShown + " of " + r.map.length + ")</button></div>";
+        body += "</details>";
+      }
+      if (r.verdict === "PASS"){
+        // Passing packages collapse to one line; tap to expand.
+        html += '<details class="pkg-card" data-pkg="' + r.id + '"' +
+          (r._expand ? " open" : "") + "><summary>" + head + "</summary>" +
+          body + "</details>";
+      } else {
+        html += '<div class="pkg-card" data-pkg="' + r.id + '">' + head + body + "</div>";
+      }
     });
     wrap.innerHTML = html;
   }
@@ -4372,11 +4543,12 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       renderCheckedPkgs();
       await yieldUI();
     }
-    var last = checkedPkgs[checkedPkgs.length - 1];
-    $("oivCheckStatus").textContent = "Check complete — " +
-      checkedPkgs.length + " package(s) checked" +
-      (last ? ", latest verdict " + last.verdict + " (" + last.score + "/100)" : "") +
-      ". Nothing was uploaded.";
+    var t = batchTotals();
+    $("oivCheckStatus").textContent = "Check complete — overall " + t.verdict +
+      ": " + t.pass + " PASS · " + t.warn + " WARN · " + t.fail + " FAIL · " +
+      t.bad + " must-fix. " + (t.bad
+        ? "Must-fix items are listed at the top of the results."
+        : "Nothing must-fix.") + " Nothing was uploaded.";
   }
   $("oivCheckInput").addEventListener("change", function(ev){
     checkOivFiles(ev.target.files);
@@ -4460,11 +4632,26 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
       var prefixedBlob = await zipBuild(selfTestEntries(selfTestAssembly(
         "Self-Test Content-Prefixed Sources",
         ["content\\combatbehaviour.meta", "./CONTENT\\PedAccuracy.META"])));
+      // Regression: original GTA .meta files start with a UTF-8 BOM
+      // before <?xml ...?>. BOM + declaration + Modified-by comment +
+      // root is valid and must PASS, not flag invalid XML.
+      var bomMeta = "\uFEFF" + '<?xml version="1.0" encoding="UTF-8"?>\r\n' +
+        "<!-- Modified by PHEREM SICARIO -->\n<root><Item /></root>\n";
+      var bomEntries = selfTestEntries(selfTestAssembly(
+        "Self-Test BOM Meta",
+        ["procedural.meta", "vfx.meta"]));
+      bomEntries[1] = { name: "content/procedural.meta",
+        data: new TextEncoder().encode(bomMeta) };
+      bomEntries[2] = { name: "content/vfx.meta",
+        data: new TextEncoder().encode(bomMeta) };
+      var bomBlob = await zipBuild(bomEntries);
       var before = checkedPkgs.length;
       await checkOivFiles([
         new File([bareBlob], "self-test-bare-sources.oiv",
           { type: "application/zip" }),
         new File([prefixedBlob], "self-test-content-prefixed.oiv",
+          { type: "application/zip" }),
+        new File([bomBlob], "self-test-bom-meta.oiv",
           { type: "application/zip" })
       ]);
       var tested = checkedPkgs.slice(before);
@@ -4475,12 +4662,19 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
           if (/^Orphan file/.test(f.title)) orphans++;
         });
       });
-      var ok = tested.length === 2 && !missing && !orphans &&
+      var invalidXml = 0;
+      tested.forEach(function(r){
+        r.findings.forEach(function(f){
+          if (/invalid XML/.test(f.title)) invalidXml++;
+        });
+      });
+      var ok = tested.length === 3 && !missing && !orphans && !invalidXml &&
         tested.every(function(r){ return r.verdict === "PASS"; });
       $("oivCheckStatus").textContent = ok
-        ? "✓ Self-test PASS — bare sources and content/-prefixed sources both resolved inside content/: 0 missing, 0 orphans."
+        ? "✓ Self-test PASS — bare sources, content/-prefixed sources, and BOM .meta files (BOM + declaration + comment + root) all PASS: 0 missing, 0 orphans, 0 invalid XML."
         : "✕ Self-test FAIL — " + missing + " missing, " + orphans +
-          " orphan(s) across " + tested.length + " package(s). See results below.";
+          " orphan(s), " + invalidXml + " invalid-XML flag(s) across " +
+          tested.length + " package(s). See results below.";
       $("oiv-checker").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch(e){
       $("oivCheckStatus").textContent = "Self-test failed to run: " + e.message;
@@ -4492,8 +4686,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     btn.disabled = true;
     try {
       // Fix assembly.xml: strip baked paths, drop duplicate targets.
-      var doc = new DOMParser().parseFromString(
-        fixXmlDeclaration(r.assemblyText), "text/xml");
+      var doc = parseXml(fixXmlDeclaration(r.assemblyText));
       var collected = { adds: [], deletes: [], xmlEdits: [] };
       collectAssemblyAdds(doc.querySelector("content") || doc.documentElement, [], collected);
       var seen = {};
@@ -4541,7 +4734,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
         } else {
           data = await zipExtract(r.parsed, entry);
           if (declFix[cleanPackagePath(entry.name).toLowerCase()]){
-            var text = new TextDecoder("utf-8").decode(data);
+            var text = decodeTextBytes(data, true);
             data = new TextEncoder().encode(fixXmlDeclaration(text));
           }
           entries.push({ name: entry.name, data: data });
@@ -4564,6 +4757,37 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     btn.disabled = false;
   }
   $("oivCheckResults").addEventListener("click", async function(ev){
+    var jump = ev.target.closest ? ev.target.closest("[data-jump-pkg]") : null;
+    if (jump){
+      var target = document.getElementById("pkg-" +
+        jump.getAttribute("data-jump-pkg") + "-f" +
+        jump.getAttribute("data-jump-finding"));
+      if (target){
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.add("flash");
+        setTimeout(function(){ target.classList.remove("flash"); }, 2400);
+      }
+      return;
+    }
+    if (ev.target.classList.contains("pkg-batch-copy")){
+      copyText(batchReport(), $("oivCheckToast"),
+        "Batch report copied — must-fix items first, then each package worst-first.");
+      return;
+    }
+    if (ev.target.classList.contains("pkg-batch-send")){
+      var t = batchTotals(), batchText = batchReport();
+      sendToDiscord({
+        btn: ev.target, toast: $("oivCheckToast"), box: $("oivWebhookBox"),
+        message: "**APEX HQ — OIV Check (batch):** overall **" + t.verdict +
+          "** — " + t.pass + " PASS · " + t.warn + " WARN · " + t.fail +
+          " FAIL · " + t.bad + " must-fix. Full report attached, must-fix first.",
+        filename: "apex-oiv-check-batch-report.txt",
+        blob: new Blob([batchText], { type: "text/plain;charset=utf-8" }),
+        copyFallback: batchText,
+        copyMsg: "No webhook set, so the batch report was copied instead — paste it in Discord, or add a webhook below to send automatically."
+      });
+      return;
+    }
     var card = ev.target.closest ? ev.target.closest(".pkg-card") : null;
     if (!card) return;
     var r = checkedPkgs.filter(function(x){
@@ -4587,6 +4811,7 @@ pre.preview.oiv-preview{max-height:420px;overflow:auto}
     } else if (ev.target.classList.contains("pkg-fix")){
       fixPackage(r, ev.target);
     } else if (ev.target.classList.contains("pkg-more-map")){
+      r._expand = true; r._mapOpen = true;
       r.mapShown += 100;
       renderCheckedPkgs();
     } else if (ev.target.classList.contains("pkg-open-editor")){
