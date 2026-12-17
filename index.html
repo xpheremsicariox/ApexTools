@@ -259,6 +259,9 @@ textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--lin
 textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 .hint{font-size:14px;color:var(--muted);margin:10px 0 0}
 .file-btn{cursor:pointer}
+label.btn,label.tool-btn{cursor:pointer}
+label.file-label:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .finding{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;
   padding:13px 16px;margin-top:10px;background:var(--panel);align-items:flex-start}
 .finding.bad{border-color:var(--miss);background:var(--miss-bg)}
@@ -516,10 +519,10 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
           Pick my GTA V folder &amp; scan
         </button>
-        <button class="btn btn-ghost" id="addLogBtn" type="button">Just check a log file</button>
+        <label class="btn btn-ghost file-label" tabindex="0" role="button" for="logFileInput">Just check a log file</label>
       </div>
-      <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
-      <input type="file" id="logFileInput" accept=".log,.txt,text/plain" multiple hidden>
+      <input type="file" id="folderInput" class="file-input" webkitdirectory directory multiple tabindex="-1" aria-label="Pick your GTA V folder">
+      <input type="file" id="logFileInput" class="file-input" multiple tabindex="-1" aria-label="Pick log files to check">
       <div class="drop-hint"><strong>Drag &amp; drop works here too</strong> — drop your GTA V folder to scan it, drop .log files to check them, or drop a .txt file list. On a phone, use the buttons above.</div>
       <div class="scan-status" id="scanStatus" aria-live="polite"></div>
 
@@ -532,8 +535,8 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
         <p class="hint">Paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A pasted list can’t be read for logs — use “Just check a log file” above for that.</p>
         <div class="actions">
           <button class="btn btn-red" id="analyzeConflicts" type="button">Check pasted list</button>
-          <label class="btn btn-ghost file-btn">Upload .txt list
-            <input type="file" id="conflictFile" accept=".txt,.log,.ini,text/plain" hidden>
+          <label class="btn btn-ghost file-btn file-label" tabindex="0" role="button" for="conflictFile">Upload .txt list
+            <input type="file" id="conflictFile" class="file-input" tabindex="-1" aria-label="Upload a text file list">
           </label>
           <button class="btn btn-ghost" id="sampleConflicts" type="button">Try a sample setup</button>
           <button class="btn btn-ghost" id="clearConflicts" type="button">Clear</button>
@@ -575,9 +578,9 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       <div class="ed-tabs" id="edTabs" role="tablist" aria-label="Open files"></div>
 
       <div class="ed-toolbar" role="toolbar" aria-label="Editor tools">
-        <button class="tool-btn" id="edOpenBtn" type="button">
+        <label class="tool-btn file-label" tabindex="0" role="button" for="edFileInput">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-          Open file(s)</button>
+          Open file(s)</label>
         <button class="tool-btn" id="edNewBtn" type="button">New</button>
         <button class="tool-btn" id="edSampleBtn" type="button">Load sample</button>
         <button class="tool-btn" id="edFormatBtn" type="button">Format</button>
@@ -589,8 +592,7 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
         <button class="tool-btn" id="edFontDown" type="button" aria-label="Smaller text">A−</button>
         <button class="tool-btn" id="edFontUp" type="button" aria-label="Bigger text">A+</button>
       </div>
-      <input type="file" id="edFileInput" multiple hidden
-        accept=".meta,.xml,.ymt,.dat,.ini,.cfg,.txt,.log,.json,.csv,text/plain">
+      <input type="file" id="edFileInput" class="file-input" multiple tabindex="-1" aria-label="Open files in the editor">
 
       <div class="ed-name-row">
         <label for="edFileName">File name</label>
@@ -608,9 +610,9 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
         <div class="ed-empty" id="edEmpty">
           <div>
             <div class="ee-title">Drop a file here</div>
-            <p>.meta, .xml, .ymt, .dat, .ini, .txt — drop one or many, or tap Open. Binary .ymt/.dat files open as a read-only hex view so nothing gets corrupted.</p>
+            <p>.meta, .xml, .ymt, .dat, .ini, .txt — drop one or many, or tap Open. Binary .ymt/.dat files open as a read-only hex view so nothing gets corrupted. On a phone, tap Open and browse to Downloads or Files — every file is selectable.</p>
             <div class="actions">
-              <button class="btn btn-red" id="edEmptyOpen" type="button">Open file(s)</button>
+              <label class="btn btn-red file-label" tabindex="0" role="button" for="edFileInput">Open file(s)</label>
               <button class="btn btn-ghost" id="edEmptySample" type="button">Try a sample .meta</button>
             </div>
           </div>
@@ -729,6 +731,17 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }
   }
+  /* File-picker labels: native tap/click opens the picker; Enter/Space
+     does the same for keyboard users. */
+  Array.prototype.forEach.call(document.querySelectorAll("label.file-label"),
+    function(label){
+      label.addEventListener("keydown", function(ev){
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        ev.preventDefault();
+        var input = document.getElementById(label.htmlFor);
+        if (input) input.click();
+      });
+    });
   var SEV = {
     bad:  { label:"Fix first", icon:"✕" },
     warn: { label:"Check",     icon:"!" },
@@ -1670,10 +1683,11 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
     return next();
   }
 
+  var folderPickerBlocked = false;
   $("scanFolderBtn").addEventListener("click", function(){
     var setup = requireSetup();
     if (!setup) return;
-    if (window.showDirectoryPicker){
+    if (window.showDirectoryPicker && !folderPickerBlocked){
       var btn = $("scanFolderBtn");
       btn.disabled = true;
       $("scanStatus").textContent = "Pick your GTA V folder…";
@@ -1697,8 +1711,11 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
           if (err && err.name === "AbortError"){
             $("scanStatus").textContent = "Scan cancelled — no folder was picked, nothing was scanned.";
           } else {
-            // Picker unavailable/blocked in this browser: fall back.
-            $("folderInput").click();
+            // Picker blocked in this browser. A file picker opened from
+            // here (outside the tap) gets refused, so ask for one more
+            // tap and use the classic picker directly on it.
+            folderPickerBlocked = true;
+            $("scanStatus").textContent = "That folder picker is blocked here — tap “Pick my GTA V folder & scan” once more and it will open the standard picker.";
           }
         })
         .then(function(){ btn.disabled = false; });
@@ -1725,9 +1742,6 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
   });
 
   /* ---------- manual log check ---------- */
-  $("addLogBtn").addEventListener("click", function(){
-    $("logFileInput").click();
-  });
   $("logFileInput").addEventListener("change", function(ev){
     var list = Array.prototype.slice.call(ev.target.files || []).slice(0, 6);
     ev.target.value = "";
@@ -2269,8 +2283,6 @@ section.drop-active .card{outline:3px solid var(--red);outline-offset:3px}
       return opened;
     });
   }
-  $("edOpenBtn").addEventListener("click", function(){ $("edFileInput").click(); });
-  $("edEmptyOpen").addEventListener("click", function(){ $("edFileInput").click(); });
   $("edFileInput").addEventListener("change", function(ev){
     openEditorFiles(ev.target.files);
     ev.target.value = "";
