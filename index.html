@@ -478,7 +478,6 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
     <p class="lede">Check a crash log, scan your GTA&nbsp;V folder for conflicts, edit .meta / .xml / .ini files like Notepad++ on your phone, build OpenIV .oiv packages, or check an .oiv for errors before you install or share it. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
     <nav class="quick" aria-label="Tools">
-      <a href="#log-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Log Checker</a>
       <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Install Scanner</a>
       <a href="#file-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Meta / XML Editor</a>
       <a href="#oiv-maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>OIV Maker</a>
@@ -489,35 +488,6 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 </header>
 
 <main class="wrap">
-
-  <!-- 1. LOG CHECKER -->
-  <section id="log-checker">
-    <div class="sec-head"><span class="sec-num">01</span><h2>Log Checker</h2></div>
-    <p class="sec-sub">Crashed? Start here. Drop in any GTA V log and get a plain-English verdict, what most likely went wrong, and what to try first.</p>
-    <div class="card">
-      <div class="log-card">
-        <div class="log-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M8.5 11h5M11 8.5v5"/></svg>
-        </div>
-        <div>
-          <h3>Apex Log Checker</h3>
-          <p>Upload or paste your log on phone or PC — no program to install. Health rating, ordered fix plan, worst-first findings, and a ready-to-paste Discord report.</p>
-          <div class="log-tags">
-            <span class="tag">RagePluginHook</span><span class="tag">LSPDFR</span>
-            <span class="tag">ScriptHookV</span><span class="tag">ScriptHookVDotNet</span>
-            <span class="tag">ELS</span><span class="tag">ASI / OpenIV</span>
-            <span class="tag">ReShade</span><span class="tag">FiveM</span>
-            <span class="tag">Launcher / Social Club</span><span class="tag">RAGE MP / alt:V</span>
-          </div>
-          <a class="btn btn-red" href="https://xpheremsicariox.github.io/ApexLogChecker/" target="_blank" rel="noopener">
-            Open Apex Log Checker
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <p class="note">Your log stays on your device — the check runs in your browser and nothing is uploaded. The scanner below also reads your logs automatically when it finds them in your GTA V folder.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 2. INSTALL & CONFLICT SCANNER -->
   <section id="conflict-checker">
@@ -1798,7 +1768,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     });
     if (summaries.length){
       html += '<p class="note">That’s the quick read. For the full timeline, health rating, and an ordered fix plan, run the same log through the ' +
-        '<a href="https://xpheremsicariox.github.io/ApexLogChecker/" target="_blank" rel="noopener">full Apex Log Checker</a>.</p>';
+        '<a href="#" target="_blank" rel="noopener">full Apex Log Checker</a>.</p>';
     }
     el.innerHTML = html;
   }
