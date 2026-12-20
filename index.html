@@ -251,6 +251,25 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   margin-top:11px;overflow-wrap:anywhere;white-space:pre-wrap}
 .ls-last-label{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
   color:var(--muted);margin-top:12px}
+.diag-block{margin-top:16px}.diag-block h4{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;
+  font-size:21px;letter-spacing:.04em;text-transform:uppercase}
+.first-cause{border:1.5px solid var(--miss);background:var(--miss-bg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.first-cause strong{display:block;margin-bottom:4px}.first-cause code{font-family:"JetBrains Mono",monospace;
+  font-size:12.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding:7px 0 7px 18px;overflow-wrap:anywhere}
+.timeline li::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;
+  background:var(--panel2);border:2px solid var(--muted)}
+.timeline li.bad::before{background:var(--miss);border-color:var(--miss)}
+.timeline li.warn::before{background:var(--amber);border-color:var(--amber)}
+.timeline li.good::before{background:var(--green);border-color:var(--green)}
+.timeline li.first{background:var(--miss-bg);border-radius:0 10px 10px 0}
+.tl-line{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--muted);margin-right:7px}
+.tl-kind{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:7px}
+.tl-text{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.fix-plan{margin:0;padding-left:22px}.fix-plan>li{margin:10px 0;overflow-wrap:anywhere}
+.fix-plan ul{margin:5px 0 0;padding-left:18px;color:var(--muted)}
+.fix-plan ul li{margin:3px 0}
 
 /* New tools */
 [hidden]{display:none !important}
@@ -476,8 +495,9 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
       </div>
     </div>
     <h1>Apex <span class="accent">Tools</span> Hub</h1>
-    <p class="lede">Check a crash log, scan your GTA&nbsp;V folder for conflicts, edit .meta / .xml / .ini files like Notepad++ on your phone, build OpenIV .oiv packages, or check an .oiv for errors before you install or share it. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
+    <p class="lede">Run full crash diagnostics, scan your GTA&nbsp;V folder for conflicts, edit .meta / .xml / .ini files like Notepad++ on your phone, build OpenIV .oiv packages, or check an .oiv for errors before you install or share it. Drag &amp; drop files or folders onto any tool. Runs on your device — nothing is uploaded unless you send a report to your own Discord webhook.</p>
     <nav class="quick" aria-label="Tools">
+      <a href="#full-diagnostics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Full Diagnostics</a>
       <a href="#conflict-checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.3"/></svg>Install Scanner</a>
       <a href="#file-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Meta / XML Editor</a>
       <a href="#oiv-maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>OIV Maker</a>
@@ -489,10 +509,24 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 
 <main class="wrap">
 
+  <!-- 1. FULL DIAGNOSTICS -->
+  <section id="full-diagnostics">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Full Diagnostics</h2></div>
+    <p class="sec-sub">Drop your crash log here first. Full Diagnostics reads it on your device, puts every error and warning in order, flags the first likely cause, and gives you a step-by-step fix plan for everything it finds. Works with RagePluginHook.log, ScriptHookV, ScriptHookVDotNet, ELS, ReShade, launcher and other GTA V logs — pick up to 6 at once.</p>
+    <div class="card">
+      <div class="actions">
+        <label class="btn btn-red btn-scan file-label" tabindex="0" role="button" for="logFileInput">Check log file(s) — full diagnostics</label>
+      </div>
+      <input type="file" id="logFileInput" class="file-input" multiple tabindex="-1" aria-label="Pick log files for full diagnostics">
+      <div class="drop-hint"><strong>Drag &amp; drop .log files here</strong> — or drop your whole GTA V folder on the Install Scanner below and any logs it finds are diagnosed here automatically. On a phone, use the button above.</div>
+      <div class="scan-status" id="diagStatus" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- 2. INSTALL & CONFLICT SCANNER -->
   <section id="conflict-checker">
     <div class="sec-head"><span class="sec-num">02</span><h2>Install &amp; Conflict Scanner</h2></div>
-    <p class="sec-sub">No typing out file lists. Tell it your setup, pick your GTA&nbsp;V folder on your PC, and it scans every file name and path on your device — conflicts, duplicates, missing pieces, outdated core files, and files in the wrong folder. If it finds your logs, the built-in log check reads them too.</p>
+    <p class="sec-sub">No typing out file lists. Tell it your setup, pick your GTA&nbsp;V folder on your PC, and it scans every file name and path on your device — conflicts, duplicates, missing pieces, outdated core files, and files in the wrong folder. If it finds your logs, Full Diagnostics above reads them too.</p>
     <div class="card">
 
       <h3 class="step-title"><span class="step-badge">Step 1</span> Your setup</h3>
@@ -569,11 +603,9 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
           Pick my GTA V folder &amp; scan
         </button>
-        <label class="btn btn-ghost file-label" tabindex="0" role="button" for="logFileInput">Just check a log file</label>
       </div>
       <input type="file" id="folderInput" class="file-input" webkitdirectory directory multiple tabindex="-1" aria-label="Pick your GTA V folder">
-      <input type="file" id="logFileInput" class="file-input" multiple tabindex="-1" aria-label="Pick log files to check">
-      <div class="drop-hint"><strong>Drag &amp; drop works here too</strong> — drop your GTA V folder to scan it, drop .log files to check them, or drop a .txt file list. On a phone, use the buttons above.</div>
+      <div class="drop-hint"><strong>Drag &amp; drop works here too</strong> — drop your GTA V folder to scan it, drop .log files for Full Diagnostics, or drop a .txt file list. On a phone, use the buttons above.</div>
       <div class="scan-status" id="scanStatus" aria-live="polite"></div>
 
       <details class="paste-fallback">
@@ -582,7 +614,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
           <label for="conflictInput">Your file list — one file or path per line</label>
           <textarea id="conflictInput" rows="8" spellcheck="false" placeholder="Plugins/LSPDFR/ApexCallouts.dll&#10;Plugins/LSPD First Response.dll&#10;ELS.asi&#10;dinput8.dll&#10;…one file per line"></textarea>
         </div>
-        <p class="hint">Paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A pasted list can’t be read for logs — use “Just check a log file” above for that.</p>
+        <p class="hint">Paths catch the most problems. In Windows Explorer, select files, Shift + right-click → “Copy as path”, then paste. A pasted list can’t be read for logs — use Full Diagnostics at the top for that.</p>
         <div class="actions">
           <button class="btn btn-red" id="analyzeConflicts" type="button">Check pasted list</button>
           <label class="btn btn-ghost file-btn file-label" tabindex="0" role="button" for="conflictFile">Upload .txt list
@@ -870,7 +902,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
   <div class="do-box">
     <div class="do-title">Drop to open</div>
-    <p>GTA V folder → install scan &nbsp;•&nbsp; .log → log check &nbsp;•&nbsp; .meta / .xml / .ini → editor &nbsp;•&nbsp; .oiv → OIV Checker (drop on the Maker to add files)</p>
+    <p>GTA V folder → install scan &nbsp;•&nbsp; .log → Full Diagnostics &nbsp;•&nbsp; .meta / .xml / .ini → editor &nbsp;•&nbsp; .oiv → OIV Checker (drop on the Maker to add files)</p>
   </div>
 </div>
 
@@ -1591,7 +1623,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
              modsFiles: modsFiles };
   }
 
-  /* ---------- built-in log check ---------- */
+  /* ---------- full diagnostics ---------- */
   var LOG_PRIORITY = [
     /^ragepluginhook\.log$/, /^scripthookvdotnet\.log$/, /^scripthookv\.log$/,
     /^asiloader\.log$/, /^els\.log$/, /^reshade\.log$/, /^openiv\.log$/,
@@ -1615,6 +1647,63 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     }).slice(0, 6);
   }
 
+  /* Fix steps for every issue type the checker can detect. */
+  var LOG_FIXES = {
+    "missing-dependency": ["Re-download the plugin that needs this file from its official page.",
+      "Install every file it ships — dependencies usually belong in the GTA V root or Plugins/LSPDFR, exactly where its install notes say.",
+      "Delete any older copy of the same .dll elsewhere in the GTA V folder so only one version loads.",
+      "Launch once and re-check the fresh log."],
+    "missing-file": ["Check the named path exists in the GTA V folder you actually launch.",
+      "Reinstall the mod/plugin that owns the file, keeping its folder structure intact.",
+      "If the path points at an old drive/folder, fix that path in the plugin .ini or reinstall so it points at your current install.",
+      "Launch once and re-check the fresh log."],
+    "unsupported-version": ["Check your GTA V version, then download ScriptHookV and RAGE Plugin Hook builds made for that exact version.",
+      "Replace the old core files — do not mix old and new core files together.",
+      "Update LSPDFR and any plugin that also reports a version error.",
+      "Launch once and re-check the fresh log."],
+    "packfile": ["Install/update PackfileLimitAdjuster in the GTA V root (with its .ini).",
+      "Raise the packfile limit in its .ini to cover your add-on count.",
+      "Use a gameconfig sized for your add-on count, and confirm every add-on is listed once in dlclist.xml.",
+      "Launch once and re-check the fresh log."],
+    "memory": ["Install/update HeapAdjuster and raise the heap value for your mod count.",
+      "Use a gameconfig matched to your add-on count — heap and gameconfig must agree.",
+      "Lower texture quality / remove heavy texture packs if VRAM is the limit.",
+      "Launch once and re-check the fresh log."],
+    "lspdfr-crash": ["Fix every red item in this fix plan first — missing files and old core files crash LSPDFR itself.",
+      "Move callout plugins out of Plugins/LSPDFR in groups and test on duty after each group.",
+      "When the crash stops, add that group back one plugin at a time to find the culprit, then update or remove it.",
+      "Launch once and re-check the fresh log."],
+    "plugin-crash": ["Move the named plugin out of Plugins/LSPDFR and test — if the crash stops, that plugin is the cause.",
+      "Update it to a build made for your LSPDFR version, or replace/remove it.",
+      "Reinstall its dependencies with it, then test again before adding anything else back."],
+    "unhandled-exception": ["Start at the first likely cause in the timeline above — later errors are usually fallout.",
+      "Note which plugin was loading just before it, move that plugin out, and test.",
+      "Fix any missing dependency/file items in this plan, then launch once and re-check the fresh log."],
+    "plugin-load-failed": ["Confirm the plugin .dll is in Plugins/LSPDFR (LSPDFR plugins) — not the GTA V root or Plugins folder.",
+      "Install every dependency file it ships, in the folders its install notes name.",
+      "Update it to a build for your LSPDFR version; remove old-era plugins that no longer load.",
+      "Launch once and re-check the fresh log."],
+    "access-denied": ["Add your GTA V folder to your antivirus exclusions, then launch again.",
+      "Check the named file/folder is not read-only (right-click → Properties).",
+      "Avoid running everything as admin as a permanent fix — fix the block instead.",
+      "Launch once and re-check the fresh log."],
+    "invalid-model": ["Check the model name matches an installed vehicle/ped exactly — one wrong letter breaks it.",
+      "Confirm the add-on pack is in mods/update/x64/dlcpacks and listed in dlclist.xml.",
+      "Fix or remove the plugin/meta entry pointing at the missing model.",
+      "Launch once and re-check the fresh log."],
+    "last-loaded": ["Move the last-loading plugin out and test — a log that stops mid-load points at it first.",
+      "If the crash stops, update/replace that plugin and reinstall its dependencies.",
+      "Launch once and re-check the fresh log."],
+    "generic-errors": ["Work the timeline top to bottom — fix the first error first, later ones often clear with it.",
+      "Update core files (ScriptHookV, RAGE Plugin Hook, LSPDFR) to builds for your game version.",
+      "Test with callout plugins removed in groups to isolate the cause.",
+      "Launch once and re-check the fresh log."],
+    "clean": ["Nothing to fix in this log.",
+      "If the game still crashes, launch once more to write a fresh log, then run Full Diagnostics on that new log and the other logs in your GTA V root."],
+    "no-log": ["Launch GTA V once the way you normally play so it writes RagePluginHook.log in the GTA V root.",
+      "Then pick that log in Full Diagnostics at the top of this page."]
+  };
+
   function analyzeLogText(name, text, size, lastModified){
     var lines = text.split(/\r?\n/);
     var findings = [];
@@ -1623,61 +1712,92 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     });
     var warnLines = lines.filter(function(l){ return /warning|warn\b/i.test(l); });
     function has(re){ return re.test(text); }
-    function add(sev, title, detail){ findings.push({ sev:sev, title:title, detail:detail }); }
+    function add(sev, code, title, detail){
+      findings.push({ sev:sev, code:code, title:title, detail:detail,
+                      fix: LOG_FIXES[code] || LOG_FIXES["generic-errors"] });
+    }
+
+    /* Crash timeline: every notable line, in log order. */
+    var timeline = [];
+    lines.forEach(function(raw, i){
+      var l = raw.trim();
+      if (!l) return;
+      var kind = null, sev = "info";
+      if (/unhandled exception|fatal|has crashed|plugin[^\n]*(?:crashed|terminated)|lspd first response[^\n]*(?:crashed|terminated)/i.test(l)){ kind = "Crash"; sev = "bad"; }
+      else if (/could not load file or assembly|could not find (?:file|a part of the path)|unsupported game version|unknown game version|err_fil_pack|err_mem|err_gfx|out of memory/i.test(l)){ kind = "Error"; sev = "bad"; }
+      else if (/exception|error|failed to|failed\b/i.test(l)){ kind = "Error"; sev = "bad"; }
+      else if (/warning|warn\b|access to the path.*denied|unauthorizedaccess|permission denied|invalid (?:ped|vehicle|model)|model[^\n]*not (?:found|loaded)/i.test(l)){ kind = "Warning"; sev = "warn"; }
+      else if (/loading plugin|loaded plugin/i.test(l)){ kind = "Plugin load"; sev = "info"; }
+      else if (/shutting down|game exited|exiting game|unloading plugins|clean shutdown/i.test(l)){ kind = "Shutdown"; sev = "good"; }
+      if (!kind) return;
+      var shown = l.length > 240 ? l.slice(0, 240) + "…" : l;
+      var prev = timeline[timeline.length - 1];
+      if (prev && prev.text === shown){ prev.count++; return; }
+      timeline.push({ line: i + 1, kind: kind, sev: sev, text: shown, count: 1 });
+    });
+    var timelineTotal = timeline.length;
+    if (timeline.length > 80){
+      /* Keep the head (first cause lives there) and the tail (crash end). */
+      timeline = timeline.slice(0, 40).concat(timeline.slice(-40));
+    }
+    var firstCause = null;
+    for (var ti = 0; ti < timeline.length; ti++){
+      if (timeline[ti].sev === "bad"){ firstCause = timeline[ti]; break; }
+    }
 
     var assemblies = {};
     var am;
     var asmRe = /could not load file or assembly ['"]([^'",]+)/gi;
     while ((am = asmRe.exec(text)) !== null) assemblies[am[1]] = true;
     Object.keys(assemblies).slice(0, 3).forEach(function(a){
-      add("bad", "Missing dependency: " + a,
-        "A plugin tried to load " + a + " and it isn’t there (or is the wrong version). Reinstall the plugin that needs it, including every file it ships — dependencies usually belong in the GTA V root or Plugins/LSPDFR.");
+      add("bad", "missing-dependency", "Missing dependency: " + a,
+        "A plugin tried to load " + a + " and it isn’t there (or is the wrong version).");
     });
     var missingFiles = {};
     var fm;
     var fileRe = /could not find (?:file|a part of the path) ['"]([^'"]+)/gi;
     while ((fm = fileRe.exec(text)) !== null) missingFiles[fm[1]] = true;
-    Object.keys(missingFiles).slice(0, 3).forEach(function(p){
-      add("bad", "File not found: " + p.split(/[\\/]/).pop(),
-        "The game or a plugin looked for " + p + " and it doesn’t exist. Check the install is complete and in the folder you actually launch.");
+    Object.keys(missingFiles).slice(0, 3).forEach(function(pth){
+      add("bad", "missing-file", "File not found: " + pth.split(/[\\/]/).pop(),
+        "The game or a plugin looked for " + pth + " and it doesn’t exist.");
     });
     if (has(/unsupported game version|unknown game version|game version.*not supported|version.*is not supported/i)){
-      add("bad", "Game version not supported by a core file",
-        "GTA V updated past what ScriptHookV / RAGE Plugin Hook supports, or the reverse. Grab fresh core files built for your exact game version — don’t mix old and new.");
+      add("bad", "unsupported-version", "Game version not supported by a core file",
+        "GTA V updated past what ScriptHookV / RAGE Plugin Hook supports, or the reverse.");
     }
     if (has(/err_fil_pack|packfile/i) && has(/err_|error|failed/i)){
-      add("bad", "Packfile limit hit (ERR_FIL_PACK)",
-        "Too many add-on packs for the current packfile limit. Raise PackfileLimitAdjuster and use a gameconfig sized for your add-on count.");
+      add("bad", "packfile", "Packfile limit hit (ERR_FIL_PACK)",
+        "Too many add-on packs for the current packfile limit.");
     }
     if (has(/err_mem|out of memory|err_gfx|memory.*exceeded/i)){
-      add("bad", "Out of memory / graphics memory error",
-        "Usually heap limits too low for your mod count, or texture packs too heavy for your VRAM. Check your HeapAdjuster + gameconfig values, and drop texture quality a notch.");
+      add("bad", "memory", "Out of memory / graphics memory error",
+        "Usually heap limits too low for your mod count, or texture packs too heavy for your VRAM.");
     }
     var crashedPlugin = null;
     var cm = text.match(/plugin ['"]([^'"]+)['"][^\n]*(?:crashed|terminated|has stopped)/i) ||
              text.match(/unhandled exception[^\n]*?(?:in|from) (?:plugin )?['"]?([A-Za-z0-9 _.-]+)/i);
     if (cm) crashedPlugin = cm[1].trim();
     if (has(/lspd first response[^\n]*(?:crashed|terminated)|lspdfr[^\n]*has crashed/i)){
-      add("bad", "LSPDFR itself crashed",
-        "The log shows LSPD First Response terminating. Usually a plugin it loaded, an old core file, or a missing dependency — fix any red items above first, then test with callout plugins removed one group at a time.");
+      add("bad", "lspdfr-crash", "LSPDFR itself crashed",
+        "The log shows LSPD First Response terminating — usually a plugin it loaded, an old core file, or a missing dependency.");
     } else if (crashedPlugin){
-      add("bad", "Plugin crashed: " + crashedPlugin,
-        "Test without " + crashedPlugin + " first. If the crash stops, update it or replace it — and check it’s built for your LSPDFR version.");
+      add("bad", "plugin-crash", "Plugin crashed: " + crashedPlugin,
+        crashedPlugin + " terminated in the log.");
     } else if (has(/unhandled exception/i)){
-      add("bad", "Unhandled exception in the log",
-        "Something crashed hard enough to throw an unhandled exception. The last error line below is the place to start; the full Log Checker breaks the whole timeline down.");
+      add("bad", "unhandled-exception", "Unhandled exception in the log",
+        "Something crashed hard enough to throw an unhandled exception — start at the first likely cause in the timeline.");
     }
     if (has(/failed to load plugin|could not load plugin|plugin[^\n]*failed to load/i)){
-      add("warn", "A plugin failed to load",
-        "Check that plugin is in Plugins/LSPDFR (LSPDFR plugins) with all its dependency files, and built for your LSPDFR version.");
+      add("warn", "plugin-load-failed", "A plugin failed to load",
+        "A plugin could not load — wrong folder, missing dependency, or built for another LSPDFR version.");
     }
     if (has(/access to the path.*denied|unauthorizedaccess|permission denied/i)){
-      add("warn", "Access denied writing/reading a file",
-        "Often antivirus blocking the game folder, or GTA V installed somewhere Windows protects. Add the GTA V folder to your antivirus exclusions and avoid running everything as admin as a permanent fix.");
+      add("warn", "access-denied", "Access denied writing/reading a file",
+        "Often antivirus blocking the game folder, or GTA V installed somewhere Windows protects.");
     }
     if (has(/invalid (?:ped|vehicle|model)|model[^\n]*not (?:found|loaded)/i)){
-      add("warn", "Invalid/missing model referenced",
-        "A plugin or meta entry points at a vehicle/ped model that isn’t installed. Check add-on packs are in dlclist.xml and model names match exactly.");
+      add("warn", "invalid-model", "Invalid/missing model referenced",
+        "A plugin or meta entry points at a vehicle/ped model that isn’t installed.");
     }
     var lastLoaded = null;
     lines.forEach(function(l){
@@ -1687,28 +1807,38 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     });
     var cleanShutdown = has(/shutting down|game exited|exiting game|unloading plugins|clean shutdown/i);
     if (!cleanShutdown && errorLines.length > 0 && lastLoaded && !crashedPlugin){
-      add("info", "Last plugin loading before the log ends: " + lastLoaded,
-        "The log stops without a clean shutdown. If the game crashed or froze, test without " + lastLoaded + " first.");
+      add("info", "last-loaded", "Last plugin loading before the log ends: " + lastLoaded,
+        "The log stops without a clean shutdown.");
     }
     if (!findings.length && errorLines.length === 0){
-      add("good", "No errors found in this log",
+      add("good", "clean", "No errors found in this log",
         cleanShutdown
-          ? "The log ends with a clean shutdown — whatever went wrong, it isn’t recorded here. If the game still crashes, launch once more to generate a fresh log, then scan again."
-          : "Nothing in this log looks like a crash. If the game closed unexpectedly, the cause may be outside this log (driver, antivirus, another log) — check the other logs found, or run the full Log Checker.");
+          ? "The log ends with a clean shutdown — whatever went wrong, it isn’t recorded here."
+          : "Nothing in this log looks like a crash. The cause may be outside this log (driver, antivirus, another log).");
     } else if (!findings.length){
-      add("warn", errorLines.length + " error line(s) in this log",
-        "No single known crash pattern matched. The last error line below is the best starting point; the full Log Checker gives an ordered fix plan.");
+      add("warn", "generic-errors", errorLines.length + " error line(s) in this log",
+        "No single known crash pattern matched — the timeline and fix plan below work through them in order.");
     }
+
+    /* Fix plan: red first, then warnings, then info — one entry per finding. */
+    var rank = { bad:0, warn:1, info:2, good:3 };
+    var fixPlan = findings.slice().sort(function(a, b){
+      return rank[a.sev] - rank[b.sev];
+    }).map(function(f){
+      return { sev:f.sev, code:f.code, title:f.title, steps:f.fix };
+    });
 
     var bad = findings.filter(function(f){ return f.sev === "bad"; }).length;
     var warn = findings.filter(function(f){ return f.sev === "warn"; }).length;
     var verdict = bad ? "Crash / serious errors found" :
-                  warn ? "Errors to check" : "Looks clean";
-    var sev = bad ? "bad" : warn ? "warn" : "good";
+                  (warn || errorLines.length) ? "Errors to check" : "Looks clean";
+    var sev = bad ? "bad" : (warn || errorLines.length) ? "warn" : "good";
     var lastError = errorLines.length ? errorLines[errorLines.length - 1].trim() : "";
     if (lastError.length > 300) lastError = lastError.slice(0, 300) + "…";
     return {
       name: name, verdict: verdict, sev: sev, findings: findings,
+      timeline: timeline, timelineTotal: timelineTotal,
+      firstCause: firstCause, fixPlan: fixPlan,
       lineCount: lines.length, errorCount: errorLines.length,
       warnCount: warnLines.length, lastError: lastError,
       size: size, lastModified: lastModified
@@ -1742,7 +1872,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 
   function renderLogger(summaries, noteHtml){
     var el = $("loggerResults");
-    var html = '<h3 class="logger-head">Built-in log check</h3>';
+    var html = '<h3 class="logger-head">Full Diagnostics</h3>';
     if (noteHtml) html += noteHtml;
     summaries.forEach(function(sg){
       var meta = sg.lineCount.toLocaleString() + " lines • " +
@@ -1759,17 +1889,45 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
         sg.findings.map(function(f){
           return "<li><strong>" + esc(f.title) + "</strong>" +
             (f.detail ? " — " + esc(f.detail) : "") + "</li>";
-        }).join("") + "</ul>" +
-        (sg.lastError
+        }).join("") + "</ul>";
+      if (sg.firstCause){
+        html += '<div class="first-cause"><strong>First likely cause — line ' +
+          sg.firstCause.line + '</strong><code>' + esc(sg.firstCause.text) +
+          "</code></div>";
+      }
+      if (sg.timeline && sg.timeline.length){
+        html += '<div class="diag-block"><h4>Crash timeline</h4>' +
+          (sg.timelineTotal > sg.timeline.length
+            ? '<p class="hint" style="margin:0 0 8px">Showing first 40 and last 40 of ' +
+              sg.timelineTotal.toLocaleString() + " notable lines, in order.</p>" : "") +
+          '<ol class="timeline">' +
+          sg.timeline.map(function(ev){
+            var isFirst = sg.firstCause && ev.line === sg.firstCause.line &&
+                          ev.text === sg.firstCause.text;
+            return '<li class="' + ev.sev + (isFirst ? " first" : "") + '">' +
+              '<span class="tl-line">Line ' + ev.line + '</span>' +
+              '<span class="tl-kind">' + esc(ev.kind) +
+              (isFirst ? " — first likely cause" : "") + '</span>' +
+              '<span class="tl-text">' + esc(ev.text) +
+              (ev.count > 1 ? " (×" + ev.count + ")" : "") + "</span></li>";
+          }).join("") + "</ol></div>";
+      }
+      if (sg.fixPlan && sg.fixPlan.length){
+        html += '<div class="diag-block"><h4>Fix plan — do these in order</h4>' +
+          '<ol class="fix-plan">' +
+          sg.fixPlan.map(function(step){
+            return "<li><strong>" + esc(step.title) + "</strong><ul>" +
+              step.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") +
+              "</ul></li>";
+          }).join("") + "</ol>" +
+          '<p class="hint">Change one group at a time and test in game between changes. After each fix, launch once and run the fresh log through Full Diagnostics again.</p></div>';
+      }
+      html += (sg.lastError
           ? '<div class="ls-last-label">Last error line</div><div class="ls-last">' +
             esc(sg.lastError) + "</div>"
           : "") +
         "</div>";
     });
-    if (summaries.length){
-      html += '<p class="note">That’s the quick read. For the full timeline, health rating, and an ordered fix plan, run the same log through the ' +
-        '<a href="#" target="_blank" rel="noopener">full Apex Log Checker</a>.</p>';
-    }
     el.innerHTML = html;
   }
 
@@ -1782,12 +1940,12 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
           ? "A log was listed, but a pasted list can’t be read"
           : "No log files found in the scanned folder") + "</div>" +
         '<div class="f-detail">' + (listedLog
-          ? "Use “Just check a log file” above and pick RagePluginHook.log from your GTA V root."
-          : "Launch GTA V once the way you normally play (RAGE Plugin Hook for LSPDFR) so it writes RagePluginHook.log in the GTA V root, then scan again — or use “Just check a log file” above.") +
+          ? "Use Full Diagnostics at the top and pick RagePluginHook.log from your GTA V root."
+          : "Launch GTA V once the way you normally play (RAGE Plugin Hook for LSPDFR) so it writes RagePluginHook.log in the GTA V root, then scan again — or pick the log in Full Diagnostics at the top.") +
         "</div></div></div>");
       return Promise.resolve([]);
     }
-    $("loggerResults").innerHTML = '<h3 class="logger-head">Built-in log check</h3>' +
+    $("loggerResults").innerHTML = '<h3 class="logger-head">Full Diagnostics</h3>' +
       '<p class="hint">Reading ' + candidates.length + " log file(s) found in your folder…</p>";
     return readLogsSequential(candidates.map(function(f){
       return { ref: f.ref, name: f.display, size: f.size, lastModified: f.lastModified };
@@ -1954,17 +2112,17 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     });
   });
 
-  /* ---------- manual log check ---------- */
+  /* ---------- manual full diagnostics ---------- */
   $("logFileInput").addEventListener("change", function(ev){
     var list = Array.prototype.slice.call(ev.target.files || []).slice(0, 6);
     ev.target.value = "";
     if (!list.length) return;
-    $("scanStatus").textContent = "Reading log file(s) on your device…";
+    $("diagStatus").textContent = "Running full diagnostics on your device…";
     readLogsSequential(list.map(function(file){
       return { ref: file, name: file.name, size: file.size, lastModified: file.lastModified };
     })).then(function(summaries){
       renderLogger(summaries, "");
-      $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
+      $("diagStatus").textContent = "Full diagnostics complete — read on your device, nothing uploaded.";
       $("conflictReportRow").hidden = false;
       if (lastConflict){
         lastConflict.logSummaries = summaries;
@@ -2054,15 +2212,31 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     var text = findingsReport("Install & Conflict Scan", lastConflict.findings, header);
     var logs = lastConflict.logSummaries || [];
     if (logs.length){
-      text += "\n\n**Built-in log check**";
+      text += "\n\n**Full Diagnostics**";
       logs.forEach(function(sg){
         text += "\n• " + sg.name + ": **" + sg.verdict + "** (" +
           sg.errorCount + " error line(s))";
-        sg.findings.slice(0, 4).forEach(function(f){
+        sg.findings.forEach(function(f){
           var mark = f.sev === "bad" ? "❌" : f.sev === "warn" ? "⚠️" :
                      f.sev === "good" ? "✅" : "ℹ️";
           text += "\n" + mark + " " + f.title;
         });
+        if (sg.firstCause)
+          text += "\nFirst likely cause (line " + sg.firstCause.line + "): " + sg.firstCause.text;
+        if (sg.timeline && sg.timeline.length){
+          text += "\nCrash timeline:";
+          sg.timeline.forEach(function(ev){
+            text += "\n- Line " + ev.line + " [" + ev.kind + "] " + ev.text +
+              (ev.count > 1 ? " (x" + ev.count + ")" : "");
+          });
+        }
+        if (sg.fixPlan && sg.fixPlan.length){
+          text += "\nFix plan:";
+          sg.fixPlan.forEach(function(step, i){
+            text += "\n" + (i + 1) + ". " + step.title;
+            step.steps.forEach(function(s){ text += "\n   - " + s; });
+          });
+        }
       });
     }
     return text;
@@ -4811,7 +4985,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 
   /* ================================================================
      7) DRAG & DROP EVERYWHERE
-     Drop a GTA V folder -> install scan. Drop .log -> log check.
+     Drop a GTA V folder -> install scan. Drop .log -> full diagnostics.
      Drop .meta/.xml/.ini/.txt -> editor (a .txt dropped on the
      scanner is read as a file list). Also works with pasted files.
      ================================================================ */
@@ -4834,12 +5008,12 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
   }
   function checkDroppedLogs(files){
     var list = files.slice(0, 6);
-    $("scanStatus").textContent = "Reading dropped log file(s) on your device…";
+    $("diagStatus").textContent = "Running full diagnostics on dropped log file(s)…";
     readLogsSequential(list.map(function(file){
       return { ref: file, name: file.name, size: file.size, lastModified: file.lastModified };
     })).then(function(summaries){
       renderLogger(summaries, "");
-      $("scanStatus").textContent = "Log check complete — read on your device, nothing uploaded.";
+      $("diagStatus").textContent = "Full diagnostics complete — read on your device, nothing uploaded.";
       $("conflictReportRow").hidden = false;
       if (lastConflict){
         lastConflict.logSummaries = summaries;
@@ -4952,7 +5126,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
       else if (ext === "log"){ logs.push(r.ref); }
       else if (ext === "txt" && zone === "conflict-checker" && !listFile){
         listFile = r.ref;
-      } else if (ext === "txt" && zone === "log-checker"){ logs.push(r.ref); }
+      } else if (ext === "txt" && zone === "full-diagnostics"){ logs.push(r.ref); }
       else { editorFiles.push(r.ref); }
     });
     if (listFile){
@@ -4968,11 +5142,11 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     if (editorFiles.length){
       openEditorFiles(editorFiles).then(function(){
         if (logs.length)
-          setEdStatus("Opened dropped file(s) here — your log check is in the scanner above.", "good");
+          setEdStatus("Opened dropped file(s) here — your full diagnostics are at the top.", "good");
       });
       $("file-editor").scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (logs.length && !listFile){
-      $("conflict-checker").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("full-diagnostics").scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(function(){
         $("loggerResults").scrollIntoView({ behavior: "smooth", block: "start" });
       }, 500);
