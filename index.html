@@ -1136,8 +1136,11 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     var folders = parts.slice(0, -1).map(function(p){ return p.toLowerCase(); });
     var dot = base.lastIndexOf(".");
     var ext = dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+    var lower = base.toLowerCase().replace(/[\s_-]+/g, " ");
+    if (lower === "lspd first response.dll" || lower === "lspdfirstresponse.dll") lower = "lspd first response.dll";
+    if (lower === "rage native ui.dll" || lower === "ragenativeui.dll") lower = "ragenativeui.dll";
     return {
-      display: relPath, base: base, lower: base.toLowerCase(), ext: ext,
+      display: relPath, base: base, lower: lower, ext: ext,
       folders: folders, folderStr: folders.join("/"),
       hasPath: parts.length > 1, unknownPath: !!unknownPath,
       size: (typeof size === "number" ? size : null),
@@ -1209,7 +1212,25 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
     });
     var exeKeys = Object.keys(exePrefixes);
     if (exeKeys.length){
-      exeKeys.sort(function(a, b){ return a.split("/").length - b.split("/").length; });
+      function rootScore(key){
+        var pre = key ? key.toLowerCase().split("/") : [];
+        var score = -pre.length;
+        if (pre.some(isBackupSegment)) score -= 100;
+        raw.forEach(function(r){
+          var parts = r.path.split("/").filter(Boolean);
+          var head = parts.slice(0, pre.length).map(function(x){ return x.toLowerCase(); }).join("/");
+          if (head !== pre.join("/")) return;
+          var rel = parts.slice(pre.length).map(function(x){ return x.toLowerCase(); });
+          var base = rel[rel.length - 1] || "";
+          if (rel.length === 1 && base === "ragepluginhook.exe") score += 30;
+          if (rel.length === 1 && base === "ragenativeui.dll") score += 20;
+          if (rel.length === 2 && rel[0] === "plugins" && base.replace(/[\s_-]+/g, " ") === "lspd first response.dll") score += 30;
+          if (rel.length === 3 && rel[0] === "plugins" && rel[1] === "lspdfr" && /\.dll$/.test(base)) score += 2;
+          if (rel[0] === "mods") score += 1;
+        });
+        return score;
+      }
+      exeKeys.sort(function(a, b){ return rootScore(b) - rootScore(a); });
       prefix = exeKeys[0] ? exeKeys[0].split("/") : [];
     } else {
       // No exe: look for a GTA-named folder in the paths.
@@ -1240,7 +1261,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
       var parts = r.path.split("/").filter(Boolean);
       if (prefix.length){
         var head = parts.slice(0, prefix.length).join("/");
-        if (head !== prefixStr){ excluded++; return; }
+        if (head.toLowerCase() !== prefixStr.toLowerCase()){ excluded++; return; }
         parts = parts.slice(prefix.length);
       }
       if (!parts.length) return;
@@ -1505,7 +1526,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
 
     // Missing pieces. Absence is only proof on a full-root scan; on a
     // partial scan or pasted list these downgrade to "not seen" notes.
-    var missSev = fullRoot ? "bad" : "warn";
+    var missSev = fullRoot && !opts.excluded ? "bad" : "warn";
     var notSeen = fullRoot ? "" : " (not seen in what was scanned — may just be outside it)";
     var hasAsi = anyFile(function(f){ return f.ext === "asi" && f.folderStr === ""; }) ||
                  (opts.source === "paste" && anyFile(function(f){ return f.ext === "asi"; }));
@@ -1529,7 +1550,7 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
           detail:"The LSPDFR core plugin belongs in Plugins/. Without it there is no LSPDFR to load your callouts into — reinstall LSPDFR." });
       }
       if (looksLspdfr && !has("ragenativeui.dll")){
-        findings.push({ sev:fullRoot ? "warn" : "info", title:"RageNativeUI.dll not found" + notSeen,
+        findings.push({ sev:fullRoot && !opts.excluded ? "warn" : "info", title:"RageNativeUI.dll not found" + notSeen,
           detail:"LSPDFR and many plugins need RageNativeUI.dll in the GTA V root for their menus. If menus are missing or plugins fail to load, this is a likely cause." });
       }
       if (has("scripthookvdotnet.asi") && !has("scripthookvdotnet3.dll") &&
@@ -1617,6 +1638,13 @@ details.pkg-card>summary .pkg-meta{font-size:13px}
       findings.push({ sev:"info", title:backupCount + " file(s) in backup/disabled folders or renamed off",
         detail:"Those aren’t loaded by the game, which is fine if deliberate. Keeping spares outside the GTA V folder entirely makes troubleshooting cleaner." });
     }
+
+    var coreFound = [];
+    [["gta5.exe","GTA5.exe"],["ragepluginhook.exe","RagePluginHook.exe"],["lspd first response.dll","LSPD First Response.dll"],["ragenativeui.dll","RAGENativeUI.dll"]].forEach(function(pair){
+      var hit = (byBase[pair[0]] || [])[0];
+      if (hit) coreFound.push(pair[1] + " (" + (hit.folderStr || "GTA V root") + ")");
+    });
+    if (coreFound.length) findings.push({ sev:"info", title:"Core files detected", detail:coreFound.join("  •  ") });
 
     return { findings: findings, scopeLabel: scopeLabel, fullRoot: fullRoot,
              dlcPackCount: dlcPackNames.length, lspdfrPlugins: lspdfrPlugins,
